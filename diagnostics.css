@@ -1,0 +1,55 @@
+body .desk-tabs{display:flex;gap:26px;margin-bottom:24px;border-bottom:1px solid #bccfd7;flex-wrap:wrap}
+.desk-tabs a{font-size:16px;font-weight:600;color:#516979;padding:8px 0 13px;border-bottom:3px solid transparent}
+.desk-tabs a.on{color:#006e71;border-color:#007a78}
+#diagnosis[hidden],#delivery[hidden],#development[hidden]{display:none!important}
+#dx{color:#193852;line-height:1.55;overflow-wrap:anywhere}
+#dx h2,#dx h3,#dx p{margin:0}
+#dx h2{font-size:clamp(23px,2vw,31px);margin-bottom:4px}
+#dx h3{font-size:18px;margin-bottom:14px}
+#dx p{margin:12px 0}
+#dx small,#dx .dxhead span{font-size:13px;color:#526c7d;display:block}
+.dxhead{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.dxhead>small{text-align:right}
+#dx .meters{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:19px 0}
+#dx button{border:0;background:white;color:#29475b;text-align:left;white-space:normal;box-shadow:none;border-radius:0;font-size:14px;padding:11px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center;line-height:1.5}
+#dx button:hover{background:#eff9f9}
+#dx .meters button,.duo .panel{border-radius:12px;border:1px solid #d2dfe5;background:white}
+#dx .meters button{padding:14px 18px;font-weight:600}
+#dx .meters strong{font-size:27px;font-variant-numeric:tabular-nums}
+#dx .meters button[aria-pressed=true]{background:#103f50;color:white;border-color:#103f50}
+#dx .meters button:hover{border-color:#007877}
+#dx .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;margin:18px 0}
+#dx .panel{padding:20px 23px;min-width:0}
+#dx .items{max-height:387px;overflow:auto}
+#dx .items button{width:100%;border-bottom:1px solid #edf2f4}
+#dx .items button[aria-pressed=true]{background:#dff3ef;color:#005f5c;box-shadow:inset 3px 0 #00746f;font-weight:650}
+#dx .items span{font-size:18px}
+#dx .group{padding:10px 14px;background:#f5f7f9;font-weight:600;display:flex;justify-content:space-between;gap:8px;position:sticky;top:0}
+#dx em,#dx .amber,#dx .warn{color:#975206;font-style:normal;flex-shrink:0}
+#dx .focus h3{margin:6px 0 16px;font-size:21px}
+#dx .route{padding:11px 0}
+#dx .route strong{color:#915109;font-size:13px}
+#dx .route div{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#dx .route a{border:1px solid #c9dbe2;border-radius:6px;padding:4px 10px;font-weight:600;background:#f8fafb;color:#23455b}
+#dx i{font-style:normal;color:#648191}
+#dx .next{background:#edf7f5;border-radius:7px;padding:14px}
+#dx details{background:transparent;padding:0;border:none;margin:12px 0}
+#dx summary{cursor:pointer}
+#dx .log{max-height:242px;overflow:auto}
+#dx .log div,#dx .metric{display:flex;gap:12px;align-items:baseline;border-top:1px solid #edf2f4;padding:11px 0;flex-wrap:wrap}
+#dx .metric small{margin-left:auto}
+#dx .log small{font-variant-numeric:tabular-nums}
+@media(max-width:1150px){#dx .meters button{align-items:flex-start;flex-direction:column;gap:2px;padding:10px}}
+@media(max-width:850px){#dx .duo{grid-template-columns:minmax(0,1fr)}#dx .meters{grid-template-columns:repeat(3,1fr)}.dxhead{display:block}.dxhead>small{text-align:left;margin-top:8px}#dx .panel{padding:15px}#dx .items{max-height:270px}body .desk-tabs{gap:17px}#dx .meters button{font-size:13px}#dx .metric{gap:5px 10px}}
+
+#dx .causes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#dx .causes button{background:#f7f2e7;color:#804917;border-radius:7px;padding:7px 10px;font-weight:600;font-size:13px}
+#dx .causes button[aria-pressed=true],#dx .causes button:hover{background:#f6deb0}
+body.diagnostic-mode>div[style*="2147483647"][style*="fixed"]{display:none!important}
+
+#dx .phase-line{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:#e8f4f1;padding:11px 16px;margin-top:14px;border-radius:10px;font-size:14px;color:#214d4a}
+#dx .phase-line button{margin-left:auto;background:white;color:#076452;border:1px solid #9bc6bf;border-radius:7px;padding:5px 12px;cursor:pointer}
+#dx .phase-line button[aria-pressed=true]{background:#103f50;color:white}
+#dx .phase-status{font-size:12px;line-height:1.4;min-width:94px;max-width:43%;color:inherit}
+#dx .phase-note{font-weight:600;color:#006a5a}
+@media(max-width:1150px){#dx .meters{grid-template-columns:repeat(3,minmax(0,1fr))}}
