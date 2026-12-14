@@ -9,9 +9,9 @@ description: 接收用户自然语言需求，拆成有依赖的任务队列；�
 
 ## 巡检与领取
 
-- 只读状态可用队列根目录的 wake_snapshot.py。定时巡检按本机实际配置运行 heartbeat_check.py --run，按最新快照核对暂停、收尾、运行中任务、到期事项、通知和阻塞。无变化时不重复读取全部任务。无候选时不盲领。暂停时停止业务操作，收尾时只处理在途。
+- 只读状态可用队列根目录的 app/wake_snapshot.py。定时巡检按本机实际配置运行 app/heartbeat_check.py --run，按最新快照核对暂停、收尾、运行中任务、到期事项、通知和阻塞。无变化时不重复读取全部任务。无候选时不盲领。暂停时停止业务操作，收尾时只处理在途。
 - 检查实际依赖和替代证据，取消的前置不能直接当作完成。核对目标、共享阶段涉及的所有任务、实际额度、授权和停止标记。到期只允许按授权核实额度。不同执行器不自动互换。已有执行只允许原执行者持原 lease 接续，结果不明先查证，不能直接重新派发。
-- 定时巡检只用刚核对过的 candidate.ticket 调用 heartbeat_check.py --claim <ticket>。桌面投递只核对指定任务或阶段。领取冲突重新读状态。仅 claimed 后执行。按 ID 取回原 lease。通过 queue_store.finish 或 queue_phases.finish 保存产物、验证结果和接续点。阶段通过不改变整项验收条件。结算后用 heartbeat_check.py --check 复查，不发自我唤醒消息，不创建新聊天。
+- 定时巡检只用刚核对过的 candidate.ticket 调用 app/heartbeat_check.py --claim <ticket>。桌面投递只核对指定任务或阶段。领取冲突重新读状态。仅 claimed 后执行。按 ID 取回原 lease。通过 queue_store.finish 或 queue_phases.finish 保存产物、验证结果和接续点。阶段通过不改变整项验收条件。结算后用 app/heartbeat_check.py --check 复查，不发自我唤醒消息，不创建新聊天。
 
 ## 需求与决策
 

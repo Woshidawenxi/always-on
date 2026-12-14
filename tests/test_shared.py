@@ -1,6 +1,8 @@
 """Clean-room behavior tests. No installed profiles, external traffic or account access."""
 import json, os, sys, tempfile, shutil, sqlite3, unittest, hashlib
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 from contextlib import closing
 from unittest.mock import patch
 
