@@ -1,0 +1,21 @@
+# always-on
+
+> A local-first task queue for Codex CLI and other AI coding agents. A runner picks up ready tasks in dependency order. A question can pause one task while unrelated work continues.
+
+The queue stores tasks, questions and checkpoints in SQLite. Replies go back to the original task for the runner to check. Idle queue checks do not call a model. The computer and service must stay on.
+
+## Project
+
+- [GitHub repository](https://github.com/Woshidawenxi/always-on) — source, requirements and quick start.
+- [English overview](https://woshidawenxi.github.io/always-on/) — product walkthrough.
+- [中文介绍](https://woshidawenxi.github.io/always-on/zh.html) — 给 Codex CLI 和编程 Agent 用的本地任务队列。
+- [Architecture](https://woshidawenxi.github.io/always-on/tour.html?lang=en&mode=live) — seven steps from intake to completion.
+- [Demo dashboard](https://woshidawenxi.github.io/always-on/board.html?lang=en#scrum) — simulated tasks, separate from the user's local queue.
+
+## Installation and limits
+
+- [Installation and verification](https://github.com/Woshidawenxi/always-on/blob/main/INSTALL.md) — Git and Python 3.11 or later. The default installation queues requests without enabling model execution.
+- [Codex setup skill](https://github.com/Woshidawenxi/always-on/blob/main/.agents/skills/always-on-setup/SKILL.md) — local installation, health checks and shutdown.
+- [Runner integration](https://github.com/Woshidawenxi/always-on/blob/main/docs/harness.md) — the optional Codex CLI runner is read-only. Modifying a repository or committing code requires a separately authorized runner.
+- [Security and privacy](https://github.com/Woshidawenxi/always-on/blob/main/.github/SECURITY.md) — local data and authorization boundaries.
+- [License](https://github.com/Woshidawenxi/always-on/blob/main/LICENSE) — PolyForm Noncommercial 1.0.0.

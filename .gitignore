@@ -79,6 +79,7 @@
 !/docs/inbox.en.svg
 !/docs/inbox.svg
 !/docs/index.html
+!/docs/llms.txt
 !/docs/logo.svg
 !/docs/manual.en.svg
 !/docs/manual.svg
@@ -102,6 +103,7 @@
 !/docs/runtime.svg
 !/docs/sequence.en.svg
 !/docs/sequence.svg
+!/docs/sitemap.xml
 !/docs/tour.html
 !/docs/zh.html
 !/examples/runners/check.py

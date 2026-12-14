@@ -1,5 +1,7 @@
 **[产品主页 ↗](https://woshidawenxi.github.io/always-on/zh.html)**　·　**[交互架构图 ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=zh&mode=live)**
 
+**always-on** 是给 Codex CLI 等编程 Agent 用的本地任务队列。一次排好多项任务，接上执行器，Agent 就能按依赖顺序领取任务。遇到需要你决定的问题，它会保留进度，先做其他能做的事。
+
 [![always-on · 你去忙，Agent 接着做。把需求放进同一个池子，Agent 按依赖领取任务。](docs/overview.png)](https://woshidawenxi.github.io/always-on/zh.html)
 
 | 01　集中交代 | 02　连续执行 | 03　等你决定 |
@@ -26,7 +28,7 @@ cd always-on
 python install.py
 ```
 
-首次启动打开空的本机看板。需要执行任务时，先登录 Codex CLI，停止服务，再运行 `python install.py --codex`，逐项选择并确认。[安装和使用说明](INSTALL.md) · [English](README.md)
+首次启动打开空的本机看板，默认只收任务。登录 Codex CLI 后，停止服务，再运行 `python install.py --codex`，即可逐项授权只读任务。修改仓库和提交代码需要另接有写权限的执行器。[安装和使用说明](INSTALL.md) · [English](README.md)
 
 ## 从活动记录找到一项任务
 

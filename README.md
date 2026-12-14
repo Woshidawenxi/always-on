@@ -1,5 +1,7 @@
 **[Interactive homepage ↗](https://woshidawenxi.github.io/always-on/)**　·　**[Interactive architecture ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=en&mode=live)**
 
+**always-on** is a local task queue for Codex CLI and other AI coding agents. Queue tasks with dependencies and connect a runner. When a task needs your input, the agent saves its progress and picks up independent work while it waits.
+
 [![always-on · Step away. Work continues. One backlog for your agent.](docs/overview.en.png)](https://woshidawenxi.github.io/always-on/)
 
 | 01　Collect | 02　Run | 03　Decide |
@@ -27,7 +29,7 @@ cd always-on
 python install.py
 ```
 
-The first start opens an empty local dashboard. To run selected tasks with a signed-in Codex CLI, stop the service and run `python install.py --codex`. [Setup and limits](INSTALL.md) · [简体中文](README.zh-CN.md)
+The default service opens an empty local dashboard and queues requests. To enable read-only tasks, sign in to Codex CLI, stop the service and run `python install.py --codex`. Select and authorize each task. Editing or committing code requires a separate runner with write access. [Setup and limits](INSTALL.md) · [简体中文](README.zh-CN.md)
 
 ## Follow a task across the dashboard
 

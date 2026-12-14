@@ -1,7 +1,36 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>always-on · 你去忙，Agent 接着做。</title><meta name="description" content="跟一项任务走完七步，体验需求看板，再用 Codex 安装本机队列。">
-<meta property="og:type" content="website"><meta property="og:title" content="always-on · 你去忙，Agent 接着做。">
-<meta property="og:description" content="跟一项任务走完七步，体验需求看板，再用 Codex 安装本机队列。"><meta property="og:image" content="https://woshidawenxi.github.io/always-on/overview.png">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>always-on | Codex CLI 与编程 Agent 的本地任务队列</title>
+<meta name="description" content="用 always-on 为 Codex CLI 等编程 Agent 安排任务、设置依赖、查看进度。等你答复时，Agent 可以先做其他任务。在线体验需求看板，或用 Codex 安装到本机。">
+<link rel="canonical" href="https://woshidawenxi.github.io/always-on/zh.html">
+<link rel="alternate" hreflang="en" href="https://woshidawenxi.github.io/always-on/">
+<link rel="alternate" hreflang="zh-CN" href="https://woshidawenxi.github.io/always-on/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://woshidawenxi.github.io/always-on/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://woshidawenxi.github.io/always-on/zh.html">
+<meta property="og:title" content="always-on | Codex CLI 与编程 Agent 的本地任务队列">
+<meta property="og:description" content="用 always-on 为 Codex CLI 等编程 Agent 安排任务、设置依赖、查看进度。等你答复时，Agent 可以先做其他任务。在线体验需求看板，或用 Codex 安装到本机。">
+<meta property="og:image" content="https://woshidawenxi.github.io/always-on/overview.png">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://woshidawenxi.github.io/always-on/#source",
+  "name": "always-on",
+  "description": "用 always-on 为 Codex CLI 等编程 Agent 安排任务、设置依赖、查看进度。等你答复时，Agent 可以先做其他任务。在线体验需求看板，或用 Codex 安装到本机。",
+  "url": "https://woshidawenxi.github.io/always-on/zh.html",
+  "inLanguage": "zh-CN",
+  "codeRepository": "https://github.com/Woshidawenxi/always-on",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python 3.11+",
+  "license": "https://github.com/Woshidawenxi/always-on/blob/main/LICENSE",
+  "image": "https://woshidawenxi.github.io/always-on/overview.png"
+}
+</script>
 
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#112f41;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -51,7 +80,10 @@ header nav #share-link:hover{background:#ecf9f5}
 @media(max-width:860px){header nav b{flex:1 0 auto}header nav .repository{order:0;margin-left:auto}header nav #lang{margin-left:0}header nav #share-link,header nav #lang{font-size:13px;padding:5px 7px}}
 @media(max-width:480px){header nav b{font-size:18px;gap:5px}header nav b img{width:25px}header nav .repository,header nav a{font-size:12px;padding:4px 3px}}
 @media(max-width:365px){header nav b{flex-basis:100%;padding:4px 0}header nav .repository{margin-left:0}}
-</style><header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero"><div><small>ALWAYS ONLINE　 /　 0.3.0 RC1</small><h1>你去忙，<br><strong>Agent 接着做。</strong></h1><p>随手交代，放进同一个需求池。接好执行器，Agent 做完一项再领一项。等你决定时，先做其他任务。</p><div class="tools"><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a></div><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div><a href="board.html?lang=zh#scrum"><img alt="模拟门店项目的实际 Scrum 界面" src="result.png"></a></section><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
+</style>
+</head>
+<body>
+<header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero"><div><small>ALWAYS ONLINE　 /　 0.3.0 RC1</small><h1>你去忙，<br><strong>Agent 接着做。</strong></h1><p>always-on 是给 Codex CLI 等编程 Agent 用的本地任务队列。接好执行器，做完一项再领一项。等你答复时，其他任务照常推进。</p><div class="tools"><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a></div><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div><a href="board.html?lang=zh#scrum"><img alt="模拟门店项目的实际 Scrum 界面" src="result.png"></a></section><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
 <p>你去开会时，下一项工作还要等你回来安排吗？接好执行器，准备就绪的任务可以接着做。</p><div class="pair"><a href="manual.svg"><img src="manual.svg" alt="未接入 always-on"></a><a href="queued.svg"><img src="queued.svg" alt="接入 always-on"></a></div><p><strong>模拟示意</strong>　两图用同一时段的两组虚构提交记录展示两种工作节奏。实际看板统计任务活动和用量。提交频率取决于任务、执行器和提交配置。</p>
 <p>本机服务启动后，打开<a href="activity.png">活动</a>，点年度热图中的一天，查看每小时的活动次数或 Token 用量。缺少用量记录时显示「未知」。</p>
 <p><a href="activity.png">查看活动页面示例</a></p>
@@ -153,4 +185,6 @@ python -B tools/verify_sources.py
    setTimeout(()=>{shareButton.textContent=title},1700)
   }catch{window.prompt(title,url)}
  }
-</script></html>
+</script>
+</body>
+</html>
