@@ -1,6 +1,6 @@
 # always-on
 
-**[Open the interactive homepage →](https://woshidawenxi.github.io/always-on/)** · [简体中文](README.zh-CN.md)
+**[Interactive homepage](https://woshidawenxi.github.io/always-on/)** · [Quick start](https://woshidawenxi.github.io/always-on/?mode=project&step=-1#start) · **[Interactive architecture](https://woshidawenxi.github.io/always-on/tour.html?lang=en&mode=live)** · [简体中文](README.zh-CN.md)
 
 Queue work locally. A connected runner picks up ready tasks in order and saves the results.
 

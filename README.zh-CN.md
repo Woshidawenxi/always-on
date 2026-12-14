@@ -1,6 +1,6 @@
 # always-on
 
-**[打开互动主页 →](https://woshidawenxi.github.io/always-on/zh.html)** · [English](README.md)
+**[产品主页](https://woshidawenxi.github.io/always-on/zh.html)** · [快速开始](https://woshidawenxi.github.io/always-on/zh.html?mode=project&step=-1#start) · **[交互架构图](https://woshidawenxi.github.io/always-on/tour.html?lang=zh&mode=live)** · [English](README.md)
 
 把需求放进本机队列。接好执行器，Agent 就能依次领取就绪任务，把结果写回看板。
 

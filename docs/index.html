@@ -1,4 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>always-on · 0.3.0 RC1</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>always-on · Step away. Work continues.</title><meta name="description" content="Try a seven-step task walkthrough, explore the demo board and set up a local queue with Codex.">
+<meta property="og:type" content="website"><meta property="og:title" content="always-on · Step away. Work continues.">
+<meta property="og:description" content="Try a seven-step task walkthrough, explore the demo board and set up a local queue with Codex."><meta property="og:image" content="https://woshidawenxi.github.io/always-on/overview.en.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#112f41;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
 header{background:#103548;color:white}nav,main,.wrap{margin:auto;width:min(1220px,93%)}nav,.row,aside,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:15px 0}nav b{font-size:27px;letter-spacing:-.6px;margin-right:16px}b i{display:inline-block;border-radius:50%;width:22px;height:22px;vertical-align:-2px;margin-right:8px;border:5px solid #63d5bb;border-right-color:#e0faf4}nav small{margin-left:auto;color:#ace0d5}
@@ -36,7 +40,18 @@ section[id],article[id]{scroll-margin-top:8px}.pair{display:grid;grid-template-c
 iframe{border:0;width:100%;display:block;height:800px}details{margin-top:19px}summary{cursor:pointer;font-weight:bold;color:#076b60}article#architecture{padding:clamp(14px,2.4vw,34px)}.meta{margin:24px auto 0;text-align:center;color:#476779;font-size:15px}.meta p{margin:auto}
 @media(max-width:860px){.pair{grid-template-columns:1fr}nav b{font-size:22px;width:auto}header nav a{padding:5px 7px}nav #lang{margin-left:auto}nav a{order:2}header nav{padding:8px 0}.hero .tools{gap:7px}.hero .btn{font-size:14px;padding:9px 10px}table{font-size:14px}td,th{padding:5px}article ol,article ul{padding-left:21px}html{scroll-padding-top:128px}nav b{margin-right:20%}}
 @media(max-width:620px){nav a[href="#home"]{display:none}nav b{margin-right:0;flex:1 1 60%}header nav a{font-size:13px;padding:4px 5px}header nav{justify-content:space-between}nav #lang{font-size:13px}nav b:after{content:"";display:block}nav b{flex-basis:73%}.grid .card{padding:19px}nav small{display:none}.hero h1{font-size:clamp(30px,8vw,38px)}}
-</style><header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">Overview</a><a href="#activity">Activity</a><a href="#architecture">Tour</a><a href="#start">Setup</a><a href="board.html?lang=en#scrum">Board ↗</a><small><a href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a></small><button id="lang">中文</button></nav></header><main id="home"><section class="hero"><div><small>ALWAYS ONLINE　 /　 0.3.0 RC1</small><h1>Step away.<br><strong>Work continues.</strong></h1><p>Collect requests in one backlog. Connect a runner and let it pick up the next ready job while others wait for your input.</p><div class="tools"><a class="btn" href="#architecture">Start the tour →</a><a class="btn ghost" href="board.html?lang=en#scrum">Task board ↗</a></div><a class="jump" href="tour.html?lang=en&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Explore the architecture ↗</a></div><a href="board.html?lang=en#scrum"><img alt="Scrum with a simulated store project" src="result.en.png"></a></section><section class="grid"><a class="card" href="board.html?lang=en#list"><small>01　Collect</small><h2>Fill one backlog</h2><img src="inbox.en.svg" alt="Fill one backlog"><p>Add requests from the web, CLI or a work list. Each keeps its original brief, prerequisites and progress.</p><span>View requests ↗</span></a><a class="card" href="board.html?lang=en#lineage"><small>02　Run</small><h2>Keep work moving</h2><img src="sequence.en.svg" alt="Keep work moving"><p>Connect a runner. Your agent picks up the next ready task without waiting for another prompt.</p><span>Trace dependencies ↗</span></a><a class="card" href="board.html?lang=en#scrum"><small>03　Decide</small><h2>Let one task wait</h2><img src="reply.en.svg" alt="Let one task wait"><p>Your agent saves a question on the task and moves on to independent work. A reply triggers another check.</p><span>See pending questions ↗</span></a></section><article id="activity"><div class="kicker">01　/　ACTIVITY</div><h2>Follow a task across the dashboard</h2>
+
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-height:620px){header{position:sticky;top:0;z-index:12}}
+@media(max-width:365px){html{scroll-padding-top:160px}}
+header nav .repository{margin-left:auto;font-weight:700;color:#00796b;white-space:nowrap}
+header nav #share-link{padding:7px 11px;border:1px solid #c6dfde;border-radius:8px;font-weight:600;color:#006456;background:white;white-space:nowrap}
+header nav #share-link:hover{background:#ecf9f5}
+@media(max-width:1080px){header nav{gap:5px}header nav b{margin-right:0}header nav a{padding:5px 6px;font-size:14px}}
+@media(max-width:860px){header nav b{flex:1 0 auto}header nav .repository{order:0;margin-left:auto}header nav #lang{margin-left:0}header nav #share-link,header nav #lang{font-size:13px;padding:5px 7px}}
+@media(max-width:480px){header nav b{font-size:18px;gap:5px}header nav b img{width:25px}header nav .repository,header nav a{font-size:12px;padding:4px 3px}}
+@media(max-width:365px){header nav b{flex-basis:100%;padding:4px 0}header nav .repository{margin-left:0}}
+</style><header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">Overview</a><a href="#activity">Activity</a><a href="#architecture">Tour</a><a href="#start">Setup</a><a href="board.html?lang=en#scrum">Board ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">Copy link</button><button id="lang">中文</button></nav></header><main id="home"><section class="hero"><div><small>ALWAYS ONLINE　 /　 0.3.0 RC1</small><h1>Step away.<br><strong>Work continues.</strong></h1><p>Collect requests in one backlog. Connect a runner and let it pick up the next ready job while others wait for your input.</p><div class="tools"><a class="btn" href="#architecture">Start the tour →</a><a class="btn ghost" href="board.html?lang=en#scrum">Task board ↗</a></div><a class="jump" href="tour.html?lang=en&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Explore the architecture ↗</a></div><a href="board.html?lang=en#scrum"><img alt="Scrum with a simulated store project" src="result.en.png"></a></section><section class="grid"><a class="card" href="board.html?lang=en#list"><small>01　Collect</small><h2>Fill one backlog</h2><img src="inbox.en.svg" alt="Fill one backlog"><p>Add requests from the web, CLI or a work list. Each keeps its original brief, prerequisites and progress.</p><span>View requests ↗</span></a><a class="card" href="board.html?lang=en#lineage"><small>02　Run</small><h2>Keep work moving</h2><img src="sequence.en.svg" alt="Keep work moving"><p>Connect a runner. Your agent picks up the next ready task without waiting for another prompt.</p><span>Trace dependencies ↗</span></a><a class="card" href="board.html?lang=en#scrum"><small>03　Decide</small><h2>Let one task wait</h2><img src="reply.en.svg" alt="Let one task wait"><p>Your agent saves a question on the task and moves on to independent work. A reply triggers another check.</p><span>See pending questions ↗</span></a></section><article id="activity"><div class="kicker">01　/　ACTIVITY</div><h2>Follow a task across the dashboard</h2>
 <p>When you step into a meeting, does the next task wait for you? With a runner connected, ready tasks can continue.</p><div class="pair"><a href="manual.en.svg"><img src="manual.en.svg" alt="Without always-on"></a><a href="queued.en.svg"><img src="queued.en.svg" alt="With always-on"></a></div><p><strong>Illustration</strong>　These simulated commit patterns cover the same 26 weeks. The dashboard measures task activity and usage. Actual commits depend on the work, runner and Git configuration.</p>
 <p>Start the service and open <a href="activity.en.png">Activity</a>. Select a day on the annual heatmap to see hourly activity or recorded tokens. Missing usage is shown as unknown. The screenshots use synthetic demo data.</p>
 <p><a href="activity.en.png">See the activity screen</a></p>
@@ -87,7 +102,23 @@ cd always-on
 python install.py</code></pre>
 <p>Keep the terminal running. Press Ctrl+C to stop. A connected, signed-in Codex CLI can handle explicitly selected read-only tasks. Start with</p><pre><code>python install.py --codex</code></pre>
 <p><a href="https://github.com/Woshidawenxi/always-on/blob/main/INSTALL.md">Setup and privacy ↗</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/README.md">README ↗</a></p>
-<script>document.querySelector('#copy').onclick=async e=>{const el=document.querySelector('#prompt');try{await navigator.clipboard.writeText(el.textContent);e.target.textContent="Copied"}catch{getSelection().selectAllChildren(el);e.target.textContent="Select and copy"}}</script></article><div class="meta"><p><strong>Always Online</strong>　/　0.3.0 RC1 · Python 3.11+ · Tested on Windows · <a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a></p></div></main><script>const other='zh.html',loc='en'</script><script>
+<script>document.querySelector('#copy').onclick=async e=>{const el=document.querySelector('#prompt');try{await navigator.clipboard.writeText(el.textContent);e.target.textContent="Copied"}catch{getSelection().selectAllChildren(el);e.target.textContent="Select and copy"}}</script><details><summary>Test a task sequence offline</summary><p>Stop any running service first. In a fresh checkout, run the following commands. The demo uses an isolated data directory and no model.</p>
+<pre><code class="language-sh">python install.py --check
+python -B -m always_on --home data/offline-demo --adapter fixture serve --open
+</code></pre>
+<p>From a second terminal in the same directory, queue two jobs.</p>
+<pre><code class="language-sh">python -B -m always_on --home data/offline-demo --adapter fixture add &quot;import visits&quot; --request-id visits
+python -B -m always_on --home data/offline-demo --adapter fixture add &quot;count visits&quot; --after visits --request-id totals
+python -B -m always_on --home data/offline-demo inspect
+</code></pre>
+<p>Check the dashboard and task manager. Only explicitly tagged demo jobs run with this adapter. A manual request at the head of the queue can block later demo jobs. Stop the foreground service with Ctrl+C before switching adapters.</p>
+</details><h2>Data and upgrades</h2>
+<p>All installations use the same core. Bring your own accounts, gateways and permissions. Keep your data directory, local configuration and credentials outside any publication. Use a private machine. The default data folder is <code>data</code> in the project. Set <code>ALWAYS_ON_DATA_DIR</code> to override it. Keep a backup of older 0.2 workspaces. This version does not import their database automatically.</p>
+<h2>Verify and contribute</h2>
+<pre><code class="language-sh">python -B -m unittest discover -s tests -v
+python -B tools/verify_sources.py
+</code></pre>
+<p><a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/CONTRIBUTING.md">Contribution guide</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/release-checklist.md">Release checks</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">Noncommercial license</a></p><blockquote><p>Extract the download, enter the docs folder and open <a href="index.html">index.html</a> offline. You can also open the <a href="tour.html?lang=en&amp;mode=live">seven-step tour</a> or <a href="board.html?lang=en#scrum">task board</a> separately. The board uses a fictional project. Both languages are available.</p></blockquote></article><div class="meta"><p><strong>Always Online</strong>　/　0.3.0 RC1 · Python 3.11+ · Tested on Windows · <a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a></p></div></main><script>const other='zh.html',loc='en'</script><script>
  const frame=document.querySelector('iframe')
  let state=''
  window.addEventListener('message',ev=>{
@@ -102,4 +133,14 @@ python install.py</code></pre>
  try{localStorage.setItem('always-on.locale',loc)}catch{}
  document.querySelector('#lang').onclick=()=>{let visible=[...document.querySelectorAll('article[id]')].filter(a=>a.getBoundingClientRect().top<innerHeight*.45).pop()
  location.href=other+state+(visible?'#'+visible.id:'#home')}
- </script></html>
+ const shareButton=document.getElementById('share-link')
+ if(shareButton)shareButton.onclick=async()=>{
+  const url='https://woshidawenxi.github.io/always-on/'+(state||'?mode=project&step=-1')+(['#start','#home','#activity','#architecture','#example'].includes(location.hash)?location.hash:'')
+  const title=loc==='en'?'Copy link':'复制链接'
+  try{
+   await navigator.clipboard.writeText(url)
+   shareButton.textContent=loc==='en'?'Copied':'已复制'
+   setTimeout(()=>{shareButton.textContent=title},1700)
+  }catch{window.prompt(title,url)}
+ }
+</script></html>

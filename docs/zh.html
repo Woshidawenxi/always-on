@@ -1,4 +1,8 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>always-on · 0.3.0 RC1</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>always-on · 你去忙，Agent 接着做。</title><meta name="description" content="跟一项任务走完七步，体验需求看板，再用 Codex 安装本机队列。">
+<meta property="og:type" content="website"><meta property="og:title" content="always-on · 你去忙，Agent 接着做。">
+<meta property="og:description" content="跟一项任务走完七步，体验需求看板，再用 Codex 安装本机队列。"><meta property="og:image" content="https://woshidawenxi.github.io/always-on/overview.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#112f41;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
 header{background:#103548;color:white}nav,main,.wrap{margin:auto;width:min(1220px,93%)}nav,.row,aside,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:15px 0}nav b{font-size:27px;letter-spacing:-.6px;margin-right:16px}b i{display:inline-block;border-radius:50%;width:22px;height:22px;vertical-align:-2px;margin-right:8px;border:5px solid #63d5bb;border-right-color:#e0faf4}nav small{margin-left:auto;color:#ace0d5}
@@ -36,7 +40,18 @@ section[id],article[id]{scroll-margin-top:8px}.pair{display:grid;grid-template-c
 iframe{border:0;width:100%;display:block;height:800px}details{margin-top:19px}summary{cursor:pointer;font-weight:bold;color:#076b60}article#architecture{padding:clamp(14px,2.4vw,34px)}.meta{margin:24px auto 0;text-align:center;color:#476779;font-size:15px}.meta p{margin:auto}
 @media(max-width:860px){.pair{grid-template-columns:1fr}nav b{font-size:22px;width:auto}header nav a{padding:5px 7px}nav #lang{margin-left:auto}nav a{order:2}header nav{padding:8px 0}.hero .tools{gap:7px}.hero .btn{font-size:14px;padding:9px 10px}table{font-size:14px}td,th{padding:5px}article ol,article ul{padding-left:21px}html{scroll-padding-top:128px}nav b{margin-right:20%}}
 @media(max-width:620px){nav a[href="#home"]{display:none}nav b{margin-right:0;flex:1 1 60%}header nav a{font-size:13px;padding:4px 5px}header nav{justify-content:space-between}nav #lang{font-size:13px}nav b:after{content:"";display:block}nav b{flex-basis:73%}.grid .card{padding:19px}nav small{display:none}.hero h1{font-size:clamp(30px,8vw,38px)}}
-</style><header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><small><a href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a></small><button id="lang">English</button></nav></header><main id="home"><section class="hero"><div><small>ALWAYS ONLINE　 /　 0.3.0 RC1</small><h1>你去忙，<br><strong>Agent 接着做。</strong></h1><p>随手交代，放进同一个需求池。接好执行器，Agent 做完一项再领一项。等你决定时，先做其他任务。</p><div class="tools"><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a></div><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div><a href="board.html?lang=zh#scrum"><img alt="模拟门店项目的实际 Scrum 界面" src="result.png"></a></section><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
+
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-height:620px){header{position:sticky;top:0;z-index:12}}
+@media(max-width:365px){html{scroll-padding-top:160px}}
+header nav .repository{margin-left:auto;font-weight:700;color:#00796b;white-space:nowrap}
+header nav #share-link{padding:7px 11px;border:1px solid #c6dfde;border-radius:8px;font-weight:600;color:#006456;background:white;white-space:nowrap}
+header nav #share-link:hover{background:#ecf9f5}
+@media(max-width:1080px){header nav{gap:5px}header nav b{margin-right:0}header nav a{padding:5px 6px;font-size:14px}}
+@media(max-width:860px){header nav b{flex:1 0 auto}header nav .repository{order:0;margin-left:auto}header nav #lang{margin-left:0}header nav #share-link,header nav #lang{font-size:13px;padding:5px 7px}}
+@media(max-width:480px){header nav b{font-size:18px;gap:5px}header nav b img{width:25px}header nav .repository,header nav a{font-size:12px;padding:4px 3px}}
+@media(max-width:365px){header nav b{flex-basis:100%;padding:4px 0}header nav .repository{margin-left:0}}
+</style><header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero"><div><small>ALWAYS ONLINE　 /　 0.3.0 RC1</small><h1>你去忙，<br><strong>Agent 接着做。</strong></h1><p>随手交代，放进同一个需求池。接好执行器，Agent 做完一项再领一项。等你决定时，先做其他任务。</p><div class="tools"><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a></div><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div><a href="board.html?lang=zh#scrum"><img alt="模拟门店项目的实际 Scrum 界面" src="result.png"></a></section><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
 <p>你去开会时，下一项工作还要等你回来安排吗？接好执行器，准备就绪的任务可以接着做。</p><div class="pair"><a href="manual.svg"><img src="manual.svg" alt="未接入 always-on"></a><a href="queued.svg"><img src="queued.svg" alt="接入 always-on"></a></div><p><strong>模拟示意</strong>　两图用同一时段的两组虚构提交记录展示两种工作节奏。实际看板统计任务活动和用量。提交频率取决于任务、执行器和提交配置。</p>
 <p>本机服务启动后，打开<a href="activity.png">活动</a>，点年度热图中的一天，查看每小时的活动次数或 Token 用量。缺少用量记录时显示「未知」。</p>
 <p><a href="activity.png">查看活动页面示例</a></p>
@@ -94,7 +109,26 @@ cd always-on
 python install.py</code></pre>
 <p>保持终端运行，按 Ctrl+C 可停止服务。若已安装并登录 Codex CLI，可用以下命令开启只读执行，只处理明确指定的任务。</p><pre><code>python install.py --codex</code></pre>
 <p><a href="https://github.com/Woshidawenxi/always-on/blob/main/INSTALL.md">安装与隐私说明 ↗</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/README.zh-CN.md">README ↗</a></p>
-<script>document.querySelector('#copy').onclick=async e=>{const el=document.querySelector('#prompt');try{await navigator.clipboard.writeText(el.textContent);e.target.textContent="已复制"}catch{getSelection().selectAllChildren(el);e.target.textContent="已选中，请复制"}}</script></article><div class="meta"><p><strong>Always Online</strong>　/　0.3.0 RC1　·　Python 3.11+　·　Windows 已验证　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> 限非商业使用</p></div></main><script>const other='index.html',loc='zh'</script><script>
+<script>document.querySelector('#copy').onclick=async e=>{const el=document.querySelector('#prompt');try{await navigator.clipboard.writeText(el.textContent);e.target.textContent="已复制"}catch{getSelection().selectAllChildren(el);e.target.textContent="已选中，请复制"}}</script><details><summary>离线验证任务顺序</summary><p>先停止正在运行的服务。在新克隆的目录中执行以下命令，示例使用独立的数据目录，不会调用模型。</p>
+<pre><code class="language-sh">python install.py --check
+python -B -m always_on --home data/offline-demo --adapter fixture serve --open
+</code></pre>
+<p>另开终端，在同一个目录用以下两条命令测试依赖顺序。为避免误执行，只有明确标记为 fixture 的命令行任务才交给离线示例。示例把英文转成大写，不调用模型。</p>
+<pre><code class="language-sh">python -B -m always_on --home data/offline-demo --adapter fixture add &quot;import visits&quot; --request-id visits
+python -B -m always_on --home data/offline-demo --adapter fixture add &quot;count visits&quot; --after visits --request-id totals
+python -B -m always_on --home data/offline-demo inspect
+</code></pre>
+<p>在本机看板查看结果、运行诊断和依赖图。测试完成后，先停止示例服务，再按上方说明启动自己的队列。关闭网页后服务仍需保持运行。Ctrl+C 停止前台服务。不要在同一组端口重复启动调度器。</p>
+<p>各安装共用同一套核心源码，个人账户、服务配置、任务数据和专属授权由使用者保管。派单只提示宿主领取，渠道回执只记录投递状态。开发阶段与整项验收各自记录。</p>
+<p>需要执行多个步骤时，可为前后任务指定不同的外部 Harness。依赖负责排序，受信适配器负责交接和验证文件。</p>
+</details><h2>数据与升级</h2>
+<p>默认使用项目目录下的 data。可用环境变量 ALWAYS_ON_CONFIG 指向仓库外的 JSON 文件，设置 data_dir 和 port。也可用 ALWAYS_ON_DATA_DIR 指定目录。所有服务应使用同一目录和端口设置。请在独立的个人设备上运行，本机接口不适合共享主机。</p>
+<p>0.2 版的 work.db 与当前 queue.sqlite3 结构不同。保留旧工作区与回执，使用空目录启动新版。本版不自动迁移旧库，不继承旧版的推送授权。运行后请勿把工作目录整体发布。</p>
+<h2>核验与贡献</h2>
+<pre><code class="language-sh">python -B -m unittest discover -s tests -v
+python -B tools/verify_sources.py
+</code></pre>
+<p><a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/release-checklist.md">发布检查清单</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/SECURITY.md">安全与隐私</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/CONTRIBUTING.md">贡献说明</a></p><blockquote><p>下载并解压后，进入 docs 目录，双击 <a href="zh.html">zh.html</a> 即可离线体验。也可以单独打开 <a href="tour.html?lang=zh&amp;mode=live">七步演示</a> 或 <a href="board.html?lang=zh#scrum">需求看板</a>。看板使用虚构项目，支持中英文切换。</p></blockquote></article><div class="meta"><p><strong>Always Online</strong>　/　0.3.0 RC1　·　Python 3.11+　·　Windows 已验证　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> 限非商业使用</p></div></main><script>const other='index.html',loc='zh'</script><script>
  const frame=document.querySelector('iframe')
  let state=''
  window.addEventListener('message',ev=>{
@@ -109,4 +143,14 @@ python install.py</code></pre>
  try{localStorage.setItem('always-on.locale',loc)}catch{}
  document.querySelector('#lang').onclick=()=>{let visible=[...document.querySelectorAll('article[id]')].filter(a=>a.getBoundingClientRect().top<innerHeight*.45).pop()
  location.href=other+state+(visible?'#'+visible.id:'#home')}
- </script></html>
+ const shareButton=document.getElementById('share-link')
+ if(shareButton)shareButton.onclick=async()=>{
+  const url='https://woshidawenxi.github.io/always-on/zh.html'+(state||'?mode=project&step=-1')+(['#start','#home','#activity','#architecture','#example'].includes(location.hash)?location.hash:'')
+  const title=loc==='en'?'Copy link':'复制链接'
+  try{
+   await navigator.clipboard.writeText(url)
+   shareButton.textContent=loc==='en'?'Copied':'已复制'
+   setTimeout(()=>{shareButton.textContent=title},1700)
+  }catch{window.prompt(title,url)}
+ }
+</script></html>
