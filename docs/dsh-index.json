@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Always On",
+    "zh": "Always On"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-always-on",
+      "title": {
+        "en": "Always On",
+        "zh": "Always On · 本地任务队列"
+      },
+      "description": {
+        "en": "Control an existing Always On queue. Check status, pause intake or show the Windows widget. Requires a local checkout and runner. Noncommercial.",
+        "zh": "查询原需求池，暂停或恢复领取，显示 Windows 浮窗。需另行绑定本机项目和执行器，限非商用。"
+      },
+      "author": "Woshidawenxi",
+      "homepage": "https://github.com/Woshidawenxi/always-on/blob/main/docs/dsh.md",
+      "repository": {
+        "url": "https://github.com/Woshidawenxi/always-on"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797461965,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Woshidawenxi/always-on",
+            "commit": "da92054943767de0154e04ec83bc1bac6b8fc07d"
+          }
+        }
+      ]
+    }
+  ]
+}
