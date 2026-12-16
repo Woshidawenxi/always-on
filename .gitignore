@@ -126,3 +126,12 @@ data/
 __pycache__/
 *.local.json
 .env*
+
+!/plugin/GUIDE.md
+!/tests/test_plugin.py
+!/.agents/plugins/marketplace.json
+!/plugins/always/.codex-plugin/plugin.json
+!/plugins/always/skills/always/SKILL.md
+!/plugins/always/skills/always/switch.py
+!/docs/widget.png
+!/docs/widget.en.png

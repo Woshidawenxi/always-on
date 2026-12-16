@@ -8,7 +8,13 @@
 | :--- | :--- | :--- |
 | ![Collect](docs/inbox.en.svg)<br>**Fill one backlog**<br>Add requests from the web, CLI or a work list. Each keeps its original brief, prerequisites and progress. | ![Run](docs/sequence.en.svg)<br>**Keep work moving**<br>Connect a runner. Your agent picks up the next ready task without waiting for another prompt. | ![Decide](docs/reply.en.svg)<br>**Let one task wait**<br>Your agent saves a question on the task and moves on to independent work. A reply triggers another check. |
 
-**Always Online**　/　0.3.0 RC1 · Python 3.11+ · Tested on Windows · [PolyForm Noncommercial 1.0.0](LICENSE)
+**Always Online**　/　0.3.0 RC4 · Python 3.11+ · Tested on Windows · [PolyForm Noncommercial 1.0.0](LICENSE)
+
+## [Codex plugin · Windows desktop switch](plugin/GUIDE.md)
+
+Queue the work and say “Start Always On”. A connected runner picks up the next ready task. Pause stops new claims. Hiding the widget keeps work moving.
+
+<img src="docs/widget.en.png" width="250" alt="Codex plugin · Windows desktop switch">
 
 ## Install with Codex
 

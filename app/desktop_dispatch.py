@@ -69,6 +69,7 @@ def deliver(broker, snapshot, settings):
             message=f"Queue development phase {target} in {Path(__file__).parent}. Recheck the phase authorization, pause, dependencies and quota. Use queue_phases.claim(queue_store, phase_id='{target}'). Execute only if claimed. Save verified receipts with queue_phases.finish. Leave whole-task acceptance unchanged."
         else:
             continue
+        message += " Report the concrete task in plain language, what changed, evidence and remaining work. Never report only an ID."
         if not idle(current_history(settings)):
             return 'host_busy_or_unknown'
         with broker.connect() as db:

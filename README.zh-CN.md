@@ -8,7 +8,13 @@
 | :--- | :--- | :--- |
 | ![集中交代](docs/inbox.svg)<br>**一次交代多件事**<br>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。 | ![连续执行](docs/sequence.svg)<br>**做完一项，再领下一项**<br>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。 | ![等你决定](docs/reply.svg)<br>**有事等你，其他照做**<br>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。 |
 
-**Always Online**　/　0.3.0 RC1　·　Python 3.11+　·　Windows 已验证　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
+**Always Online**　/　0.3.0 RC4　·　Python 3.11+　·　Windows 已验证　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
+
+## [Codex 插件 · Windows 桌面开关](plugin/GUIDE.md)
+
+把任务排好，说「开启 Always On」。接好执行器，做完一项就领下一项。暂停只停止新领取，隐藏浮窗仍可继续。
+
+<img src="docs/widget.png" width="250" alt="Codex 插件 · Windows 桌面开关">
 
 ## 用 Codex 安装
 
