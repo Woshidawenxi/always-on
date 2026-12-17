@@ -2,6 +2,8 @@
 
 **[产品主页 ↗](https://woshidawenxi.github.io/always-on/zh.html)**　·　**[交互架构图 ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=zh&mode=live)**
 
+[![你去忙，Agent 接着干。给 Codex 装个开关。提交密度为示意。](docs/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
+
 **always-on** 是给 Codex CLI 等编程 Agent 用的本地任务队列。装好 Codex 插件、接上执行器，点一下 Windows 桌面开关，Agent 就会做完一项再领下一项。遇到需要你拍板的问题，它会保存进度，先做不依赖这个答案的任务。
 
 ## [Codex 插件 · Windows 桌面开关](plugin/GUIDE.md)

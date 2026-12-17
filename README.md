@@ -2,6 +2,8 @@
 
 **[Interactive homepage ↗](https://woshidawenxi.github.io/always-on/)**　·　**[Interactive architecture ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=en&mode=live)**
 
+[![Step away. Work goes on. A desktop switch for Codex. Illustrative commit activity.](docs/hero-en.png)](https://woshidawenxi.github.io/always-on/)
+
 **always-on** is a local task queue for Codex CLI and other coding agents. With the Codex plugin and a runner connected, flip the Windows desktop switch once. As each task finishes, your agent picks up the next one that’s ready. If it needs your input, it saves progress and moves on to independent work.
 
 ## [Codex plugin · Windows desktop switch](plugin/GUIDE.md)
