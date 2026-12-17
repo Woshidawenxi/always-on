@@ -36,3 +36,27 @@ class PluginTest(unittest.TestCase):
             state = json.loads(run(plugin, "status").stdout)
             self.assertTrue(state["paused"])
             self.assertEqual(state["queued"], 1)
+
+    def test_local_activity_counts_finishes_not_claims(self):
+        import datetime
+        import sqlite3
+        import ast
+        source = Path(__file__).resolve().parents[1] / 'plugins/always/skills/always/switch.py'
+        tree = ast.parse(source.read_text('utf8'))
+        node = next(n for n in tree.body if getattr(n, 'name', '') == 'completed_hours')
+        env = dict(datetime=datetime, sqlite3=sqlite3)
+        exec(compile(ast.Module([node], type_ignores=[]), str(source), 'exec'), env)
+        now = datetime.datetime(2026, 1, 4, 12, 30)
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / 'activity.db'
+            con = sqlite3.connect(db)
+            con.execute('CREATE TABLE events(at,task,event)')
+            for days, status in [(0,'done'), (6,'done'), (6,'done'), (7,'done'),
+                                 (-1,'done'), (1,'claimed'), (0,'needs_review')]:
+                stamp = (now-datetime.timedelta(days=days)).astimezone(datetime.timezone.utc)
+                con.execute('INSERT INTO events VALUES (?,?,?)',(stamp.isoformat(),'job',status))
+            con.commit()
+            con.close()
+            start, grid = env['completed_hours'](db,now)
+            self.assertEqual(start, datetime.date(2025,12,29))
+            self.assertEqual((grid[0][12],grid[-1][12],sum(map(sum,grid))),(2,1,3))

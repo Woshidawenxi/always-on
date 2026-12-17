@@ -1,6 +1,21 @@
+# Always On · One click. Your agent keeps working.
+
 **[Interactive homepage ↗](https://woshidawenxi.github.io/always-on/)**　·　**[Interactive architecture ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=en&mode=live)**
 
-**always-on** is a local task queue for Codex CLI and other AI coding agents. Queue tasks with dependencies and connect a runner. When a task needs your input, the agent saves its progress and picks up independent work while it waits.
+**always-on** is a local task queue for Codex CLI and other coding agents. With the Codex plugin and a runner connected, flip the Windows desktop switch once. As each task finishes, your agent picks up the next one that’s ready. If it needs your input, it saves progress and moves on to independent work.
+
+## [Codex plugin · Windows desktop switch](plugin/GUIDE.md)
+
+After installing the plugin and connecting a runner, flip the desktop switch or select the always skill in Codex and say “Start Always On”.
+
+**Hide** keeps the queue running out of sight. **Pause** stops new tasks from starting and lets active work finish.
+
+**Activity**　Open the three-dot menu to see hourly task completions over the last seven days. The chart counts local queue completions, not GitHub commits or model usage.
+
+<img src="docs/widget.en.png" width="250" alt="Codex plugin · Windows desktop switch">
+
+
+[WorkBuddy](plugins/always/README.md) · [DeepSeek Harness](docs/dsh.md)
 
 [![always-on · Step away. Work continues. One backlog for your agent.](docs/overview.en.png)](https://woshidawenxi.github.io/always-on/)
 
@@ -10,15 +25,9 @@
 
 **Always Online**　/　0.3.0 RC4 · Python 3.11+ · Tested on Windows · [PolyForm Noncommercial 1.0.0](LICENSE)
 
-## [Codex plugin · Windows desktop switch](plugin/GUIDE.md)
+## Start the local dashboard with Codex
 
-Queue the work and say “Start Always On”. A connected runner picks up the next ready task. Pause stops new claims. Hiding the widget keeps work moving.
-
-<img src="docs/widget.en.png" width="250" alt="Codex plugin · Windows desktop switch">
-
-## Install with Codex
-
-Paste this into Codex with a new working folder open.
+To try the dashboard first, open a new folder in Codex and paste the prompt below. Install the desktop plugin separately using the guide above.
 
 ```text
 Clone https://github.com/Woshidawenxi/always-on

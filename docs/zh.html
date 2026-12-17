@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>always-on | Codex CLI 与编程 Agent 的本地任务队列</title>
-<meta name="description" content="用 always-on 为 Codex CLI 等编程 Agent 安排任务、设置依赖、查看进度。等你答复时，Agent 可以先做其他任务。在线体验需求看板，或用 Codex 安装到本机。">
+<meta name="description" content="always-on 是面向 Codex CLI 等编程 Agent 的本地任务队列。通过 Codex 插件和 Windows 桌面开关启动，按依赖执行任务，在看板上查看进度。">
 <link rel="canonical" href="https://woshidawenxi.github.io/always-on/zh.html">
 <link rel="alternate" hreflang="en" href="https://woshidawenxi.github.io/always-on/">
 <link rel="alternate" hreflang="zh-CN" href="https://woshidawenxi.github.io/always-on/zh.html">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://woshidawenxi.github.io/always-on/zh.html">
 <meta property="og:title" content="always-on | Codex CLI 与编程 Agent 的本地任务队列">
-<meta property="og:description" content="用 always-on 为 Codex CLI 等编程 Agent 安排任务、设置依赖、查看进度。等你答复时，Agent 可以先做其他任务。在线体验需求看板，或用 Codex 安装到本机。">
+<meta property="og:description" content="always-on 是面向 Codex CLI 等编程 Agent 的本地任务队列。通过 Codex 插件和 Windows 桌面开关启动，按依赖执行任务，在看板上查看进度。">
 <meta property="og:image" content="https://woshidawenxi.github.io/always-on/overview.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -21,7 +21,7 @@
   "@type": "SoftwareSourceCode",
   "@id": "https://woshidawenxi.github.io/always-on/#source",
   "name": "always-on",
-  "description": "用 always-on 为 Codex CLI 等编程 Agent 安排任务、设置依赖、查看进度。等你答复时，Agent 可以先做其他任务。在线体验需求看板，或用 Codex 安装到本机。",
+  "description": "always-on 是面向 Codex CLI 等编程 Agent 的本地任务队列。通过 Codex 插件和 Windows 桌面开关启动，按依赖执行任务，在看板上查看进度。",
   "url": "https://woshidawenxi.github.io/always-on/zh.html",
   "inLanguage": "zh-CN",
   "codeRepository": "https://github.com/Woshidawenxi/always-on",
@@ -80,10 +80,10 @@ header nav #share-link:hover{background:#ecf9f5}
 @media(max-width:860px){header nav b{flex:1 0 auto}header nav .repository{order:0;margin-left:auto}header nav #lang{margin-left:0}header nav #share-link,header nav #lang{font-size:13px;padding:5px 7px}}
 @media(max-width:480px){header nav b{font-size:18px;gap:5px}header nav b img{width:25px}header nav .repository,header nav a{font-size:12px;padding:4px 3px}}
 @media(max-width:365px){header nav b{flex-basis:100%;padding:4px 0}header nav .repository{margin-left:0}}
-</style>
+.demo-switch{position:relative;padding:0 0 7% 8%}.hero .switch-link{position:absolute;left:0;bottom:0;width:36%;max-width:235px}.hero .switch-link img{width:100%;height:auto;display:block;transform:none;border:0;box-shadow:0 10px 32px #021e29aa;border-radius:16px}.hero .tools{display:flex;flex-wrap:wrap;gap:9px}</style>
 </head>
 <body>
-<header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero"><div><small>ALWAYS ONLINE　 /　 0.3.0 RC4</small><h1>你去忙，<br><strong>Agent 接着做。</strong></h1><p>always-on 是给 Codex CLI 等编程 Agent 用的本地任务队列。接好执行器，做完一项再领一项。等你答复时，其他任务照常推进。</p><div class="tools"><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a></div><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div><a href="board.html?lang=zh#scrum"><img alt="模拟门店项目的实际 Scrum 界面" src="result.png"></a></section><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
+<header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero"><div><small>CODEX PLUGIN　 /　 0.3.0 RC4</small><h1>一键开启，<br><strong>Agent 接着干。</strong></h1><p>把任务排进需求池，接好执行器。用 Codex 插件一键开工，Agent 做完一项再领下一项。有事等你拍板，其他能做的照常推进。</p><div class="tools"><a class="btn" href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md">Windows 桌面开关 · 安装插件 ↗</a><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a></div><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div><div class="demo-switch"><a href="board.html?lang=zh#scrum"><img alt="模拟门店项目的实际 Scrum 界面" src="result.png"></a><a class="switch-link" href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md"><img src="widget.png" alt="Windows 桌面开关 · 安装插件"></a></div></section><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
 <p>你去开会时，下一项工作还要等你回来安排吗？接好执行器，准备就绪的任务可以接着做。</p><div class="pair"><a href="manual.svg"><img src="manual.svg" alt="未接入 always-on"></a><a href="queued.svg"><img src="queued.svg" alt="接入 always-on"></a></div><p><strong>模拟示意</strong>　两图用同一时段的两组虚构提交记录展示两种工作节奏。实际看板统计任务活动和用量。提交频率取决于任务、执行器和提交配置。</p>
 <p>本机服务启动后，打开<a href="activity.png">活动</a>，点年度热图中的一天，查看每小时的活动次数或 Token 用量。缺少用量记录时显示「未知」。</p>
 <p><a href="activity.png">查看活动页面示例</a></p>
@@ -133,8 +133,8 @@ header nav #share-link:hover{background:#ecf9f5}
 <li><strong>让代码守着队列。</strong> 有变更就检查，空闲时超时再查。查库不用模型，也不用先给每一项设闹钟。</li>
 <li><strong>把决定留给你。</strong> 执行结果、检查点和问题保存在本机。默认本地收件，微信、飞书和邮件按需授权。</li>
 </ol>
-<p><strong>运行条件</strong>　电脑和服务要保持运行。自动干活需要接好宿主或执行器，关掉网页不影响后台。</p></article><article id="start"><div class="kicker">04　/　快速开始</div><h2>用 Codex 安装</h2><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md"><strong>Codex 插件 · Windows 桌面开关 ↗</strong></a></p><p>把任务排好，说「开启 Always On」。接好执行器，做完一项就领下一项。暂停只停止新领取，隐藏浮窗仍可继续。</p><img src="widget.png" style="width:230px;max-width:100%;height:auto" alt="Codex 插件 · Windows 桌面开关">
-<p>把这段话发给 Codex。首次运行需要 Python 3.11 及以上版本，会在项目内创建独立环境。上面的门店示例仅用于演示。</p><blockquote><p id="prompt">克隆 https://github.com/Woshidawenxi/always-on ，按 INSTALL.md 安装并验证，启动本地看板。保留空队列，先不开启模型执行和外部通知。</p></blockquote>
+<p><strong>运行条件</strong>　电脑和服务要保持运行。自动干活需要接好宿主或执行器，关掉网页不影响后台。</p></article><article id="start"><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/plugins/always/README.md">WorkBuddy ↗</a>　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/dsh.md">DeepSeek Harness ↗</a></p><div class="kicker">04　/　快速开始</div><h2>用 Codex 安装</h2><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md"><strong>Codex 插件 · Windows 桌面开关 ↗</strong></a></p><p>安装插件并接好执行器后，点桌面开关，或在 Codex 中选择 always 技能，说「开启 Always On」。</p><p><strong>隐藏</strong>只收起浮窗，队列继续运行。<strong>暂停</strong>会停止领取新任务，正在执行的任务可以收尾。</p><p><strong>完成热力图</strong>　点开浮窗的三点菜单，查看最近 7 天每小时完成的任务数。数据来自本地队列，不代表 GitHub 提交数或模型用量。</p><img src="widget.png" style="width:230px;max-width:100%;height:auto" alt="Codex 插件 · Windows 桌面开关">
+<p>只想先试试？把下面的指令发给 Codex，启动空白看板和本地服务。需要 Python 3.11 及以上版本。桌面插件请按上方指南另装。</p><blockquote><p id="prompt">克隆 https://github.com/Woshidawenxi/always-on ，按 INSTALL.md 安装并验证，启动本地看板。保留空队列，先不开启模型执行和外部通知。</p></blockquote>
 <div class="tools"><button id="copy">复制安装指令</button><a href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><a href="https://github.com/Woshidawenxi/always-on/archive/refs/heads/main.zip">下载 ZIP</a></div>
 <h2>在终端安装</h2><pre><code>git clone https://github.com/Woshidawenxi/always-on.git
 cd always-on

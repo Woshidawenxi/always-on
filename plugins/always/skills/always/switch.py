@@ -106,6 +106,26 @@ def show():
                      stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 
 
+def completed_hours(database, now=None):
+    """Local calendar, oldest to newest. Count successful whole-task events."""
+    now = now or datetime.datetime.now()
+    first = now.date() - datetime.timedelta(days=6)
+    cells = [[0] * 24 for _ in range(7)]
+    start = datetime.datetime.combine(first, datetime.time()).timestamp()
+    from contextlib import closing
+    with closing(sqlite3.connect(database.as_uri()+'?mode=ro', uri=True, timeout=.15)) as conn:
+        entries = conn.execute(
+            "SELECT at FROM events WHERE event='done' AND task IS NOT NULL "
+            "AND julianday(at) BETWEEN julianday(?, 'unixepoch') AND julianday(?, 'unixepoch')",
+            (start, now.timestamp())).fetchall()
+    for stamp, in entries:
+        dt = datetime.datetime.fromisoformat(stamp).astimezone()
+        offset = (dt.date()-first).days
+        if 0 <= offset < 7:
+            cells[offset][dt.hour] += 1
+    return first, cells
+
+
 def widget():
     import tkinter as tk
     user=ctypes.windll.user32
@@ -201,7 +221,7 @@ def widget():
         win.attributes('-topmost',True)
         key='#fe00ff'
         win.attributes('-transparentcolor',key)
-        wide,high=u(272),u(288)
+        wide,high=u(272),u(441)
         box=tk.Canvas(win,width=wide,height=high,bg=key,bd=0,highlightthickness=0)
         box.pack()
         def rounded(x,y,w,h,r,col):
@@ -209,8 +229,8 @@ def widget():
             return box.create_polygon(*map(u,coords),smooth=True,splinesteps=16,fill=col)
         def txt(x,y,value,size,col,bold=False,anchor='w'):
             return box.create_text(u(x),u(y),anchor=anchor,text=value,fill=col,font=('Microsoft YaHei UI',-u(size),'bold' if bold else 'normal'))
-        rounded(0,0,272,288,18,'#31525c')
-        rounded(1,1,270,286,17,'#102d38')
+        rounded(0,0,272,441,18,'#31525c')
+        rounded(1,1,270,439,17,'#102d38')
         txt(18,22,'Always On',15,'#ffffff',True)
         enabled=last.get('enabled')
         ok=last.get('scheduler')
@@ -227,6 +247,41 @@ def widget():
         short=name
         while short and font.measure(short+'…')>u(220):short=short[:-1]
         box.create_text(u(24),u(84),anchor='w',text=short+('…' if short!=name else ''),font=font,fill='white')
+        rounded(13,112,246,146,10,'#183b45')
+        now=datetime.datetime.now()
+        try:
+            first,cells=completed_hours(DB,now)
+        except (OSError,sqlite3.Error,ValueError,OverflowError):
+            cells=None
+        def hint(e=None):
+            if not cells:return
+            h=int((e.x/scale-42)//8.6) if e else -1
+            day=int((e.y/scale-154)//10) if e else -1
+            value=default
+            if 0<=h<24 and 0<=day<7 and (day<6 or h<=now.hour):
+                date=first+datetime.timedelta(days=day)
+                n=cells[day][h]
+                value=f'{date:%m/%d}   {h:02}:00–{h:02}:59   '+tr(f'完成 {n} 项',f'{n} completed')
+            box.itemconfigure(info,text=value)
+        if cells is None:
+            txt(136,184,tr('完成记录暂不可用','Activity unavailable'),12,'#bdd4da',anchor='center')
+        else:
+            total=sum(map(sum,cells))
+            txt(23,128,tr('近 7 天完成','Completed · 7 days'),11,'#dff9f3',True)
+            txt(248,128,tr(f'{total} 项',str(total)),12,'#91ebca',True,'e')
+            for h in (0,6,12,18,23):
+                txt(46+h*8.6,144,str(h).zfill(2),9,'#9cc1c6',anchor='center')
+            for day,row in enumerate(cells):
+                y=154+10*day
+                txt(28,y+4,(first+datetime.timedelta(days=day)).strftime('%d'),9,'#9cc1c6',anchor='center')
+                for hour,n in enumerate(row):
+                    color=('#30535d','#1b997c','#34d4a2','#a4f5c4')[min(n,3)]
+                    if day==6 and hour>now.hour:color='#102f39'
+                    rounded(42+hour*8.6,y,7,8,1.5,color)
+            default=tr(f'今天 {sum(cells[-1])} 项  ·  每格 1 小时',f'Today {sum(cells[-1])}  ·  1 hour per cell')
+            info=txt(22,240,default,10,'#c2e0de')
+            for i,col in enumerate(('#30535d','#1b997c','#34d4a2','#a4f5c4')):
+                rounded(209+i*10,236,7,8,1.5,col)
         rows=[('≡',tr('需求列表','Requests'),lambda:webbrowser.open(URL),'↗'),
               ('☷',tr('任务管理','Manage tasks'),lambda:webbrowser.open(URL.split('/projects')[0]+'/manage'),'↗'),
               ('–',tr('仅隐藏浮窗','Hide widget'),root.destroy,''),
@@ -240,18 +295,18 @@ def widget():
             if i>=0:
                 dismiss()
                 rows[i][2]()
-        ys=[132,172,226,266]
+        ys=[285,325,379,419]
         for i,(ico,text,fn,end) in enumerate(rows):
             y=ys[i]
             bg.append(rounded(10,y-18,252,36,9,'#102d38'))
             txt(29,y,ico,17,'#89e6cc' if i!=3 else '#ffb5a3',True,'center')
             txt(53,y,text,13,'#ecf6f6' if i!=3 else '#ffbcaa')
             txt(241,y,end,15,'#a5c8ce',False,'center')
-        box.create_line(u(19),u(199),u(252),u(199),fill='#30505b')
+        box.create_line(u(19),u(352),u(252),u(352),fill='#30505b')
         def hit(e):
             return next((i for i,y in enumerate(ys) if abs(e.y-u(y))<u(18) and u(10)<e.x<u(262)),-1)
-        box.bind('<Motion>',lambda e:mark(hit(e)))
-        box.bind('<Leave>',lambda e:mark(-1))
+        box.bind('<Motion>',lambda e:(mark(hit(e)),hint(e)))
+        box.bind('<Leave>',lambda e:(mark(-1),hint()))
         box.bind('<ButtonRelease-1>',lambda e:invoke(hit(e)))
         win.bind('<Down>',lambda e:mark((focus[0]+1)%4))
         win.bind('<Up>',lambda e:mark((focus[0]-1)%4 if focus[0]>=0 else 3))

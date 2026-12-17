@@ -1,6 +1,21 @@
+# Always On · 一键开启，Agent 接着干。
+
 **[产品主页 ↗](https://woshidawenxi.github.io/always-on/zh.html)**　·　**[交互架构图 ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=zh&mode=live)**
 
-**always-on** 是给 Codex CLI 等编程 Agent 用的本地任务队列。一次排好多项任务，接上执行器，Agent 就能按依赖顺序领取任务。遇到需要你决定的问题，它会保留进度，先做其他能做的事。
+**always-on** 是给 Codex CLI 等编程 Agent 用的本地任务队列。装好 Codex 插件、接上执行器，点一下 Windows 桌面开关，Agent 就会做完一项再领下一项。遇到需要你拍板的问题，它会保存进度，先做不依赖这个答案的任务。
+
+## [Codex 插件 · Windows 桌面开关](plugin/GUIDE.md)
+
+安装插件并接好执行器后，点桌面开关，或在 Codex 中选择 always 技能，说「开启 Always On」。
+
+**隐藏**只收起浮窗，队列继续运行。**暂停**会停止领取新任务，正在执行的任务可以收尾。
+
+**完成热力图**　点开浮窗的三点菜单，查看最近 7 天每小时完成的任务数。数据来自本地队列，不代表 GitHub 提交数或模型用量。
+
+<img src="docs/widget.png" width="250" alt="Codex 插件 · Windows 桌面开关">
+
+
+[WorkBuddy](plugins/always/README.md) · [DeepSeek Harness](docs/dsh.md)
 
 [![always-on · 你去忙，Agent 接着做。把需求放进同一个池子，Agent 按依赖领取任务。](docs/overview.png)](https://woshidawenxi.github.io/always-on/zh.html)
 
@@ -10,15 +25,9 @@
 
 **Always Online**　/　0.3.0 RC4　·　Python 3.11+　·　Windows 已验证　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
 
-## [Codex 插件 · Windows 桌面开关](plugin/GUIDE.md)
+## 用 Codex 启动本地看板
 
-把任务排好，说「开启 Always On」。接好执行器，做完一项就领下一项。暂停只停止新领取，隐藏浮窗仍可继续。
-
-<img src="docs/widget.png" width="250" alt="Codex 插件 · Windows 桌面开关">
-
-## 用 Codex 安装
-
-用 Codex 打开一个新目录，粘贴下面这段话。
+只想先看看需求池？用 Codex 打开一个新目录，粘贴下面这段话。它会启动本地看板，桌面插件需按上方指南另装。
 
 ```text
 克隆 https://github.com/Woshidawenxi/always-on

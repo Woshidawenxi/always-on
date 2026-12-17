@@ -45,3 +45,9 @@ Pause and exit from the menu first. Remove the plugin without deleting the queue
 codex plugin remove always@always-on-local
 codex plugin marketplace remove always-on-local
 ~~~
+
+### Activity / 完成热力图
+
+Open the three-dot menu to see completed task events for the last seven local calendar days. Hover for hourly counts. Shades mean 0, 1, 2 or 3+ completions. Future hours are dark. Reopen to refresh. No GitHub or model API calls.
+
+三点菜单按本地自然日展示最近七天的任务完成次数。悬停看每小时明细，颜色依次表示 0、1、2、3 次及以上，未来时段单独置暗。重新打开时刷新。只读本地完成事件，不统计 GitHub 提交、请求量或 Token。

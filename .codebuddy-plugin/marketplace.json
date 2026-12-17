@@ -1,0 +1,15 @@
+{
+  "name": "always-on-community",
+  "owner": {
+    "name": "Woshidawenxi"
+  },
+  "plugins": [
+    {
+      "name": "always-on",
+      "version": "0.3.0-rc.4",
+      "description": "Always On · 用自然语言或桌面开关控制本地任务队列，按依赖连续执行。需要单独运行本地服务和执行器。",
+      "description_en": "Start, pause and inspect a local task queue. Requires a connected runner and a running service.",
+      "source": "./plugins/always"
+    }
+  ]
+}
