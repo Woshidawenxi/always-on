@@ -1,3 +1,11 @@
+# Always On · macOS / Windows
+
+Use the [desktop installer](../INSTALL.md) from the cloned repository. On macOS run `./start.command --codex-plugin`. On Windows run `.\desktop.cmd --codex-plugin`. Do not replace an existing binding. Keep the process running. Select an installed CLI in conversation. The queue starts paused on first use.
+
+请在对话中说「检查 Always On 可用工具」。选择执行工具并完成登录，明确派单后再开启队列。暂停后保留未领取的需求，隐藏浮窗不影响运行。任务完成后按编号核对结果。用户数据保留在本地，卸载插件前请先暂停并退出。
+
+## Legacy Windows control setup
+
 # Always On · Codex plugin / 桌面插件
 
 Windows · Python 3.11+ with Tk · Git · Codex CLI with plugin support

@@ -189,6 +189,6 @@ class SharedQueue(unittest.TestCase):
         from queue_config import load,WECHAT
         self.assertFalse(load()['email_enabled'])
         self.assertFalse(WECHAT)
-        self.assertEqual(load()['data_dir'],self.base)
+        self.assertEqual(load()['data_dir'],self.base.resolve())
 
 if __name__=='__main__':unittest.main()

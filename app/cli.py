@@ -3,23 +3,32 @@ import argparse, datetime, json, os, threading, time, sqlite3
 from pathlib import Path
 
 
-def run_one(mode):
+def run_one(mode, *, admitted=None):
     import queue_store as q
     import dispatch_control as dc
     import execution_log as journal
     import runner_adapters as adapters
     state=q.snapshot()
     ready=dc.analyze(state,q.now())['ready']
+    if admitted is not None:
+        ready=[key for key in ready if key in admitted]
     if not ready:return 'idle'
     target=ready[0]
     props={}
     def authorized(db,row):
-        if dc.current(db,q.now())['ready'][:1]!=[target] or row['kind']!='task':return False
+        candidates=dc.current(db,q.now())['ready']
+        if admitted is not None:
+            if admitted.get(target)!=(row['title'],row['prompt']):return False
+            candidates=[key for key in candidates if key in admitted]
+        if candidates[:1]!=[target] or row['kind']!='task':return False
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='runner_requests'").fetchone():return False
         info=db.execute("SELECT metadata FROM runner_requests WHERE task=?",(target,)).fetchone()
         if not info:return False
         props.update(json.loads(info[0]))
         if props['adapter']!=mode:return False
+        if mode=='desktop':
+            import portable
+            if admitted is None or target not in portable.approved(db):return False
         if mode=='external':adapters.check_alias(props['runner'])
         return True
     claim=q.claim(target,guard=authorized)
@@ -35,7 +44,8 @@ def run_one(mode):
         prompt=task['prompt']
         row=journal.start(root,target,prompt,props['runner'] or mode,project=props['project'],requirement=task['title'],group=props['group'])
         ctx=journal.active.set((root,row))
-        result,tokens=adapters.external(prompt,props['runner']) if mode=='external' else adapters.adapter(mode)(prompt)
+        if mode=='desktop':result,tokens=adapters.desktop(prompt,props['runner'])
+        else:result,tokens=adapters.external(prompt,props['runner']) if mode=='external' else adapters.adapter(mode)(prompt)
         journal.finish(root,row,'awaiting_commit',result,tokens)
         q.finish(target,lease,'done',result)
     except Exception as exc:

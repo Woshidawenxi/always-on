@@ -1,6 +1,6 @@
 # always-on
 
-> A local-first task queue for Codex CLI and other AI coding agents. A runner picks up ready tasks in dependency order. A question can pause one task while unrelated work continues.
+> A macOS and Windows local task queue for Codex CLI and other AI coding agents. A runner picks up ready tasks in dependency order. A question can pause one task while unrelated work continues.
 
 The queue stores tasks, questions and checkpoints in SQLite. Replies go back to the original task for the runner to check. Idle queue checks do not call a model. The computer and service must stay on.
 
@@ -19,3 +19,5 @@ The queue stores tasks, questions and checkpoints in SQLite. Replies go back to 
 - [Runner integration](https://github.com/Woshidawenxi/always-on/blob/main/docs/harness.md) — the optional Codex CLI runner is read-only. Modifying a repository or committing code requires a separately authorized runner.
 - [Security and privacy](https://github.com/Woshidawenxi/always-on/blob/main/.github/SECURITY.md) — local data and authorization boundaries.
 - [License](https://github.com/Woshidawenxi/always-on/blob/main/LICENSE) — PolyForm Noncommercial 1.0.0.
+
+Desktop CLI adapters: Codex, Claude Code, Cursor Agent, CodeBuddy (WorkBuddy), Antigravity, Kimi Code, DeepSeek Harness. See INSTALL.md for setup.

@@ -1,0 +1,16 @@
+{
+  "name": "always-on-community",
+  "owner": {
+    "name": "Woshidawenxi"
+  },
+  "plugins": [
+    {
+      "name": "always-on",
+      "source": "./plugins/always",
+      "description": "Control an explicitly bound local Always On dashboard."
+    }
+  ],
+  "metadata": {
+    "description": "Local controls for your existing Always On dashboard."
+  }
+}

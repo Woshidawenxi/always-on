@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-always-on",
-  "version": "0.1.0",
+  "version": "0.3.0-rc.5",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "description": "Control an existing Always On queue from DeepSeek Harness",

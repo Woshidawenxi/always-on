@@ -1,4 +1,4 @@
-"""Thin Windows control for the existing queue."""
+"""Bound desktop control for the existing queue."""
 import argparse
 import ctypes
 import datetime
@@ -19,24 +19,48 @@ def tr(zh,en):
 PREF = Path.home()/'.always-on-control'
 TITLE = 'Always On'
 binding = PREF/'checkout.json'
-if sys.argv[1:] == ['bind']:
+if sys.argv[1:] in (['bind'], ['bind-mac-board'], ['bind-desktop']):
+    mac = sys.argv[1] == 'bind-mac-board'
+    if mac and sys.platform != 'darwin':
+        raise SystemExit('Mac board binding requires macOS.')
     checkout = Path(__file__).resolve().parents[4]
     if not (checkout/'app/queue_store.py').is_file() or not (checkout/'always_on.py').is_file():
         raise SystemExit('Run bind from the trusted checkout, not the plugin cache.')
     PREF.mkdir(mode=0o700, exist_ok=True)
-    if binding.exists() and json.loads(binding.read_bytes()) != str(checkout):
+    target = {'mac_board': str(checkout)} if mac else str(checkout)
+    if sys.argv[1]=='bind-desktop':
+        target={'desktop':str(checkout)}
+    if binding.exists() and json.loads(binding.read_bytes()) != target:
         raise SystemExit('Already bound. Stop the widget and remove the old checkout.json first.')
-    binding.write_text(json.dumps(str(checkout)), encoding='utf8')
+    if not binding.exists():
+        with binding.open('x', encoding='utf8') as stream:
+            json.dump(target, stream)
     print('Bound / 已绑定', checkout)
     raise SystemExit(0)
 if not binding.is_file():
     raise SystemExit('Run python -I -B plugins/always/skills/always/switch.py bind from the trusted checkout.')
-ROOT = Path(json.loads(binding.read_bytes())).resolve(strict=True)
+bound = json.loads(binding.read_bytes())
+mac_board = isinstance(bound, dict) and set(bound) == {'mac_board'}
+desktop = isinstance(bound,dict) and set(bound)=={'desktop'}
+ROOT = Path(bound['desktop'] if desktop else bound['mac_board'] if mac_board else bound).resolve(strict=True)
+if desktop:
+    runtime=ROOT/'.venv'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+    if runtime.is_file() and Path(sys.prefix).resolve()!=(ROOT/'.venv').resolve():
+        raise SystemExit(subprocess.call([str(runtime),'-IB','-X','utf8',str(Path(__file__).resolve()),*sys.argv[1:]]))
 if any(os.getenv(k) for k in ('ALWAYS_ON_DATA_DIR','ALWAYS_ON_CONFIG','CODEX_QUEUE_CONFIG')):
     raise SystemExit('Use the configured checkout without environment overrides.')
 if (ROOT/'site.local.json').exists() and json.loads((ROOT/'site.local.json').read_bytes()).get('legacy_env'):
     raise SystemExit('Unsupported deployment.')
+if mac_board:
+    if sys.platform != 'darwin' or not (ROOT/'app/macos_board.py').is_file():
+        raise SystemExit('Missing macOS board.')
+    board = Path.home()/'Library'/'Application Support'/'Always On'/'Mac Board'
+    os.environ['ALWAYS_ON_DATA_DIR'] = str(board/'data')
+    os.environ['ALWAYS_ON_CONFIG'] = str(board/'config.local.json')
 sys.path.insert(0, str(ROOT/'app'))
+if desktop:
+    import portable
+    board=portable.configure()
 import queue_config
 cfg=queue_config.load()
 DATA=cfg['data_dir']
@@ -48,6 +72,8 @@ URL = 'http://127.0.0.1:'+str(cfg['port'])+'/projects#list'
 
 def health():
     try:
+        if desktop:
+            return 0 <= time.time()-(DATA/'desktop-heartbeat').stat().st_mtime < 12
         report = json.loads((DATA/'event-scheduler-status.json').read_bytes())
         ago = time.time()-datetime.datetime.fromisoformat(report['at']).timestamp()
         return 0 <= ago < 95 and not report.get('dispatch_error') and report.get('mode')=='event_driven'
@@ -67,11 +93,15 @@ def state(full=False):
         held = c.execute("SELECT count(*) FROM tasks WHERE status='held'").fetchone()[0]
         paused = flags.get('paused')=='true'
         drain = flags.get('drain_only')=='true'
-        out = dict(enabled=not paused and not drain, paused=paused, drain_only=drain,
+        out = dict(instance='desktop' if desktop else 'mac-board' if mac_board else 'checkout', enabled=not paused and not drain, paused=paused, drain_only=drain,
                    scheduler=health(), running=active, queued=queued, held=held,
                    last_done=latest[0] if latest else None)
         if full:
             import dispatch_control as dc, queue_store as q
+            if (ROOT/'app/first_run.py').is_file():
+                import first_run
+                if first_run.first(DATA):
+                    out['setup_available']=True
             result=dc.current(c,q.now())
             out['ready']=[c.execute('SELECT title FROM tasks WHERE id=?',(i,)).fetchone()[0] for i in result['ready']]
             out['development']=len(result['development'])
@@ -84,11 +114,11 @@ def set_mode(on):
     import queue_store as q
     import event_scheduler
     s=state()
-    if on and (s['drain_only'] or not s['scheduler']):
+    if on and (s['drain_only'] or (not mac_board and not s['scheduler'])):
         raise RuntimeError(tr('收尾保护中','Draining') if s['drain_only'] else tr('调度器待检查','Check service'))
     if s['paused']==on:
         q.mutate('pause',{'paused':not on})
-    if on:
+    if on and not mac_board and not desktop:
         event_scheduler.notify()
     s=state()
     if s['paused']==on:
@@ -189,13 +219,16 @@ def widget():
         x=158 if on else 140
         c.create_oval(u(x),u(18),u(x+18),u(36),fill='white',width=0)
         label(186,25,'⋮',20,'#cce6e4')
+    def hide():
+        root.withdraw() if desktop else root.destroy()
     def tick():
         if (PREF/'hide.flag').exists():
             (PREF/'hide.flag').unlink(missing_ok=True)
-            root.destroy()
-            return
+            hide()
+            if not desktop:return
         if (PREF/'raise.flag').exists():
             (PREF/'raise.flag').unlink(missing_ok=True)
+            root.deiconify()
             root.lift()
         paint()
         root.after(1300,tick)
@@ -221,7 +254,7 @@ def widget():
         win.attributes('-topmost',True)
         key='#fe00ff'
         win.attributes('-transparentcolor',key)
-        wide,high=u(272),u(441)
+        wide,high=u(272),u(481)
         box=tk.Canvas(win,width=wide,height=high,bg=key,bd=0,highlightthickness=0)
         box.pack()
         def rounded(x,y,w,h,r,col):
@@ -229,8 +262,8 @@ def widget():
             return box.create_polygon(*map(u,coords),smooth=True,splinesteps=16,fill=col)
         def txt(x,y,value,size,col,bold=False,anchor='w'):
             return box.create_text(u(x),u(y),anchor=anchor,text=value,fill=col,font=('Microsoft YaHei UI',-u(size),'bold' if bold else 'normal'))
-        rounded(0,0,272,441,18,'#31525c')
-        rounded(1,1,270,439,17,'#102d38')
+        rounded(0,0,272,481,18,'#31525c')
+        rounded(1,1,270,479,17,'#102d38')
         txt(18,22,'Always On',15,'#ffffff',True)
         enabled=last.get('enabled')
         ok=last.get('scheduler')
@@ -284,32 +317,33 @@ def widget():
                 rounded(209+i*10,236,7,8,1.5,col)
         rows=[('≡',tr('需求列表','Requests'),lambda:webbrowser.open(URL),'↗'),
               ('☷',tr('任务管理','Manage tasks'),lambda:webbrowser.open(URL.split('/projects')[0]+'/manage'),'↗'),
-              ('–',tr('仅隐藏浮窗','Hide widget'),root.destroy,''),
+              ('⚙',tr('微信扫码测试','WeChat QR test'),lambda:subprocess.Popen([sys.executable,'-IB',str(ROOT/'app/direct_setup.py'),str(DATA),'connect','wechat']),'↗'),
+              ('–',tr('仅隐藏浮窗','Hide widget'),hide,''),
               ('Ⅱ',tr('暂停并退出','Pause and exit'),stop,'')]
         focus=[-1]
         bg=[]
         def mark(i):
-            for j,b in enumerate(bg):box.itemconfigure(b,fill=('#254956' if j!=3 else '#533f3e') if i==j else '#102d38')
+            for j,b in enumerate(bg):box.itemconfigure(b,fill=('#254956' if j!=4 else '#533f3e') if i==j else '#102d38')
             focus[0]=i
         def invoke(i):
             if i>=0:
                 dismiss()
                 rows[i][2]()
-        ys=[285,325,379,419]
+        ys=[285,325,365,419,459]
         for i,(ico,text,fn,end) in enumerate(rows):
             y=ys[i]
             bg.append(rounded(10,y-18,252,36,9,'#102d38'))
-            txt(29,y,ico,17,'#89e6cc' if i!=3 else '#ffb5a3',True,'center')
-            txt(53,y,text,13,'#ecf6f6' if i!=3 else '#ffbcaa')
+            txt(29,y,ico,17,'#89e6cc' if i!=4 else '#ffb5a3',True,'center')
+            txt(53,y,text,13,'#ecf6f6' if i!=4 else '#ffbcaa')
             txt(241,y,end,15,'#a5c8ce',False,'center')
-        box.create_line(u(19),u(352),u(252),u(352),fill='#30505b')
+        box.create_line(u(19),u(392),u(252),u(392),fill='#30505b')
         def hit(e):
             return next((i for i,y in enumerate(ys) if abs(e.y-u(y))<u(18) and u(10)<e.x<u(262)),-1)
         box.bind('<Motion>',lambda e:(mark(hit(e)),hint(e)))
         box.bind('<Leave>',lambda e:(mark(-1),hint()))
         box.bind('<ButtonRelease-1>',lambda e:invoke(hit(e)))
-        win.bind('<Down>',lambda e:mark((focus[0]+1)%4))
-        win.bind('<Up>',lambda e:mark((focus[0]-1)%4 if focus[0]>=0 else 3))
+        win.bind('<Down>',lambda e:mark((focus[0]+1)%5))
+        win.bind('<Up>',lambda e:mark((focus[0]-1)%5 if focus[0]>=0 else 4))
         win.bind('<Return>',lambda e:invoke(focus[0]))
         win.bind('<Escape>',dismiss)
         win.bind('<FocusOut>',lambda e:win.after(70,lambda:dismiss() if opened[0] is win and win.focus_displayof()!=win else None))
@@ -348,19 +382,63 @@ def widget():
     root.protocol('WM_DELETE_WINDOW',stop)
     tick()
     root.deiconify()
-    root.mainloop()
+    if desktop:
+        import server, queue_store as q, threading
+        from http.server import ThreadingHTTPServer
+        with ThreadingHTTPServer(('127.0.0.1',server.PORT),server.Handler) as http:
+            server.first_run.attach(http,q.DATA)
+            threading.Thread(target=http.serve_forever,daemon=True).start()
+            close=portable.start(q)
+            try:root.mainloop()
+            finally:
+                close()
+                http.shutdown()
+    else:root.mainloop()
 
 
 if __name__=='__main__':
     import ctypes.wintypes
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['on','off','status','show','hide','list','widget'])
-    a=p.parse_args().action
-    if a=='widget':
+    p.add_argument('action',choices=['on','off','status','show','hide','list','submit','receipt','setup','install','connect','enable','disable','skip','gmail-receipt','widget'])
+    p.add_argument('keys',nargs='*')
+    args=p.parse_args()
+    a=args.action
+    if a in ('submit','receipt'):
+        if not desktop or len(args.keys)!=1:raise SystemExit('Requires a desktop binding and one key')
+        import queue_store as q
+        if a=='submit':
+            data=json.loads(sys.stdin.buffer.read(100000))
+            tid=portable.submit(q,args.keys[0],data)
+            print(json.dumps({'id':tid,'scheduler':health()}))
+        else:
+            with q.db() as conn:
+                row=conn.execute('SELECT status,result FROM tasks WHERE id=?',(args.keys[0],)).fetchone()
+                if not row:raise SystemExit('Unknown task')
+                print(json.dumps(dict(row),ensure_ascii=False))
+        raise SystemExit(0)
+    if a in ('setup','install','connect','enable','disable','skip'):
+        import direct_setup
+        print(json.dumps(direct_setup.run(DATA,a,args.keys)))
+        raise SystemExit(0)
+    if args.keys:p.error('Unexpected arguments')
+    if a=='gmail-receipt':
+        import personal_channels
+        receipt=json.loads(sys.stdin.buffer.read(1024))
+        personal_channels.host_receipt(DATA,receipt['sent'],receipt['inbox'])
+        print('Gmail host receipt matched. Background delivery unchanged.')
+        raise SystemExit(0)
+    if desktop and sys.platform=='win32' and a in ('show','hide'):
+        (PREF/('raise.flag' if a=='show' else 'hide.flag')).touch()
+        print(json.dumps(dict(requested=a,scheduler=health())))
+    elif (mac_board or desktop and sys.platform=='darwin') and a in ('show', 'hide', 'widget'):
+        marker = board/('hide.flag' if a == 'hide' else 'show.flag')
+        marker.touch()
+        print(json.dumps(dict(requested=a, mode='desktop' if desktop else 'manual', requires_open_board=True)))
+    elif a=='widget':
         widget()
     else:
         if a in ('on','off'):set_mode(a=='on')
-        if a=='show' or (a=='on' and sys.platform=='win32'):show()
+        if a=='show' or (a=='on' and sys.platform=='win32' and not desktop):show()
         if a=='hide':(PREF/'hide.flag').touch()
         if a=='list':webbrowser.open(URL)
         print(json.dumps(state(True),ensure_ascii=False))

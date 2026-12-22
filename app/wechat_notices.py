@@ -182,7 +182,7 @@ def collect_triggers(q,db):
                    (f'watch:{key}:{state}'+ (':'+signature if state=='operator_stopped' else ''),f'巡检：{key} '+('已完成' if state=='complete' else '待核对')+'。'+note))
 
 
-def transmit(key,message,path):
+def owner_details():
     if not WECHAT:raise ValueError("WeChat is not configured")
     state=BOT/'state'
     accounts=[p for p in (state/'openclaw-weixin/accounts').glob('*.json') if json.loads(p.read_bytes()).get('userId')]
@@ -190,9 +190,23 @@ def transmit(key,message,path):
     account=accounts[0]; target=json.loads(account.read_bytes())['userId']
     env=dict(os.environ,OPENCLAW_STATE_DIR=str(state),OPENCLAW_CONFIG_PATH=str(state/'openclaw.json'))
     node=BOT.parent/'WeChatBotRuntime/node_modules/node/bin/node.exe'
+    if not node.is_file():
+        node=Path(shutil.which('node') or 'missing-node')
+    if not node.is_file() or not (BOT/'app/node_modules/openclaw/openclaw.mjs').is_file():
+        raise ValueError('Missing local gateway runtime')
     tokens=account.with_name(account.stem+'.context-tokens.json')
     if not tokens.is_file() or not json.loads(tokens.read_bytes()).get(target):
         raise ValueError('等待机主给机器人发第一条微信消息')
+    return state,account,target,env,node
+
+def owner_key():
+    _,account,target,_,_=owner_details()
+    return hashlib.sha256((account.stem+'|'+target).encode()).hexdigest()
+
+def transmit(key,message,path,*,expected_owner=None):
+    state,account,target,env,node=owner_details()
+    if expected_owner is not None and hashlib.sha256((account.stem+'|'+target).encode()).hexdigest()!=expected_owner:
+        raise ValueError('WeChat binding changed')
     params={'channel':'openclaw-weixin','accountId':account.stem,'to':target,'message':message if key.startswith('reply:') else message.replace(QUOTA,quota_summary()),
             'idempotencyKey':'queue-notice-'+hashlib.sha256(key.encode()).hexdigest()}
     if path:

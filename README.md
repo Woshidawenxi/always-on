@@ -2,11 +2,19 @@
 
 **[Interactive homepage ↗](https://woshidawenxi.github.io/always-on/)**　·　**[Interactive architecture ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=en&mode=live)**
 
-[![Step away. Work goes on. A desktop switch for Codex. Illustrative commit activity.](docs/hero-en.png)](https://woshidawenxi.github.io/always-on/)
+[![Pick an agent. Keep work moving. macOS / Windows · 7 CLI](docs/hero-en.png)](https://woshidawenxi.github.io/always-on/)
 
-**always-on** is a local task queue for Codex CLI and other coding agents. With the Codex plugin and a runner connected, flip the Windows desktop switch once. As each task finishes, your agent picks up the next one that’s ready. If it needs your input, it saves progress and moves on to independent work.
+**always-on** is a local task queue for Codex CLI and other coding agents. With the Codex plugin and a runner connected, flip the macOS or Windows desktop switch once. As each task finishes, your agent picks up the next one that’s ready. If it needs your input, it saves progress and moves on to independent work.
 
-## [Codex plugin · Windows desktop switch](plugin/GUIDE.md)
+**Codex · Claude Code · Cursor Agent · CodeBuddy · Antigravity · Kimi Code · DeepSeek Harness**
+
+WorkBuddy uses CodeBuddy CLI. Sign-in and quota depend on each provider. Tested on Mac with Codex, Claude Code (DeepSeek Flash), CodeBuddy, Antigravity and DeepSeek Harness. Windows was not retested for this build.
+
+## One checkout for macOS and Windows
+
+Use Python 3.11+ with pip and venv. Windows requires Tk. From the trusted checkout run `./start.command --codex-plugin` on macOS or `.\desktop.cmd --codex-plugin` on Windows. For other hosts use their plugin package and start the same launcher without the flag. Keep the desktop process running. Only explicitly assigned requests run automatically. Ask in chat which CLIs are available. A new queue starts paused. Charges and permissions depend on the selected CLI.
+
+## [Codex plugin · macOS or Windows desktop switch](plugin/GUIDE.md)
 
 After installing the plugin and connecting a runner, flip the desktop switch or select the always skill in Codex and say “Start Always On”.
 
@@ -14,7 +22,7 @@ After installing the plugin and connecting a runner, flip the desktop switch or 
 
 **Activity**　Open the three-dot menu to see hourly task completions over the last seven days. The chart counts local queue completions, not GitHub commits or model usage.
 
-<img src="docs/widget.en.png" width="250" alt="Codex plugin · Windows desktop switch">
+<img src="docs/widget.en.png" width="250" alt="Codex plugin · macOS or Windows desktop switch">
 
 
 [WorkBuddy](plugins/always/README.md) · [DeepSeek Harness](docs/dsh.md)
@@ -25,7 +33,7 @@ After installing the plugin and connecting a runner, flip the desktop switch or 
 | :--- | :--- | :--- |
 | ![Collect](docs/inbox.en.svg)<br>**Fill one backlog**<br>Add requests from the web, CLI or a work list. Each keeps its original brief, prerequisites and progress. | ![Run](docs/sequence.en.svg)<br>**Keep work moving**<br>Connect a runner. Your agent picks up the next ready task without waiting for another prompt. | ![Decide](docs/reply.en.svg)<br>**Let one task wait**<br>Your agent saves a question on the task and moves on to independent work. A reply triggers another check. |
 
-**Always Online**　/　0.3.0 RC4 · Python 3.11+ · Tested on Windows · [PolyForm Noncommercial 1.0.0](LICENSE)
+**Always On**　/　0.3.0-rc.5 · Python 3.11+ · Mac tested · Windows retest pending · [PolyForm Noncommercial 1.0.0](LICENSE)
 
 ## Start the local dashboard with Codex
 

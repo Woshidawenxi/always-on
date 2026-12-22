@@ -1,6 +1,6 @@
 {
   "name": "always",
-  "version": "0.3.0-rc.4",
-  "description": "Control your existing Always-On queue from Codex or a Windows widget. 原需求池桌面开关。",
+  "version": "0.3.0-rc.5",
+  "description": "Use the Always On queue and native macOS or Windows widget. 用对话选择执行工具，提交与核对需求。",
   "skills": "./skills/"
 }
