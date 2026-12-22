@@ -10,11 +10,13 @@ import queue_store as q
 from queue_config import load
 from queue_profile import UDP,SITE
 CODEX_ENABLED=False
+FOREGROUND_APPROVALS=None
 CONFIG=load();TOKEN=secrets.token_urlsafe(32);PORT=CONFIG['port'];ORIGIN=f'http://127.0.0.1:{PORT}'
+import first_run
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*a):pass
  def reply(self,status,body,kind='application/json; charset=utf-8'):
-  data=body if isinstance(body,bytes) else json.dumps(body,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type',kind);self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(data)
+  data=body if isinstance(body,bytes) else json.dumps(body,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type',kind);self.send_header('Cache-Control','no-store');self.send_header('X-Frame-Options','DENY');self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(data)
  def allowed(self):return self.headers.get('Host')==f'127.0.0.1:{PORT}'
  def do_GET(self):
   if not self.allowed():return self.reply(403,{'error':'仅本地访问'})
@@ -67,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
    if not SITE.get('automation'):return self.reply(200,{'configuration_status':'未绑定宿主定时任务','interval_minutes':None})
    try:return self.reply(200,automation_health.collect())
    except (OSError,ValueError) as e:return self.reply(200,{'configuration_status':'unknown','error':str(e)})
-  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.0rc1'})
+  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.0-rc.5'})
   self.reply(404,{'error':'不存在'})
  def do_POST(self):
   if self.path in ("/review","/images"):return board_bigbang.review(self,ORIGIN) if SITE.get("annotations") else self.reply(404,{})
@@ -85,12 +87,17 @@ class Handler(BaseHTTPRequestHandler):
      kind='task'
      request=dict(adapter='codex',runner='',project='',group='',delay=0)
     out={'id':q.add(data.get('title') or data['prompt'][:40],data['prompt'],kind,depends_on=data.get('depends_on'),not_before=data.get('not_before'),runner_request=request)}
+    if request and FOREGROUND_APPROVALS is not None:
+     FOREGROUND_APPROVALS[out['id']]=((data.get('title') or data['prompt'][:40]).strip(),data['prompt'])
    elif action=='cancel':out=q.cancel(data['id'],data['reason'])
    elif action=='answer':q.answer(data['id'],data['answer']);out={'ok':True}
    else:q.mutate(action,data);out={'ok':True}
    self.reply(200,out)
   except (ValueError,KeyError,AssertionError,TypeError,AttributeError) as e:self.reply(400,{'error':str(e)})
 class LocalQueueServer(ThreadingHTTPServer):
+ def server_activate(self):
+  super().server_activate()
+  first_run.attach(self,q.DATA)
  # Explicit per-install opt-in. A read-only check of the exclusive loopback
  # bindings. Never claim a lease, kill a live process, or infer a healthy bridge.
  next_check=0

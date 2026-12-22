@@ -1,0 +1,8 @@
+{
+  "name": "always-on",
+  "version": "0.3.0-rc.5",
+  "description": "Inspect and control the explicitly bound local Always On queue. No automatic execution.",
+  "author": {
+    "name": "Woshidawenxi"
+  }
+}

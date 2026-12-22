@@ -2,11 +2,21 @@
 
 **[产品主页 ↗](https://woshidawenxi.github.io/always-on/zh.html)**　·　**[交互架构图 ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=zh&mode=live)**
 
-[![你去忙，Agent 接着干。给 Codex 装个开关。提交密度为示意。](docs/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
+[![你选 Agent，队列接着跑。 macOS / Windows · 7 CLI](docs/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
 
-**always-on** 是给 Codex CLI 等编程 Agent 用的本地任务队列。装好 Codex 插件、接上执行器，点一下 Windows 桌面开关，Agent 就会做完一项再领下一项。遇到需要你拍板的问题，它会保存进度，先做不依赖这个答案的任务。
+**always-on** 是给 Codex CLI 等编程 Agent 用的本地任务队列。装好 Codex 插件、接上执行器，点一下 macOS / Windows 桌面开关，Agent 就会做完一项再领下一项。遇到需要你拍板的问题，它会保存进度，先做不依赖这个答案的任务。
 
-## [Codex 插件 · Windows 桌面开关](plugin/GUIDE.md)
+**Codex · Claude Code · Cursor Agent · CodeBuddy · Antigravity · Kimi Code · DeepSeek Harness**
+
+WorkBuddy 使用 CodeBuddy CLI。每款工具需单独登录并有可用额度。 本轮在 Mac 实测 Codex、Claude Code（DeepSeek Flash）、CodeBuddy、Antigravity 和 DeepSeek Harness。Windows 新版未复测。
+
+## 从同一个仓库运行桌面版
+
+在克隆目录中，macOS 运行 `./start.command --codex-plugin`，Windows 运行 `.\desktop.cmd --codex-plugin`。两个入口都调用 `install.py`。已有插件时直接运行不带参数的启动文件。准备 Python 3.11+ 和 pip，Windows 需带 Tk。安装会创建独立环境，并使用当前用户目录中的桌面队列。首次启动为暂停状态。
+
+在对话里说「检查 Always On 支持的 CLI」，选择需要的工具，再说「交给 Codex 计算 23 减 8 加 4，开启队列并核对结果」。只有通过插件明确派给 Agent 的新需求自动执行。普通看板录入仍沿用原版流程。登录和模型额度由各家提供。程序不导入个人对话或外部记忆。请保持桌面服务运行。
+
+## [Codex 插件 · macOS / Windows 桌面开关](plugin/GUIDE.md)
 
 安装插件并接好执行器后，点桌面开关，或在 Codex 中选择 always 技能，说「开启 Always On」。
 
@@ -14,7 +24,7 @@
 
 **完成热力图**　点开浮窗的三点菜单，查看最近 7 天每小时完成的任务数。数据来自本地队列，不代表 GitHub 提交数或模型用量。
 
-<img src="docs/widget.png" width="250" alt="Codex 插件 · Windows 桌面开关">
+<img src="docs/widget.png" width="250" alt="Codex 插件 · macOS / Windows 桌面开关">
 
 
 [WorkBuddy](plugins/always/README.md) · [DeepSeek Harness](docs/dsh.md)
@@ -25,7 +35,7 @@
 | :--- | :--- | :--- |
 | ![集中交代](docs/inbox.svg)<br>**一次交代多件事**<br>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。 | ![连续执行](docs/sequence.svg)<br>**做完一项，再领下一项**<br>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。 | ![等你决定](docs/reply.svg)<br>**有事等你，其他照做**<br>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。 |
 
-**Always Online**　/　0.3.0 RC4　·　Python 3.11+　·　Windows 已验证　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
+**Always On**　/　0.3.0-rc.5　·　Python 3.11+　·　Windows 新版待实机复测　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
 
 ## 用 Codex 启动本地看板
 
@@ -151,3 +161,12 @@ python -B tools/verify_sources.py
 ```
 
 [发布检查清单](docs/release-checklist.md) · [安全与隐私](.github/SECURITY.md) · [贡献说明](.github/CONTRIBUTING.md)
+
+## 首次启动与通知设置
+
+在宿主对话中说「设置 Always On」即可检查七款 CLI 和三个通知通道。可以全部跳过。安装和登录按你的选择进行，不会切换任务执行器。WorkBuddy 执行任务需要 CodeBuddy CLI。
+
+- 微信直接显示独立二维码。扫码后向机器人发送窗口里的短码，系统只回复本人核验消息。
+- 飞书自动准备官方 CLI，授权后核对应用归属，向本人发测试消息并按编号回查。
+- Gmail 优先复用宿主连接。独立后台需要发行方提供 Google OAuth 应用，宿主回执不能开启后台邮件。
+- 测试通过后，只有明确选择开启的渠道才推送后续事件编号和状态。默认不开启。

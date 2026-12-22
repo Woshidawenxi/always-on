@@ -37,7 +37,7 @@ def db():
   before=c.total_changes
   with c:
    yield c
-   if c.total_changes!=before:
+   if c.total_changes!=before and os.environ.get('ALWAYS_ON_DESKTOP_LOCAL')!='1':
     recovery.record_impacts(c,record)
     if c.execute("SELECT 1 FROM sqlite_master WHERE name='dispatch_outbox'").fetchone():
      tickets=c.execute("SELECT id FROM dispatch_outbox WHERE state='pending' AND (id LIKE 'phase:%' OR id LIKE 'ready:%')").fetchall()
@@ -49,7 +49,7 @@ def db():
        table='work_phases' if kind=='phase' else 'tasks'
        if key in blocked or not c.execute("select 1 from "+table+" where id=? and updated=? and status in ('queued','waiting_quota')",(key,version)).fetchone():
         c.execute("UPDATE dispatch_outbox SET state='superseded' WHERE id=? AND state='pending'",(ticket,))
-  if c.total_changes!=before:
+  if c.total_changes!=before and os.environ.get('ALWAYS_ON_DESKTOP_LOCAL')!='1':
    from event_scheduler import notify
    notify()
  finally:c.close()
@@ -144,7 +144,7 @@ def mutate(action,payload):
    if not row or row['status'] in ('running','done','planned','waiting_user','cancelled'):raise ValueError('运行中、已拆分、等待答复或已完成任务不能修改，请复制为新任务')
    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='runner_requests'").fetchone():
     runner=c.execute('SELECT metadata FROM runner_requests WHERE task=?',(tid,)).fetchone()
-    if runner and json.loads(runner[0]).get('adapter') in ('codex','external'):
+    if runner and json.loads(runner[0]).get('adapter') in ('codex','external','desktop'):
      raise ValueError('Cancel and resubmit to change a runner task. / 请取消并重新提交执行器任务。')
    if not payload['title'].strip() or not payload['prompt'].strip():raise ValueError('内容不能为空')
    c.execute('UPDATE tasks SET title=?,prompt=?,updated=? WHERE id=?',(payload['title'],payload['prompt'],stamp,tid));record(c,tid,'edited')

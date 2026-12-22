@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>always-on | Codex CLI 与编程 Agent 的本地任务队列</title>
-<meta name="description" content="always-on 是面向 Codex CLI 等编程 Agent 的本地任务队列。通过 Codex 插件和 Windows 桌面开关启动，按依赖执行任务，在看板上查看进度。">
+<meta name="description" content="macOS 与 Windows 共用一套本地需求池代码。选好工具，打开浮窗开关，就绪任务逐条执行。">
 <link rel="canonical" href="https://woshidawenxi.github.io/always-on/zh.html">
 <link rel="alternate" hreflang="en" href="https://woshidawenxi.github.io/always-on/">
 <link rel="alternate" hreflang="zh-CN" href="https://woshidawenxi.github.io/always-on/zh.html">
@@ -12,11 +12,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://woshidawenxi.github.io/always-on/zh.html">
 <meta property="og:title" content="always-on | Codex CLI 与编程 Agent 的本地任务队列">
-<meta property="og:description" content="always-on 是面向 Codex CLI 等编程 Agent 的本地任务队列。通过 Codex 插件和 Windows 桌面开关启动，按依赖执行任务，在看板上查看进度。">
+<meta property="og:description" content="macOS 与 Windows 共用一套本地需求池代码。选好工具，打开浮窗开关，就绪任务逐条执行。">
 <meta property="og:image" content="https://woshidawenxi.github.io/always-on/share-zh.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="你去忙，Agent 接着干。给 Codex 装个开关。提交密度为示意。">
+<meta property="og:image:alt" content="你选 Agent，队列接着跑。 macOS / Windows · 7 CLI">
 <meta name="twitter:image" content="https://woshidawenxi.github.io/always-on/share-zh.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -25,7 +25,7 @@
   "@type": "SoftwareSourceCode",
   "@id": "https://woshidawenxi.github.io/always-on/#source",
   "name": "always-on",
-  "description": "always-on 是面向 Codex CLI 等编程 Agent 的本地任务队列。通过 Codex 插件和 Windows 桌面开关启动，按依赖执行任务，在看板上查看进度。",
+  "description": "macOS 与 Windows 共用一套本地需求池代码。选好工具，打开浮窗开关，就绪任务逐条执行。",
   "url": "https://woshidawenxi.github.io/always-on/zh.html",
   "inLanguage": "zh-CN",
   "codeRepository": "https://github.com/Woshidawenxi/always-on",
@@ -87,7 +87,7 @@ header nav #share-link:hover{background:#ecf9f5}
 .hero.launch{display:block;padding:0;background:#092e3b}.launch h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hero.launch picture img{box-shadow:none;transform:none;border:0;border-radius:0}.launch .deck{padding:22px 5.8% 32px;border-top:1px solid #ffffff25}.launch .deck p{margin:0;max-width:100%;line-height:1.6}.launch .tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.launch .tools .jump{margin:0}.launch .tools .btn{margin:0}@media(max-width:620px){.launch .tools a{width:100%;text-align:center;justify-content:center}.launch .deck p{font-size:16px}}</style>
 </head>
 <body>
-<header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero launch"><h1>Always On · 一键开启，Agent 接着干</h1><picture><source media="(max-width:620px)" srcset="mobile-zh.png"><img fetchpriority="high" src="hero-zh.png" alt="你去忙，Agent 接着干。给 Codex 装个开关。提交密度为示意。"></picture><div class="deck"><p>排好任务，接上执行器。点一下 Windows 开关，Agent 做完一项再领下一项。等你拍板的先放下，其他照跑。</p><div class="tools"><a class="btn" href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md">Windows 桌面开关 · 安装插件 ↗</a><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div></div></div></section><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
+<header><nav><b><img src="logo.svg" alt="">always-on</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero launch"><h1>Always On · 你选 Agent，队列接着跑。</h1><picture><source media="(max-width:620px)" srcset="mobile-zh.png"><img fetchpriority="high" src="hero-zh.png" alt="你选 Agent，队列接着跑。 macOS / Windows · 7 CLI"></picture><div class="deck"><p>macOS 与 Windows 共用一套本地需求池代码。选好工具，打开浮窗开关，就绪任务逐条执行。</p><div class="tools"><a class="btn" href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md">macOS / Windows 安装插件 ↗</a><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="board.html?lang=zh#scrum">需求看板 ↗</a><a class="jump" href="tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div></div></div></section><article><div class="kicker">07　/　AGENT CLI</div><h2>Codex · Claude Code · Cursor Agent · CodeBuddy · Antigravity · Kimi Code · DeepSeek Harness</h2><p>WorkBuddy 使用 CodeBuddy CLI。每款工具需单独登录并有可用额度。</p><p>本轮在 Mac 实测 Codex、Claude Code（DeepSeek Flash）、CodeBuddy、Antigravity 和 DeepSeek Harness。Windows 新版未复测。</p></article><section class="grid"><a class="card" href="board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
 <p>你去开会时，下一项工作还要等你回来安排吗？接好执行器，准备就绪的任务可以接着做。</p><div class="pair"><a href="manual.svg"><img src="manual.svg" alt="未接入 always-on"></a><a href="queued.svg"><img src="queued.svg" alt="接入 always-on"></a></div><p><strong>模拟示意</strong>　两图用同一时段的两组虚构提交记录展示两种工作节奏。实际看板统计任务活动和用量。提交频率取决于任务、执行器和提交配置。</p>
 <p>本机服务启动后，打开<a href="activity.png">活动</a>，点年度热图中的一天，查看每小时的活动次数或 Token 用量。缺少用量记录时显示「未知」。</p>
 <p><a href="activity.png">查看活动页面示例</a></p>
@@ -137,13 +137,15 @@ header nav #share-link:hover{background:#ecf9f5}
 <li><strong>让代码守着队列。</strong> 有变更就检查，空闲时超时再查。查库不用模型，也不用先给每一项设闹钟。</li>
 <li><strong>把决定留给你。</strong> 执行结果、检查点和问题保存在本机。默认本地收件，微信、飞书和邮件按需授权。</li>
 </ol>
-<p><strong>运行条件</strong>　电脑和服务要保持运行。自动干活需要接好宿主或执行器，关掉网页不影响后台。</p></article><article id="start"><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/plugins/always/README.md">WorkBuddy ↗</a>　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/dsh.md">DeepSeek Harness ↗</a></p><div class="kicker">04　/　快速开始</div><h2>用 Codex 安装</h2><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md"><strong>Codex 插件 · Windows 桌面开关 ↗</strong></a></p><p>安装插件并接好执行器后，点桌面开关，或在 Codex 中选择 always 技能，说「开启 Always On」。</p><p><strong>隐藏</strong>只收起浮窗，队列继续运行。<strong>暂停</strong>会停止领取新任务，正在执行的任务可以收尾。</p><p><strong>完成热力图</strong>　点开浮窗的三点菜单，查看最近 7 天每小时完成的任务数。数据来自本地队列，不代表 GitHub 提交数或模型用量。</p><img src="widget.png" style="width:230px;max-width:100%;height:auto" alt="Codex 插件 · Windows 桌面开关">
-<p>只想先试试？把下面的指令发给 Codex，启动空白看板和本地服务。需要 Python 3.11 及以上版本。桌面插件请按上方指南另装。</p><blockquote><p id="prompt">克隆 https://github.com/Woshidawenxi/always-on ，按 INSTALL.md 安装并验证，启动本地看板。保留空队列，先不开启模型执行和外部通知。</p></blockquote>
+<p><strong>运行条件</strong>　电脑和服务要保持运行。自动干活需要接好宿主或执行器，关掉网页不影响后台。</p></article><article id="start"><div class="kicker">04　/　快速开始</div><h2>把下面这段话发给 Codex</h2><blockquote><p id="prompt">请从 https://github.com/Woshidawenxi/always-on 克隆项目，按系统安装桌面版和 Codex 插件，保留现有数据。在对话里告诉我检测到了哪些 CLI，等我选好再登录和运行。</p></blockquote>
 <div class="tools"><button id="copy">复制安装指令</button><a href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><a href="https://github.com/Woshidawenxi/always-on/archive/refs/heads/main.zip">下载 ZIP</a></div>
-<h2>在终端安装</h2><pre><code>git clone https://github.com/Woshidawenxi/always-on.git
-cd always-on
-python install.py</code></pre>
-<p>保持终端运行，按 Ctrl+C 可停止服务。若已安装并登录 Codex CLI，可用以下命令开启只读执行，只处理明确指定的任务。</p><pre><code>python install.py --codex</code></pre>
+<h2>从仓库启动</h2>
+<p>需要 Git 和 Python 3.11 以上版本，Windows 需包含 Tk。首次安装后保持服务运行，队列默认暂停。</p>
+<pre><code>git clone https://github.com/Woshidawenxi/always-on.git
+cd always-on</code></pre>
+<h3>macOS</h3><pre><code>./start.command --codex-plugin</code></pre>
+<h3>Windows</h3><pre><code>.\desktop.cmd --codex-plugin</code></pre>
+<p>再次启动可省略参数。仅自动执行明确交给插件的任务。临时目录里的回答不会直接修改项目。</p>
 <p><a href="https://github.com/Woshidawenxi/always-on/blob/main/INSTALL.md">安装与隐私说明 ↗</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/README.zh-CN.md">README ↗</a></p>
 <script>document.querySelector('#copy').onclick=async e=>{const el=document.querySelector('#prompt');try{await navigator.clipboard.writeText(el.textContent);e.target.textContent="已复制"}catch{getSelection().selectAllChildren(el);e.target.textContent="已选中，请复制"}}</script><details><summary>离线验证任务顺序</summary><p>先停止正在运行的服务。在新克隆的目录中执行以下命令，示例使用独立的数据目录，不会调用模型。</p>
 <pre><code class="language-sh">python install.py --check
@@ -164,7 +166,7 @@ python -B -m always_on --home data/offline-demo inspect
 <pre><code class="language-sh">python -B -m unittest discover -s tests -v
 python -B tools/verify_sources.py
 </code></pre>
-<p><a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/release-checklist.md">发布检查清单</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/SECURITY.md">安全与隐私</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/CONTRIBUTING.md">贡献说明</a></p><blockquote><p>下载并解压后，进入 docs 目录，双击 <a href="zh.html">zh.html</a> 即可离线体验。也可以单独打开 <a href="tour.html?lang=zh&amp;mode=live">七步演示</a> 或 <a href="board.html?lang=zh#scrum">需求看板</a>。看板使用虚构项目，支持中英文切换。</p></blockquote></article><div class="meta"><p><strong>Always Online</strong>　/　0.3.0 RC4　·　Python 3.11+　·　Windows 已验证　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> 限非商业使用</p></div></main><script>const other='index.html',loc='zh'</script><script>
+<p><a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/release-checklist.md">发布检查清单</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/SECURITY.md">安全与隐私</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/CONTRIBUTING.md">贡献说明</a></p><blockquote><p>下载并解压后，进入 docs 目录，双击 <a href="zh.html">zh.html</a> 即可离线体验。也可以单独打开 <a href="tour.html?lang=zh&amp;mode=live">七步演示</a> 或 <a href="board.html?lang=zh#scrum">需求看板</a>。看板使用虚构项目，支持中英文切换。</p></blockquote></article><div class="meta"><p><strong>Always On</strong>　/　0.3.0-rc.5　·　Python 3.11+　·　Windows 新版未复测　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> 限非商业使用</p></div></main><script>const other='index.html',loc='zh'</script><script>
  const frame=document.querySelector('iframe')
  let state=''
  window.addEventListener('message',ev=>{
