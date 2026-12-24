@@ -1,6 +1,6 @@
 # Always On · A task queue plugin for coding agents
 
-[![Beyond Codex. On Mac and Windows. WorkBuddy / CodeBuddy](docs/launch/hero-en.png)](https://woshidawenxi.github.io/always-on/)
+[![Beyond Codex. Choose from 6 CLIs. Queue tasks on Mac and Windows. WorkBuddy / CodeBuddy](docs/launch/hero-en.png)](https://woshidawenxi.github.io/always-on/)
 
 **[macOS · 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/index.html#start)　·　[Windows · 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)**
 
@@ -16,7 +16,7 @@ The local heartbeat checks the queue on launch and every hour while the desktop 
 
 ## Choose your platform and Mac plugin language
 
-Choose one Mac plugin package in English or Simplified Chinese. Windows stays on its existing version.
+The Mac update supports all 6 CLIs in both language editions. Windows stays on its existing version.
 
 - [↓ macOS · 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-zh-CN.zip)
 - [↓ macOS · English](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-en.zip)
