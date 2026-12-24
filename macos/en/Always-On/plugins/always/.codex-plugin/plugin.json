@@ -1,0 +1,6 @@
+{
+  "name": "always",
+  "version": "0.3.0-rc.5",
+  "description": "Choose an agent, submit requests, verify results and control the local queue and desktop widget.",
+  "skills": "./skills/"
+}

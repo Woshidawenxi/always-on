@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN" data-context="auto"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Always On</title><link rel="icon" href="/logo.svg">
+<style>html{--ao-height:64px;scroll-padding-top:calc(var(--ao-height) + 10px);background:#f4f7f8}
+html body{margin:0;padding:var(--ao-height) 0 0;max-width:none;min-width:0;background:#f4f7f8}
+#ao-top,#ao-top *{box-sizing:border-box}
+#ao-top{position:fixed;inset:0 0 auto;z-index:9000;height:var(--ao-height);padding:0;display:block;border:0;border-bottom:1px solid #dfe7e9;background:#fff;box-shadow:0 1px 4px #162f3804;color:#153247;font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#ao-top>.tag,#ao-top [hidden],#ao-error[hidden]{display:none!important}
+#ao-inner,#ao-end,#ao-tabs,#ao-top a,#ao-top button{display:flex;align-items:center}
+#ao-inner{height:100%;width:100%;max-width:1680px;margin:auto;gap:clamp(14px,2.1vw,38px);padding:0 clamp(16px,3vw,46px)}
+#ao-top a,#ao-top button{white-space:nowrap;font:inherit;color:#506476;cursor:pointer;text-decoration:none;border:0;margin:0;background:none;box-shadow:none;transition:background .13s,color .13s;border-radius:8px;padding:8px 13px;min-height:36px;line-height:20px;letter-spacing:0}
+#ao-top #ao-home{font-size:20px;font-weight:720;color:#132f40;letter-spacing:-.7px;padding:0;gap:10px;flex-shrink:0}
+#ao-home img{display:block;width:29px;height:29px}
+#ao-tabs{min-width:0;gap:3px;overflow-x:auto;scrollbar-width:none;height:100%;overscroll-behavior-x:contain}
+#ao-tabs::-webkit-scrollbar{display:none}
+#ao-end{position:relative;margin-left:auto;gap:7px}
+#ao-top a:hover,#ao-top button:hover,#ao-top button[aria-expanded=true]{background:#f0f5f5;color:#183b46}
+#ao-top a[aria-current=page],#ao-top #ao-more.current{background:#e1f4ee;color:#006853;font-weight:650}
+#ao-top :focus-visible{outline:2px solid #008568;outline-offset:-2px}
+#ao-top #ao-more,#ao-top #ao-language{justify-content:center;padding:7px;min-width:35px;min-height:34px;border:1px solid #dce6e8}
+#ao-top #ao-language{font-size:13px;gap:6px;padding:6px 10px}
+#ao-menu{padding:6px;position:absolute;right:0;top:calc(100% + 9px);background:white;border:1px solid #dfe6e9;min-width:176px;border-radius:12px;box-shadow:0 10px 35px #1f3e4c20}
+#ao-top #ao-menu a{margin:1px 0;gap:10px}
+#ao-menu svg{width:17px;height:17px;flex-shrink:0}
+#ao-error{max-width:800px;margin:18px auto;padding:15px;background:#fff4e4;color:#75441b;font:15px system-ui}
+#ao-stage>.ao-page{display:flow-root;min-height:calc(100dvh - var(--ao-height));overflow-wrap:anywhere}
+#ao-stage>.ao-page>.ao-source{display:none}
+#ao-stage>.ao-page>header{top:var(--ao-height)}
+#ao-stage .ao-page[data-view=manage]>header{padding:22px clamp(18px,3vw,46px);background:#fff;border-bottom:1px solid #e1e8ea;gap:12px;flex-wrap:wrap}
+#ao-stage .ao-page[data-view=manage] h1,#ao-stage .ao-page[data-view=projects] h1{font-weight:690;font-size:clamp(23px,2vw,30px);letter-spacing:-.5px;color:#183747}
+#ao-stage .ao-page[data-view=manage] .headnote{font-size:14px;color:#637985}
+#ao-stage .ao-page[data-view=manage] .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#ao-stage .ao-page[data-view=manage] .stat{min-width:0;border-radius:12px;padding:14px 17px;border-color:#dfe7ea}
+#ao-stage .ao-page[data-view=manage] .stat b{font-size:26px}
+#ao-stage .ao-page[data-view=manage] .stat small{font-size:13px}
+#ao-stage .ao-page[data-view=manage] #sync{font-size:13px;color:#657c80}
+#ao-stage .ao-page[data-view=projects] #source{color:#647b87;font-size:12px;margin-right:12px}
+#ao-stage .ao-page[data-view=records] main{height:calc(100dvh - var(--ao-height) - 72px)}
+@media(max-width:1030px){#ao-inner{gap:15px;padding:0 16px}#ao-top #ao-tabs a{padding:7px 10px}#ao-top #ao-home{font-size:18px;gap:7px}#ao-tabs{gap:1px}#ao-top #ao-language{padding:6px 8px}#ao-end{gap:4px}#ao-stage .ao-page[data-view=manage] .stat{padding:12px}}
+@media(max-width:870px){html[lang=en]{--ao-height:99px}}
+@media(max-width:725px){html{--ao-height:99px}}
+@media(max-width:540px){#ao-stage .ao-page[data-view=manage] .stats{grid-template-columns:repeat(3,minmax(0,1fr))}#ao-stage .ao-page[data-view=manage] .stat{padding:10px}#ao-stage .ao-page[data-view=manage] main{padding:14px}#ao-stage .ao-page[data-view=manage] .stat b{font-size:22px}#ao-stage .ao-page[data-view=records] main{height:auto}#ao-stage .ao-page[data-view=projects] #source{display:none}}
+#ao-inner.compact{flex-wrap:wrap;padding:8px 14px 7px;gap:5px}
+#ao-inner.compact #ao-tabs{order:3;width:100%;height:40px;justify-content:flex-start}
+#ao-top #ao-inner.compact #ao-tabs a{font-size:13px;padding:6px 9px;min-height:33px}
+#ao-top #ao-inner.compact #ao-home{font-size:18px}
+@media print{html{--ao-height:0px!important}#ao-top{display:none!important}}
+#ao-stage h1:focus{outline:none}
+#ao-stage .ao-page[data-view=records] header{background:white;color:#183747;border-bottom:1px solid #dce6e8;flex-wrap:wrap;gap:12px}
+#ao-stage .ao-page[data-view=records] header h1{font-size:25px;line-height:1.4;margin:0}
+#ao-stage .ao-page[data-view=records] header small{color:#607888}
+#ao-stage .ao-page[data-view=records] header button{margin-left:auto}
+#ao-stage .ao-page[data-view=manage] :is(.panel,.sidebar,.detail,button,input,select){border-radius:9px}
+#ao-stage .ao-page[data-view=manage] :is(.panel,.sidebar,.detail){border:1px solid #d9e3e7}
+#ao-stage .ao-page[data-view=manage] button:not(.primary):not(.danger):not(.selected){border-color:#d6e2e6;background:#fff;color:#294856}
+#ao-stage .ao-page[data-view=manage] button:not(.primary):not(.danger):hover{background:#edf7f6}
+#ao-stage .ao-page[data-view=manage] button.selected{background:#ebf8f4;border-color:#82c7b7;box-shadow:none}
+#ao-stage .ao-page[data-view=manage] .primary{background:#00725f;border:1px solid #00725f}
+#ao-stage .ao-page[data-view=manage] .primary:hover{background:#005d51}
+#ao-stage .ao-page[data-view=manage] .stat small{color:#526a79}
+@media(max-width:460px){#ao-top #ao-inner.compact #ao-tabs a{padding:6px 7px;font-size:12px}#ao-inner.compact{padding-inline:10px}#ao-tabs{justify-content:space-between!important}}
+@media(max-width:365px){#ao-top #ao-inner.compact #ao-tabs a{padding:5px 4px}}
+</style></head><body>
+<div id="ao-top" class="raft-nav" data-literal>
+  <div id="ao-inner">
+    <a id="ao-home" href="/projects#activity"><img width="29" height="29" src="/logo.svg" alt=""><span>Always On</span></a>
+    <div id="ao-tabs" role="navigation"></div>
+    <div id="ao-end">
+      <button id="ao-language" type="button"></button>
+      <button id="ao-more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ao-menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.65"/><circle cx="10" cy="10" r="1.65"/><circle cx="16" cy="10" r="1.65"/></svg></button>
+      <div id="ao-menu" hidden></div>
+    </div>
+  </div>
+</div>
+<div id="ao-error" role="alert" hidden></div>
+<div id="ao-stage"></div>
+<template id="ao-content" data-view="context" data-key="">
+<style>.ao-page{font:16px/1.7 system-ui;max-width:1100px;margin:3rem auto;padding:0 1rem;background:#f3f6fa;color:#143449}article,details{padding:1.2rem 2rem;background:white;margin-bottom:1rem;border-radius:12px}h1{letter-spacing:-1px}a{color:#116b76}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+
+<h1>always-on ｜ 本机巡检快照</h1><article id="meta"></article><main></main>
+<script type="application/json" data-report>__REPORT_DATA__</script></template>
+<script type="module" src="/workbench.js"></script></body></html>

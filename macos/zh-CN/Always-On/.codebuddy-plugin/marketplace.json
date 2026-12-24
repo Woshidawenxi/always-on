@@ -1,0 +1,15 @@
+{
+  "name": "always-on-community",
+  "owner": {
+    "name": "Always On contributors"
+  },
+  "plugins": [
+    {
+      "name": "always-on",
+      "version": "0.3.0-rc.5",
+      "description": "Always On · 用自然语言或桌面开关控制本地任务队列，按依赖连续执行。WorkBuddy 自动接单须安装并登录 CodeBuddy CLI。插件仅控制队列。",
+      "description_en": "Start, pause and inspect a local task queue. WorkBuddy execution requires an installed, signed-in CodeBuddy CLI. The plugin only controls the queue.",
+      "source": "./plugins/always"
+    }
+  ]
+}

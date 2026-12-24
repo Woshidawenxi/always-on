@@ -1,0 +1,29 @@
+{
+  "name": "dsh-plugin-always-on",
+  "version": "0.3.0-rc.5",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "用对话选择 Agent、提交任务、核对结果，控制本地队列和浮窗。",
+  "main": "./dsh/index.js",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dsh/index.js",
+    "dsh/cordis.patch.yml",
+    "plugins/always/skills/always/switch.py",
+    "plugin/GUIDE.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Woshidawenxi/always-on.git"
+  }
+}

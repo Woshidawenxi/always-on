@@ -1,5 +1,7 @@
 # Always On · One click. Your agent keeps working.
 
+> [Mac plugin 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/mac/index.html)　·　[Windows stays on 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)
+
 **[Interactive homepage ↗](https://woshidawenxi.github.io/always-on/)**　·　**[Interactive architecture ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=en&mode=live)**
 
 [![Step away. Work goes on. A desktop switch for Codex. Illustrative commit activity.](docs/hero-en.png)](https://woshidawenxi.github.io/always-on/)

@@ -1,0 +1,29 @@
+{
+  "name": "dsh-plugin-always-on",
+  "version": "0.3.0-rc.5",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Choose an agent, submit requests, verify results and control the local queue and desktop widget.",
+  "main": "./dsh/index.js",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dsh/index.js",
+    "dsh/cordis.patch.yml",
+    "plugins/always/skills/always/switch.py",
+    "plugin/GUIDE.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Woshidawenxi/always-on.git"
+  }
+}

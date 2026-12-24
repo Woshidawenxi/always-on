@@ -1,0 +1,17 @@
+{
+  "name": "always-on-local",
+  "plugins": [
+    {
+      "name": "always",
+      "source": {
+        "source": "local",
+        "path": "./plugins/always"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "PRODUCTIVITY"
+    }
+  ]
+}
