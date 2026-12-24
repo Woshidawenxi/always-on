@@ -1,6 +1,6 @@
 # Always On · 编程 Agent 的任务队列插件
 
-[![不止 Codex，Mac 和 Windows 都能跑。 WorkBuddy / CodeBuddy](docs/launch/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
+[![不止 Codex。支持 6 款 Agent CLI。Mac 和 Windows 都能跑。 WorkBuddy / CodeBuddy](docs/launch/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
 
 **[macOS · 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/zh.html#start)　·　[Windows · 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)**
 
@@ -16,7 +16,7 @@ Mac 的六种接入共用本机队列。选好插件后，请保持本地服务�
 
 ## 先选系统，再选 Mac 插件语言
 
-Mac 新版提供中文和英文两个插件包，任选一个。Windows 继续使用原版。
+Mac 新版支持这 6 款 CLI，中英文包任选一个。Windows 沿用原版。
 
 - [↓ macOS · 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-zh-CN.zip)
 - [↓ macOS · English](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-en.zip)
