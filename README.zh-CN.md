@@ -1,14 +1,40 @@
-# Always On · 一键开启，Agent 接着干。
+# Always On · 编程 Agent 的任务队列插件
 
-> [Mac 插件 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/mac/zh.html)　·　[Windows 继续使用 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)
+[![不止 Codex，Mac 和 Windows 都能跑。 WorkBuddy / CodeBuddy](docs/launch/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
+
+**[macOS · 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/zh.html#start)　·　[Windows · 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)**
+
+Codex · Claude Code · WorkBuddy / CodeBuddy · Antigravity · Kimi Code · DeepSeek Harness
+
+Always On 是一款支持 macOS 和 Windows 的编程 Agent 插件。在你常用的 Agent 对话里派单、查进度、看结果。配套的本地服务负责队列、心跳和浮窗。
+
+Mac 的六种接入共用本机队列。选好插件后，请保持本地服务开启。
 
 **[产品主页 ↗](https://woshidawenxi.github.io/always-on/zh.html)**　·　**[交互架构图 ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=zh&mode=live)**
 
-[![你去忙，Agent 接着干。给 Codex 装个开关。提交密度为示意。](docs/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
+本地心跳随桌面应用启动，之后每 60 分钟只读检查队列。点浮窗 ⋮ 查看时间。保持电脑唤醒、应用运行。检查本身不调用模型，也不发送消息。
 
-**always-on** 是给 Codex CLI 等编程 Agent 用的本地任务队列。装好 Codex 插件、接上执行器，点一下 Windows 桌面开关，Agent 就会做完一项再领下一项。遇到需要你拍板的问题，它会保存进度，先做不依赖这个答案的任务。
+## 先选系统，再选 Mac 插件语言
 
-## [Codex 插件 · Windows 桌面开关](plugin/GUIDE.md)
+Mac 新版提供中文和英文两个插件包，任选一个。Windows 继续使用原版。
+
+- [↓ macOS · 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-zh-CN.zip)
+- [↓ macOS · English](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-en.zip)
+- [↓ Windows · 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)
+
+Mac 需要 Python 3.11+、pip 和 venv。解压到新目录，保留已有绑定。进入 Always-On，首次安装 Codex 插件运行 <code>./start.command --codex-plugin</code>。其他用户从 Host-plugins 安装所选插件，再运行 <code>./start.command</code>。WorkBuddy 需要 CodeBuddy CLI。每个队列只启动一个服务，新队列默认暂停。
+
+在对话中选好 Agent，明确派单后由本地队列逐项运行就绪任务。各工具需单独登录并有可用额度。
+
+6 条 CLI 路由均有模拟测试。macOS 上已跑通两条 Codex 需求，DeepSeek Harness 实单仍待验证。其他四款服务和 Windows 实机本轮未复测。
+
+微信、飞书和 Gmail 默认关闭。核验本人后分别授权开启，也可全部跳过。只提醒启用后订阅的新事件，默认发送简短状态。Gmail 后台邮件需另配 OAuth。
+
+首次运行见 [START-HERE.md](macos/zh-CN/Always-On/START-HERE.md)。
+
+## Codex 插件与桌面开关
+
+[macOS](https://woshidawenxi.github.io/always-on/zh.html#start) · [Windows](plugin/GUIDE.md) · [Windows 原版介绍图](docs/hero-zh.png)
 
 安装插件并接好执行器后，点桌面开关，或在 Codex 中选择 always 技能，说「开启 Always On」。
 
@@ -16,7 +42,7 @@
 
 **完成热力图**　点开浮窗的三点菜单，查看最近 7 天每小时完成的任务数。数据来自本地队列，不代表 GitHub 提交数或模型用量。
 
-<img src="docs/widget.png" width="250" alt="Codex 插件 · Windows 桌面开关">
+<img src="docs/widget.png" width="250" alt="Codex 插件 · macOS / Windows 桌面开关">
 
 
 [WorkBuddy](plugins/always/README.md) · [DeepSeek Harness](docs/dsh.md)
@@ -25,11 +51,13 @@
 
 | 01　集中交代 | 02　连续执行 | 03　等你决定 |
 | :--- | :--- | :--- |
-| ![集中交代](docs/inbox.svg)<br>**一次交代多件事**<br>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。 | ![连续执行](docs/sequence.svg)<br>**做完一项，再领下一项**<br>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。 | ![等你决定](docs/reply.svg)<br>**有事等你，其他照做**<br>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后再检查能否继续。 |
+| ![集中交代](docs/inbox.svg)<br>**一次交代多件事**<br>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。 | ![连续执行](docs/sequence.svg)<br>**做完一项，再领下一项**<br>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。 | ![等你决定](docs/reply.svg)<br>**有事等你，其他照做**<br>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后由你决定下一步。 |
 
-**Always Online**　/　0.3.0 RC4　·　Python 3.11+　·　Windows 已验证　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
+**Always On**　/　macOS 0.3.0-rc.5 · Windows 0.3.0-rc.4　·　Python 3.11+　·　Windows 新版待实机复测　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
 
 ## 用 Codex 启动本地看板
+
+下面保留仓库根目录的原版看板用法。Mac 插件用户使用上面的安装步骤即可。
 
 只想先看看需求池？用 Codex 打开一个新目录，粘贴下面这段话。它会启动本地看板，桌面插件需按上方指南另装。
 
@@ -71,8 +99,8 @@ python install.py
 
 - `python -B -m always_on serve` 启动网页、事件调度与本地通知。网页输入由宿主核对。没有绑定宿主时，任务保留在队列，不会自动启动模型。手工任务若在队首，后面的低优先级示例不会越过它。
 - 需要模型或脚本时，只给可信任务指定执行方式。见 [外部 Harness 和桌面接入](docs/harness.md)。一套队列共用暂停开关、优先级、前置依赖、阶段互斥和执行凭证。
-- [飞书配置](docs/feishu.md) 支持本人绑定和预览。微信、飞书、邮件的集成代码均随包提供。外部服务、账号、机器人、收件人、授权和定时任务需自行配置。见 [通道与巡检](docs/operations.md)。
-- 有到期事件或新任务时，调度器可以立即检查。空闲时最长等待 30 秒后重新查库。每 300 秒检查获准的开发清单。每小时宿主巡检是另行设置的兜底。本地等待不调用模型。网页每 5 秒刷新显示。
+- [飞书配置](docs/feishu.md) 支持本人绑定和预览。微信、飞书、邮件的集成代码均随包提供。外部通知按需授权，桌面心跳由 Always On 管理。见 [通道与巡检](docs/operations.md)。
+- 有到期事件或新任务时，调度器可以立即检查。空闲时最长等待 30 秒后重新查库。每 300 秒检查获准的开发清单。桌面版每小时只读检查，不唤醒聊天。Always On 管理本地定时器和执行器。本地等待不调用模型。网页每 5 秒刷新显示。
 
 ## 状态如何流转
 
@@ -153,3 +181,12 @@ python -B tools/verify_sources.py
 ```
 
 [发布检查清单](docs/release-checklist.md) · [安全与隐私](.github/SECURITY.md) · [贡献说明](.github/CONTRIBUTING.md)
+
+## 首次启动与通知设置
+
+在宿主对话中说「设置 Always On」即可检查六款 CLI 和三个通知通道。可以全部跳过。安装和登录按你的选择进行，不会切换任务执行器。WorkBuddy 执行任务需要 CodeBuddy CLI。
+
+- 微信直接显示独立二维码。扫码后向机器人发送窗口里的短码，系统只回复本人核验消息。
+- 飞书自动准备官方 CLI，授权后核对应用归属，向本人发测试消息并按编号回查。
+- Gmail 优先复用宿主连接。独立后台需要发行方提供 Google OAuth 应用，宿主回执不能开启后台邮件。
+- 测试通过后，只有明确选择开启的渠道才推送后续事件编号和状态。默认不开启。
