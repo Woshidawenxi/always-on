@@ -1,0 +1,87 @@
+name: Always On macOS RC5 promotion
+'on':
+  schedule:
+    # 23:00 Asia/Shanghai. Start early and check again if GitHub delays the first run.
+    - cron: '47 14 24 12 *'
+    - cron: '7 15 24 12 *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: always-on-macos-rc5-promotion
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.repository == 'Woshidawenxi/always-on' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    permissions:
+      contents: write
+    steps:
+      - name: Verify release and promote only on the scheduled date
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import os
+          from datetime import datetime, timezone
+          import json
+          import subprocess
+          import time
+
+          repo = "Woshidawenxi/always-on"
+          release_id = 495596815
+          tag = "macos-v0.3.0-rc.5"
+          commit = "6d5b0d77e08f9af4adfca554acc729f31df55381"
+          target = datetime(2026, 12, 24, 15, tzinfo=timezone.utc).timestamp()
+          expected = {
+              "Always-On-macOS-0.3.0-rc.5-en.zip": (932207841, "sha256:d79b7bce961eb116620a5ca0b08376ffcb1b1babe06013efc727c1990c38798d"),
+              "Always-On-macOS-0.3.0-rc.5-zh-CN.zip": (932207845, "sha256:c3e62b1fdd8ba378f93ef65b012f6ab6a500fd6d69ed7f0a0dc04e23ad56f0b5"),
+              "SHA256SUMS": (932207880, "sha256:38f1c7e3513e37f4807d7bec26bb833c70fc698e719715fb19c43e090d4f9b5f"),
+          }
+
+          def api(path, *flags):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}", *flags], timeout=45))
+
+          def validate(r):
+              if (r["id"], r["tag_name"], r["draft"]) != (release_id, tag, False):
+                  raise SystemExit("Unexpected release or draft")
+              if len(r["assets"]) != len(expected) or {
+                  a["name"]: (a["id"], a["digest"]) for a in r["assets"] if a["state"] == "uploaded"
+              } != expected:
+                  raise SystemExit("Release assets changed")
+
+          def main(event):
+              scheduled = event == "schedule"
+              if scheduled:
+                  # Cron has no year field. Outside this single UTC window no request is made.
+                  wait = target - time.time()
+                  if wait > 20 * 60 or wait <= -3600:
+                      print("Outside the approved release window. Skipping.")
+                      return
+                  if wait > 0:
+                      time.sleep(wait)
+              ref = api("git/ref/tags/" + tag)["object"]
+              if (ref["type"], ref["sha"]) != ("commit", commit):
+                  raise SystemExit("Unexpected tag target")
+              current = api("releases/tags/" + tag)
+              validate(current)
+              if not scheduled:
+                  print("Read-only check passed. Current prerelease flag:", current["prerelease"])
+                  return
+              if current["prerelease"] is not True:
+                  print("Already a full release. No changes.")
+                  return
+              if not target <= time.time() < target + 3600:
+                  raise SystemExit("Outside the approved release window")
+              result = api(f"releases/{release_id}", "-X", "PATCH", "-F", "prerelease=false", "-f", "make_latest=false")
+              validate(result)
+              check = api(f"releases/{release_id}")
+              validate(check)
+              if check["prerelease"] is not False:
+                  raise SystemExit("GitHub did not confirm the release transition")
+              print("Mac RC5 is now a full release. Existing assets preserved.")
+
+          main(os.environ["GITHUB_EVENT_NAME"])
