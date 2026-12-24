@@ -1,11 +1,220 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Always On · macOS 编程 Agent 的任务队列插件</title><meta name="description" content="在你常用的 Agent 对话里派单、查进度、看结果。配套的本地服务负责队列、心跳和浮窗。"><style>*{box-sizing:border-box}body{margin:0;background:#f2f7f6;color:#0b3039;font:16px/1.65 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main,nav,footer{width:min(1136px,93%);margin:auto}nav,nav b,nav div,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav,footer{padding:24px 0}nav b{font-size:24px;letter-spacing:-.7px}nav div{margin-left:auto}a{color:#00695a;text-underline-offset:4px;font-weight:600}header{padding:clamp(24px,5vw,62px);border-radius:26px;background:radial-gradient(ellipse at right top,#096657,transparent 64%),#072e38;color:white}small{font-weight:600;letter-spacing:.055em}header small,header a{color:#96f6d1}h1{font-size:clamp(34px,5.2vw,64px);letter-spacing:-.04em;line-height:1.16;margin:24px 0}h1 em{color:#74eec1;font-style:normal}p{margin:12px 0 20px;max-width:780px}header p{color:#e0f7f4;font-size:clamp(16px,2vw,20px)}.cta{border-radius:12px;padding:11px 18px;background:#85f2bf;color:#032f35;text-decoration:none}.grid{margin-top:36px;display:grid;grid-template-columns:repeat(6,1fr);text-align:center;gap:14px}.grid span{display:flex;align-items:center;gap:4px;background:white;border-radius:17px;width:fit-content;padding:10px;margin:0 auto 10px;position:relative}.grid span:after{content:'✓';position:absolute;bottom:-5px;right:-6px;color:white;background:#008454;border:2px solid #073638;border-radius:50%;width:20px;height:20px;font:bold 15px/20px sans-serif}.grid img{width:42px;height:42px}.grid b{font-size:14px;line-height:1.4}.row{margin-top:24px}.col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}section,article{padding:24px;border:1px solid #d6e4df;border-radius:18px;background:white}article b{color:#00775d}article p{margin-bottom:0}section{margin-top:18px}h2{margin:0}code{color:#005946;overflow-wrap:anywhere}footer{font-size:14px}header .row a:not(.cta){font-size:14px}article small{color:#457771}section a{overflow-wrap:anywhere}@media(max-width:780px){.grid{grid-template-columns:repeat(3,1fr);gap:18px 6px}.grid img{height:34px;width:34px}.col{grid-template-columns:1fr}nav{font-size:14px;gap:8px}nav b{font-size:20px}.grid b{font-size:12px}nav b,nav div{gap:8px}section,article{padding:18px}}</style>
-<nav><b><img src="logo.svg" width="32" alt="">Always On</b><div><a href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><a href="index.html">English</a></div></nav>
-<main><header><small>MACOS　 /　 PLUGIN　 /　 0.3.0-rc.5</small><h1>不止 Codex。<br><em>你的队列插件，现已登陆 Mac。</em></h1><p>在你常用的 Agent 对话里派单、查进度、看结果。配套的本地服务负责队列、心跳和浮窗。</p>
-<div class="row"><a href="https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-zh-CN.zip" class="cta">↓ Mac · 简体中文</a><a href="https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-en.zip" class="cta">↓ Mac · English</a><a href="https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip">Windows 沿用 0.3.0-rc.4 ↗</a></div><div class="grid"><b><span><img alt="" src="icons/codex-color.svg"></span>Codex</b><b><span><img alt="" src="icons/claudecode-color.svg"></span>Claude Code</b><b><span><img alt="" src="icons/workbuddy-color.svg"><img alt="" src="icons/codebuddy-color.svg"></span>WorkBuddy / CodeBuddy</b><b><span><img alt="" src="icons/antigravity-color.svg"></span>Antigravity</b><b><span><img alt="" src="icons/kimi-color.svg"></span>Kimi Code</b><b><span><img alt="" src="icons/deepseek-color.svg"></span>DeepSeek Harness</b></div></header><div class="col"><article><b>按你的选择派单</b><p>只运行明确指派的任务。WorkBuddy 通过 CodeBuddy CLI 执行，各工具需要可用账号和额度。</p></article><article><b>本地心跳</b><p>应用启动时和电脑清醒、服务运行期间每 60 分钟查一次队列。只读检查不消耗模型额度。</p></article><article><b>按需通知</b><p>微信、飞书、Gmail 默认关闭。分别授权后只提醒新事件。Gmail 后台需单独配置 OAuth。</p></article></div>
-<section id="start"><h2>仅更新 Mac，两个语言包选一个</h2>
-<p>解压后进入 Always-On，准备 Python 3.11+、pip 和 venv。检查已有绑定，避免重复启动。</p>
-<p><b>Codex</b>　首次安装运行 <code>./start.command --codex-plugin</code></p>
-<p><b>其他宿主</b>　从 Host-plugins 安装对应插件，启动配套服务 <code>./start.command</code></p>
-<p>在对话中说「检查 Always On 可用的 CLI」。选好 Agent，提交任务后开启队列。新队列默认暂停。</p>
-<small>六条接入均通过模拟测试，各服务的实际可用性取决于登录和额度。Windows 新版待实机验证。</small></section></main>
-<footer>Always On　·　PolyForm Noncommercial 1.0.0　·　<a href="THIRD-PARTY-NOTICES.txt">Icon credits</a></footer></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Always On · 编程 Agent 的任务队列插件</title>
+<meta name="description" content="Always On 是一款支持 macOS 和 Windows 的编程 Agent 插件。在你常用的 Agent 对话里派单、查进度、看结果。配套的本地服务负责队列、心跳和浮窗。">
+<link rel="canonical" href="https://woshidawenxi.github.io/always-on/mac/zh.html">
+<link rel="alternate" hreflang="en" href="https://woshidawenxi.github.io/always-on/mac/">
+<link rel="alternate" hreflang="zh-CN" href="https://woshidawenxi.github.io/always-on/mac/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://woshidawenxi.github.io/always-on/mac/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://woshidawenxi.github.io/always-on/mac/zh.html">
+<meta property="og:title" content="Always On · 编程 Agent 的任务队列插件">
+<meta property="og:description" content="Always On 是一款支持 macOS 和 Windows 的编程 Agent 插件。在你常用的 Agent 对话里派单、查进度、看结果。配套的本地服务负责队列、心跳和浮窗。">
+<meta property="og:image" content="https://woshidawenxi.github.io/always-on/launch/share-zh.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="不止 Codex，Mac 和 Windows 都能跑。 WorkBuddy / CodeBuddy">
+<meta name="twitter:image" content="https://woshidawenxi.github.io/always-on/launch/share-zh.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://woshidawenxi.github.io/always-on/#source",
+  "name": "always-on",
+  "description": "Always On 是一款支持 macOS 和 Windows 的编程 Agent 插件。在你常用的 Agent 对话里派单、查进度、看结果。配套的本地服务负责队列、心跳和浮窗。",
+  "url": "https://woshidawenxi.github.io/always-on/mac/zh.html",
+  "inLanguage": "zh-CN",
+  "codeRepository": "https://github.com/Woshidawenxi/always-on",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python 3.11+",
+  "license": "https://github.com/Woshidawenxi/always-on/blob/main/LICENSE",
+  "image": "https://woshidawenxi.github.io/always-on/launch/share-zh.png"
+}
+</script>
+
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#112f41;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#103548;color:white}nav,main,.wrap{margin:auto;width:min(1220px,93%)}nav,.row,aside,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:15px 0}nav b{font-size:27px;letter-spacing:-.6px;margin-right:16px}b i{display:inline-block;border-radius:50%;width:22px;height:22px;vertical-align:-2px;margin-right:8px;border:5px solid #63d5bb;border-right-color:#e0faf4}nav small{margin-left:auto;color:#ace0d5}
+button,a{color:#076b60;text-decoration:none;cursor:pointer;font:inherit}button,.btn{border:1px solid #cfdfe5;background:white;padding:7px 16px;border-radius:9px;font-weight:600}nav button,nav a{color:#d8e8ee;border:0;background:transparent;padding:6px 12px}button:hover,.btn:hover,button[aria-pressed=true]{background:#08796e;color:white}nav button[aria-pressed=true],nav button:hover{background:#285367}main{padding:33px 0 60px}h1,h2,h3{line-height:1.33;letter-spacing:-.6px}h1{font-size:clamp(29px,3vw,43px);margin:10px 0 16px}h2{margin:20px 0}p{margin:12px 0;color:#395469}small{font-weight:600;letter-spacing:.4px;color:#48707a}
+.hero{display:grid;grid-template-columns: .84fr 1.16fr;gap:30px;align-items:center;background:white;border:1px solid #d7e5eb;border-radius:20px;padding:34px}.hero img{border:1px solid #d2e2e4;border-radius:10px}.hero p{font-size:18px}.tools{margin:25px 0 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}.card,article,.gallery{background:#fff;padding:24px;border-radius:16px;border:1px solid #dce6eb}.card h2{font-size:22px;margin:8px 0}.card small,.hero small{color:#057968}.card{color:inherit}.card:hover{border-color:#0b8279}
+img{display:block;width:100%;height:auto}.row{justify-content:space-between;margin-bottom:20px}aside{gap:6px}.copy{white-space:pre-wrap;line-height:1.95;overflow-wrap:anywhere}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:22px}article{min-width:0;overflow-wrap:anywhere}article h1{font-size:31px}article p{font-size:17px}article h2{font-size:23px;margin-top:36px}.gallery img,article img{border:1px solid #dae6ea;border-radius:12px}figure{margin:0 0 25px}figcaption{display:flex;justify-content:space-between;margin:9px 0 18px;font-size:14px}figure:last-child{margin-bottom:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;background:#edf4f6;border-radius:10px;padding:18px;font-size:14px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cddfe4;text-align:left;padding:9px}.readme{max-width:950px;margin:auto}.readme article{padding:4%}.readme article p:first-child{margin-top:0}.readme article p:nth-child(2) a{white-space:nowrap}.hero p,.card p{text-wrap:pretty}.readme article a{text-decoration:underline}.readme h1{font-size:39px}.notice{margin:16px 0;color:#476272;font-size:14px}.single{max-width:800px;margin:auto}
+@media(max-width:860px){.hero,.grid,.split{grid-template-columns:1fr}.hero,.card,article,.gallery{padding:19px}nav{gap:2px}nav b{width:100%}nav small{display:none}nav button,nav a,button,.btn{padding:6px 9px;font-size:14px}main{padding-top:20px}.hero p,article p{font-size:16px}article h1{font-size:25px}.grid{gap:10px}td,th{padding:5px;font-size:14px}}
+header{background:white;border-bottom:1px solid #d6e3e9;color:#103548}header nav{padding:0;gap:12px}header nav b{display:flex;align-items:center;gap:10px;padding:12px 0}header nav img,h1 img{width:36px;display:inline-block;vertical-align:middle;margin:0;border:none}
+header nav button,header nav a,header nav small{color:#506779}header nav button{padding:20px 10px;border-radius:0;border-bottom:3px solid transparent}
+header nav button:hover,header nav button[aria-pressed=true]{color:#008577;border-color:#008577;background:white}
+@media(max-width:860px){header nav{gap:4px}header nav button{padding:8px 5px}header nav a{margin-bottom:4px}}
+.hero{background:radial-gradient(ellipse at 82% 0,#195f5b,transparent 68%),#0c3040;color:white;padding:clamp(22px,3.6vw,55px);overflow:hidden;border:none}.hero img{box-shadow:0 24px 42px #03182870;transform:rotate(-2deg);transition:.26s}.hero img:hover{transform:none}.hero h1{font-size:clamp(36px,4vw,58px);line-height:1.22;letter-spacing:-2px;margin:19px 0}.hero p{color:#dbeded;max-width:415px}.hero strong,.hero small{color:#91edd2}.hero .btn{color:#073e41;background:#92f4d5;border:none;padding:10px 19px}.hero .ghost{background:#ffffff15;border:1px solid #ffffff60;color:white}.hero .btn:hover{background:white;color:#11394b}.grid .card p{min-height:88px}.readme article{max-width:1024px;margin:auto;padding:clamp(16px,4vw,54px)}.readme article h1{font-size:39px;margin-top:0}.readme h2{font-size:26px;letter-spacing:-.5px}.readme blockquote{background:#f0f8f7;margin:20px 0;padding:4px 20px;border-left:4px solid #008774}.readme article a{text-decoration:underline;text-underline-offset:3px}.readme article table{width:100%}.single article p{line-height:1.95;margin:20px 0}.single article h1{font-size:clamp(27px,3vw,40px)}.card small{letter-spacing:1.5px}.grid button.card img{aspect-ratio:2.34;object-fit:cover;border-radius:10px}.grid button.card{background:#fff;color:#11374b}.grid button.card:hover{border-color:#078b77} @media(max-width:860px){.hero img{transform:none}.grid .card p{min-height:auto}}
+#lang{color:#056b5c;background:#e7f8f3;border:1px solid #bce2d9;border-radius:8px;padding:7px 12px;font-weight:600}html[lang=en] .hero h1{font-size:clamp(33px,3.55vw,54px)}html[lang=en] .hero p{line-height:1.6}html[lang=en] .grid .card{display:flex;align-items:start;flex-wrap:wrap;gap:6px}html[lang=en] .grid .card p{margin-top:2px}html[lang=en] .grid .card small{width:100%}html[lang=en] .grid button.card{flex-direction:column}html[lang=en] .grid .card a{margin-right:7px}
+.readme article{padding:clamp(14px,2.2vw,32px)}
+.readme article>p:first-child img{border:0;border-radius:0}
+.readme article>p:nth-child(2){display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 8px;color:#b6ccce;font-size:14px;margin:17px 0 21px}
+.readme article>p:nth-child(2) a{font-weight:600;color:#075e57;text-decoration:none}
+.readme article>p:nth-child(2) a:hover{text-decoration:underline}
+.readme .highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 24px}
+.readme .highlights section{border:1px solid #d6e7ea;border-radius:14px;padding:18px;display:flex;flex-direction:column;line-height:1.65;font-size:15px;color:#3f586b}
+.readme .highlights small{color:#007766;font-size:14px;font-weight:700;margin-bottom:9px}
+.readme .highlights strong{font-size:18px;color:#0d3549;line-height:1.4}
+.readme .highlights a{margin-top:auto;padding-top:13px;text-decoration:none;color:#017467;font-weight:600;font-size:14px}
+.readme .highlights a:hover{text-decoration:underline}
+.readme h2{scroll-margin-top:100px}.readme .highlights+p{font-size:15px;line-height:1.85}.readme .highlights section div{text-wrap:pretty}
+@media(max-width:740px){.readme .highlights{grid-template-columns:1fr;gap:10px}.readme article>p:nth-child(2){font-size:13px;gap:4px}.readme h2{scroll-margin-top:185px}}
+
+nav a{font-weight:600}nav a:hover{color:#00796b}header nav{padding:12px 0}nav b{display:flex;align-items:center;gap:9px}
+html{scroll-padding-top:94px}.hero .jump{display:inline-flex;align-items:center;gap:9px;color:#96f4da;margin-top:18px;font-weight:600}.hero .jump:hover{text-decoration:underline}
+.grid .card{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;align-items:stretch!important;gap:0!important;min-width:0;padding:23px}
+.grid .card img{margin:5px 0 15px}.grid .card p{min-height:0;margin:5px 0 14px}.grid .card span{font-weight:600;margin-top:auto;color:#007467}
+article{margin:20px 0;padding:clamp(19px,3vw,42px)}article h2:first-child{margin-top:0}article h2{font-size:clamp(23px,2.1vw,30px)}article a{text-decoration:underline;text-underline-offset:3px}
+article p,article li{max-width:980px}article p:has(img){max-width:none}article li{margin:7px 0}blockquote{margin:1em 0 0;background:#edf7f5;border-left:4px solid #00786a;padding:4px 18px}
+section[id],article[id]{scroll-margin-top:8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair img{border:none}.pair a{display:block}.kicker{color:#00796b;letter-spacing:1.6px;font-size:14px;font-weight:700;margin-bottom:7px}.kicker+h2{margin-top:0}
+iframe{border:0;width:100%;display:block;height:800px}details{margin-top:19px}summary{cursor:pointer;font-weight:bold;color:#076b60}article#architecture{padding:clamp(14px,2.4vw,34px)}.meta{margin:24px auto 0;text-align:center;color:#476779;font-size:15px}.meta p{margin:auto}
+@media(max-width:860px){.pair{grid-template-columns:1fr}nav b{font-size:22px;width:auto}header nav a{padding:5px 7px}nav #lang{margin-left:auto}nav a{order:2}header nav{padding:8px 0}.hero .tools{gap:7px}.hero .btn{font-size:14px;padding:9px 10px}table{font-size:14px}td,th{padding:5px}article ol,article ul{padding-left:21px}html{scroll-padding-top:128px}nav b{margin-right:20%}}
+@media(max-width:620px){nav a[href="#home"]{display:none}nav b{margin-right:0;flex:1 1 60%}header nav a{font-size:13px;padding:4px 5px}header nav{justify-content:space-between}nav #lang{font-size:13px}nav b:after{content:"";display:block}nav b{flex-basis:73%}.grid .card{padding:19px}nav small{display:none}.hero h1{font-size:clamp(30px,8vw,38px)}}
+
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-height:620px){header{position:sticky;top:0;z-index:12}}
+@media(max-width:365px){html{scroll-padding-top:160px}}
+header nav .repository{margin-left:auto;font-weight:700;color:#00796b;white-space:nowrap}
+header nav #share-link{padding:7px 11px;border:1px solid #c6dfde;border-radius:8px;font-weight:600;color:#006456;background:white;white-space:nowrap}
+header nav #share-link:hover{background:#ecf9f5}
+@media(max-width:1080px){header nav{gap:5px}header nav b{margin-right:0}header nav a{padding:5px 6px;font-size:14px}}
+@media(max-width:860px){header nav b{flex:1 0 auto}header nav .repository{order:0;margin-left:auto}header nav #lang{margin-left:0}header nav #share-link,header nav #lang{font-size:13px;padding:5px 7px}}
+@media(max-width:480px){header nav b{font-size:18px;gap:5px}header nav b img{width:25px}header nav .repository,header nav a{font-size:12px;padding:4px 3px}}
+@media(max-width:365px){header nav b{flex-basis:100%;padding:4px 0}header nav .repository{margin-left:0}}
+.hero.launch{display:block;padding:0;background:#092e3b}.launch h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hero.launch picture img{box-shadow:none;transform:none;border:0;border-radius:0}.launch .deck{padding:22px 5.8% 32px;border-top:1px solid #ffffff25}.launch .deck p{margin:0;max-width:100%;line-height:1.6}.launch .tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.launch .tools .jump{margin:0}.launch .tools .btn{margin:0}@media(max-width:620px){.launch .tools a{width:100%;text-align:center;justify-content:center}.launch .deck p{font-size:16px}}</style>
+<style>.launch .deck p.formats{font-weight:650;color:#8bf6ce;margin-bottom:.55rem}.editions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:19px 0}.editions>div{padding:18px;background:#ecf8f4;border:1px solid #bcdfd4;border-radius:14px;color:#035e50}.editions code{display:block;margin-top:8px;font-size:14px;white-space:normal;overflow-wrap:anywhere;color:#183c40;background:transparent;padding:0}</style><style>.launch .deck p.identity{font-size:clamp(17px,1.5vw,21px);font-weight:600;color:white;margin:0 0 12px}</style>
+<style>
+html{scroll-padding-top:90px}article[id]{scroll-margin-top:8px}
+.launch picture,.launch picture img{display:block;width:100%;height:auto}
+.launch .deck .formats a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.launch .deck p.agentlist{color:#d8f8ee;font-weight:600;font-size:clamp(14px,1.4vw,17px);margin:7px 0}
+.launch .deck .tools{margin-top:18px}.launch .deck p{overflow-wrap:anywhere}
+.editions a{font-weight:bold;display:block}.editions>div:hover{border-color:#008065}
+.essentials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.essentials>div{background:#eff8f6;border-radius:14px;padding:20px}
+.essentials b{color:#006758}.essentials p{margin:6px 0 0;font-size:16px}
+.guide-full{display:block;margin:12px 0 22px}.guide-full img{width:100%;height:auto}
+article,section,.pair>*{min-width:0}code{overflow-wrap:anywhere}
+@media(max-width:850px){.essentials{grid-template-columns:1fr}html{scroll-padding-top:136px}.grid{grid-template-columns:1fr}}
+@media(max-width:440px){html{scroll-padding-top:176px}}
+</style></head><body>
+<header><nav><b translate="no"><img src="../logo.svg" alt="">Always On</b><a href="#home">产品概览</a><a href="#activity">活动对比</a><a href="#architecture">运行原理</a><a href="#start">快速开始</a><a href="../board.html?lang=zh#scrum">需求看板 ↗</a><a class="repository" href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><button id="share-link">复制链接</button><button id="lang">English</button></nav></header><main id="home"><section class="hero launch" aria-labelledby="plugin-title"><h1 id="plugin-title">Always On · 编程 Agent 的任务队列插件</h1><picture><source media="(max-width:620px)" srcset="../launch/mobile-zh.png"><img fetchpriority="high" src="../launch/hero-zh.png" alt="不止 Codex，Mac 和 Windows 都能跑。六组 Agent 标识、队列使用前后的模拟活动图及每小时本地心跳。"></picture><div class="deck"><p class="identity">Always On 是一款支持 macOS 和 Windows 的编程 Agent 插件。在你常用的 Agent 对话里派单、查进度、看结果。配套的本地服务负责队列、心跳和浮窗。</p><p class="formats"><a href="#start">macOS · 0.3.0-rc.5 ↓</a>　 <a href="https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip">Windows · 0.3.0-rc.4 ↓</a>　Mac 新版提供中文和英文两个插件包，任选一个。Windows 继续使用原版。</p><p class="agentlist" translate="no">Codex · Claude Code · WorkBuddy / CodeBuddy · Antigravity · Kimi Code · DeepSeek Harness</p><p>本地心跳随桌面应用启动，之后每 60 分钟只读检查队列。点浮窗 ⋮ 查看时间。保持电脑唤醒、应用运行。检查本身不调用模型，也不发送消息。</p><div class="tools"><a class="btn" href="#start">安装插件 ↓</a><a class="btn" href="#architecture">走一遍任务 →</a><a class="btn ghost" href="../board.html?lang=zh#scrum">需求看板 ↗</a><a class="jump" href="../tour.html?lang=zh&amp;mode=live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M 12 8V12H5V16M 12 12H19V16"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>查看运行架构 ↗</a></div></div></section><article><div class="kicker">Mac 插件　/　6 种接入</div><h2>选择执行任务的 Agent</h2><p>6 条 CLI 路由均有模拟测试。macOS 上已跑通两条 Codex 需求，DeepSeek Harness 实单仍待验证。其他四款服务和 Windows 实机本轮未复测。</p><p>用 WorkBuddy 或 CodeBuddy，都通过 CodeBuddy CLI 接单。缺少 CLI 时，Always On 会在对话里询问是否安装，确认后再引导登录。</p></article><section class="grid"><a class="card" href="../board.html?lang=zh#list"><small>01　集中交代</small><h2>一次交代多件事</h2><img src="../inbox.svg" alt="一次交代多件事"><p>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。</p><span>看需求列表 ↗</span></a><a class="card" href="../board.html?lang=zh#lineage"><small>02　连续执行</small><h2>做完一项，再领下一项</h2><img src="../sequence.svg" alt="做完一项，再领下一项"><p>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。</p><span>看任务顺序 ↗</span></a><a class="card" href="../board.html?lang=zh#scrum"><small>03　等你决定</small><h2>有事等你，其他照做</h2><img src="../reply.svg" alt="有事等你，其他照做"><p>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后由你决定下一步。</p><span>看待答复任务 ↗</span></a></section><article id="activity"><div class="kicker">01　/　工作节奏</div><h2>从活动记录找到一项任务</h2>
+<p>你去开会时，下一项工作还要等你回来安排吗？接好执行器，准备就绪的任务可以接着做。</p><div class="pair"><a href="../manual.svg"><img src="../manual.svg" alt="未接入 always-on"></a><a href="../queued.svg"><img src="../queued.svg" alt="接入 always-on"></a></div><p><strong>模拟示意</strong>　两图用同一时段的两组虚构提交记录展示两种工作节奏。实际看板统计任务活动和用量。提交频率取决于任务、执行器和提交配置。</p>
+<p>本机服务启动后，打开<a href="../activity.png">活动</a>，点年度热图中的一天，查看每小时的活动次数或 Token 用量。缺少用量记录时显示「未知」。</p>
+<p><a href="../activity.png">查看活动页面示例</a></p>
+<p>在<a href="../board.html?lang=zh#list">需求列表</a>中按项目和状态查找，或在 <a href="../board.html?lang=zh#scrum">Scrum 看板</a>查看待开始、进行中、等待与复核、已结束与已拆分四列。点卡片上的前置关系，进入<a href="../board.html?lang=zh#lineage">全局依赖图</a>。箭头从前置任务指向后续任务。点节点可查看详情。</p>
+<p>可选的 <code>board-labels.local.json</code> 按任务 ID 指定 <code>project</code>、<code>group</code>、<code>code</code> 和 <code>desc</code>。命令行也可通过 <code>--project</code> 和 <code>--group</code> 分组。本地标签优先。请勿提交个人配置和活动记录。</p>
+<a class="guide-full" href="../activity.png"><img loading="lazy" src="../activity.png" alt="活动看板与每小时统计"></a><h2>谁在执行任务</h2>
+<ul>
+<li><code>python -B -m always_on serve</code> 启动网页、事件调度与本地通知。网页输入由宿主核对。没有绑定宿主时，任务保留在队列，不会自动启动模型。手工任务若在队首，后面的低优先级示例不会越过它。</li>
+<li>需要模型或脚本时，只给可信任务指定执行方式。见 <a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/harness.md">外部 Harness 和桌面接入</a>。一套队列共用暂停开关、优先级、前置依赖、阶段互斥和执行凭证。</li>
+<li><a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/feishu.md">飞书配置</a> 支持本人绑定和预览。微信、飞书、邮件的集成代码均随包提供。按需配置外部服务，分别核验账号和收件人后开启。见 <a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/operations.md">通道与巡检</a>。</li>
+<li>有到期事件或新任务时，调度器可以立即检查。空闲时最长等待 30 秒后重新查库。每 300 秒检查获准的开发清单。Mac 插件自带每小时只读巡检，无需设置 Codex 定时任务。本地等待不调用模型。网页每 5 秒刷新显示。</li>
+</ul></article><article id="architecture"><div class="kicker">02　/　运行原理</div><h2>状态如何流转</h2>
+<p>从接收需求到写回结果，跟着一项任务走完七步。选择「本机运行」可以查看调度、执行和通知的细节。</p><p><a href="../tour.html?lang=zh&amp;mode=live">全屏查看本机运行架构 ↗</a></p><iframe title="本机运行架构" src="../tour.html?lang=zh&amp;embed=1"></iframe><details open><summary>本机运行架构</summary><a href="../runtime.svg"><img src="../runtime.svg" alt="本机运行架构"></a></details><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/operations.md">通道与巡检配置</a></p></article><article id="example"><div class="kicker">03　/　示例项目</div><h2>凌晨一点进店，算哪天的客流？</h2>
+<p>店长想看每小时的进店人数，也要每天导出报表。我们用这条需求在真实队列里演练了一次。脚本提供了 4 组、16 项开发任务和模拟执行结果。</p>
+<p><img alt="门店客流系统的 Scrum 看板，日报待确认时，小时趋势图正在执行" src="../result.png" /></p>
+<table>
+<thead>
+<tr>
+<th>同一时间</th>
+<th>看板里的任务</th>
+<th>Agent 怎么处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等答复</td>
+<td>FL-06 确认营业日</td>
+<td>留下<a href="../question.png">具体问题</a>，释放执行位</td>
+</tr>
+<tr>
+<td>等前置</td>
+<td>FL-07 生成日报</td>
+<td>营业日没定，先保留依赖</td>
+</tr>
+<tr>
+<td>进行中</td>
+<td>FL-03 绘制客流趋势</td>
+<td>每小时的人数已经有了，可以先画</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="全局依赖图，箭头从前置任务指向后续" src="../map.png" /></p>
+<p>店长答复“归入前一营业日”。执行者重新领取并核实规则，完成 FL-06 后，FL-07 才能开工。这个区别能在看板上直接看到。</p>
+<a class="guide-full" href="../question.png"><img loading="lazy" src="../question.png" alt="FL-06 等待店长确认营业日"></a><h3>怎么让它持续干活？</h3>
+<ol>
+<li><strong>把想法放进去。</strong> 用网页、命令行、开发清单或配置好的微信指令收需求。宿主或脚本提供拆分计划，队列保存原话和依赖。</li>
+<li><strong>让代码守着队列。</strong> 有变更就检查，空闲时超时再查。查库不用模型，也不用先给每一项设闹钟。</li>
+<li><strong>把决定留给你。</strong> 执行结果、检查点和问题保存在本机。默认本地收件，微信、飞书和邮件按需授权。</li>
+</ol>
+<p><strong>运行条件</strong>　电脑和服务要保持运行。自动干活需要接好宿主或执行器，关掉网页不影响后台。</p></article><article id="start"><div class="kicker">04　/　快速开始</div><h2>先选系统，再选 Mac 插件语言</h2><p>Mac 新版提供中文和英文两个插件包，任选一个。Windows 继续使用原版。</p><div class="editions"><div><a href="https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-zh-CN.zip">↓ macOS · 简体中文</a><code>Always-On-macOS-0.3.0-rc.5-zh-CN.zip</code></div><div><a href="https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-en.zip">↓ macOS · English</a><code>Always-On-macOS-0.3.0-rc.5-en.zip</code></div><div><a href="https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip">↓ Windows · 0.3.0-rc.4</a><code>always-on-0.3.0-rc.4.zip</code></div></div><p>Mac 需要 Python 3.11+、pip 和 venv。解压到新目录，保留已有绑定。进入 Always-On，首次安装 Codex 插件运行 <code>./start.command --codex-plugin</code>。其他用户从 Host-plugins 安装所选插件，再运行 <code>./start.command</code>。WorkBuddy 需要 CodeBuddy CLI。每个队列只启动一个服务，新队列默认暂停。</p><div class="essentials"><div><b>按你的选择派单</b><p>只运行明确指派的任务。WorkBuddy 通过 CodeBuddy CLI 执行，各工具需要可用账号和额度。</p></div><div><b>本地心跳</b><p>应用启动时和电脑清醒、服务运行期间每 60 分钟查一次队列。只读检查不消耗模型额度。</p></div><div><b>按需通知</b><p>微信、飞书、Gmail 默认关闭。分别授权后只提醒新事件。Gmail 后台需单独配置 OAuth。</p></div></div><p>微信、飞书和 Gmail 默认关闭。核验本人后分别授权开启，也可全部跳过。只提醒启用后订阅的新事件，默认发送简短状态。Gmail 后台邮件需另配 OAuth。</p><h3>把这段话发给你选的 Agent</h3><blockquote><p id="prompt">请检查这个 Always On 安装包和我的系统，保留现有数据及绑定。列出可用的 Agent 和可选通知渠道，先问我要装哪些，再按选择安装。新队列保持暂停。</p></blockquote>
+<div class="tools"><button id="copy">复制安装指令</button><a href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><a href="https://github.com/Woshidawenxi/always-on/releases">查看发行版本 ↗</a></div>
+<h2>从仓库启动</h2>
+<p>需要 Git 和 Python 3.11 以上版本，Windows 需包含 Tk。首次安装后保持服务运行，队列默认暂停。</p>
+<pre><code>git clone https://github.com/Woshidawenxi/always-on.git
+cd always-on</code></pre>
+<h3>macOS · 简体中文</h3><pre><code>cd macos/zh-CN/Always-On
+python3 -B tools/package_hosts.py ../Host-plugins
+./start.command</code></pre><p>切换到英文版时将 zh-CN 换成 en。</p>
+<details><summary>Windows 0.3.0-rc.4 · Codex 插件与原版看板安装说明</summary><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/plugins/always/README.md">WorkBuddy ↗</a>　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/dsh.md">DeepSeek Harness ↗</a></p><h2>用 Codex 安装</h2><p><a href="https://github.com/Woshidawenxi/always-on/blob/main/plugin/GUIDE.md"><strong>Codex 插件 · Windows 桌面开关 ↗</strong></a></p><p>安装插件并接好执行器后，点桌面开关，或在 Codex 中选择 always 技能，说「开启 Always On」。</p><p><strong>隐藏</strong>只收起浮窗，队列继续运行。<strong>暂停</strong>会停止领取新任务，正在执行的任务可以收尾。</p><p><strong>完成热力图</strong>　点开浮窗的三点菜单，查看最近 7 天每小时完成的任务数。数据来自本地队列，不代表 GitHub 提交数或模型用量。</p><img src="../widget.png" style="width:230px;max-width:100%;height:auto" alt="Codex 插件 · Windows 桌面开关">
+<p>只想先试试？把下面的指令发给 Codex，启动空白看板和本地服务。需要 Python 3.11 及以上版本。桌面插件请按上方指南另装。</p><blockquote><p id="win-prompt">克隆 https://github.com/Woshidawenxi/always-on ，按 INSTALL.md 安装并验证，启动本地看板。保留空队列，先不开启模型执行和外部通知。</p></blockquote>
+<div class="tools"><button id="win-copy">复制安装指令</button><a href="https://github.com/Woshidawenxi/always-on">GitHub ↗</a><a href="https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip">下载 Windows 版</a></div>
+<h2>在终端安装</h2><pre><code>git clone https://github.com/Woshidawenxi/always-on.git
+cd always-on
+python install.py</code></pre>
+<p>保持终端运行，按 Ctrl+C 可停止服务。若已安装并登录 Codex CLI，可用以下命令开启只读执行，只处理明确指定的任务。</p><pre><code>python install.py --codex</code></pre>
+<p><a href="https://github.com/Woshidawenxi/always-on/blob/main/INSTALL.md">安装与隐私说明 ↗</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/README.zh-CN.md">README ↗</a></p>
+</details>
+<p>仅自动执行明确交给插件的任务。临时目录里的回答不会直接修改项目。</p>
+<p><a href="https://github.com/Woshidawenxi/always-on/blob/main/INSTALL.md">安装与隐私说明 ↗</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/README.zh-CN.md">README ↗</a></p>
+<script>document.querySelector('#win-copy').onclick=async e=>{const el=document.querySelector('#win-prompt');try{await navigator.clipboard.writeText(el.textContent);e.target.textContent=document.documentElement.lang==='en'?'Copied':'已复制'}catch{getSelection().selectAllChildren(el)}};</script><script>document.querySelector('#copy').onclick=async e=>{const el=document.querySelector('#prompt');try{await navigator.clipboard.writeText(el.textContent);e.target.textContent="已复制"}catch{getSelection().selectAllChildren(el);e.target.textContent="已选中，请复制"}}</script><details><summary>离线验证任务顺序</summary><p>先停止正在运行的服务。在新克隆的目录中执行以下命令，示例使用独立的数据目录，不会调用模型。</p>
+<pre><code class="language-sh">python install.py --check
+python -B -m always_on --home data/offline-demo --adapter fixture serve --open
+</code></pre>
+<p>另开终端，在同一个目录用以下两条命令测试依赖顺序。为避免误执行，只有明确标记为 fixture 的命令行任务才交给离线示例。示例把英文转成大写，不调用模型。</p>
+<pre><code class="language-sh">python -B -m always_on --home data/offline-demo --adapter fixture add &quot;import visits&quot; --request-id visits
+python -B -m always_on --home data/offline-demo --adapter fixture add &quot;count visits&quot; --after visits --request-id totals
+python -B -m always_on --home data/offline-demo inspect
+</code></pre>
+<p>在本机看板查看结果、运行诊断和依赖图。测试完成后，先停止示例服务，再按上方说明启动自己的队列。关闭网页后服务仍需保持运行。Ctrl+C 停止前台服务。不要在同一组端口重复启动调度器。</p>
+<p>各安装共用同一套核心源码，个人账户、服务配置、任务数据和专属授权由使用者保管。派单只提示宿主领取，渠道回执只记录投递状态。开发阶段与整项验收各自记录。</p>
+<p>需要执行多个步骤时，可为前后任务指定不同的外部 Harness。依赖负责排序，受信适配器负责交接和验证文件。</p>
+</details><h2>数据与升级</h2>
+<p>默认使用项目目录下的 data。可用环境变量 ALWAYS_ON_CONFIG 指向仓库外的 JSON 文件，设置 data_dir 和 port。也可用 ALWAYS_ON_DATA_DIR 指定目录。所有服务应使用同一目录和端口设置。请在独立的个人设备上运行，本机接口不适合共享主机。</p>
+<p>0.2 版的 work.db 与当前 queue.sqlite3 结构不同。保留旧工作区与回执，使用空目录启动新版。本版不自动迁移旧库，不继承旧版的推送授权。运行后请勿把工作目录整体发布。</p>
+<h2>核验与贡献</h2>
+<pre><code class="language-sh">python -B -m unittest discover -s tests -v
+python -B tools/verify_sources.py
+</code></pre>
+<p><a href="https://github.com/Woshidawenxi/always-on/blob/main/docs/release-checklist.md">发布检查清单</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/SECURITY.md">安全与隐私</a> · <a href="https://github.com/Woshidawenxi/always-on/blob/main/.github/CONTRIBUTING.md">贡献说明</a></p><blockquote><p>下载仓库源码并解压后，进入 docs 目录，双击 <a href="zh.html">zh.html</a> 即可离线体验。也可以单独打开 <a href="../tour.html?lang=zh&amp;mode=live">七步演示</a> 或 <a href="../board.html?lang=zh#scrum">需求看板</a>。看板使用虚构项目，支持中英文切换。</p></blockquote></article><div class="meta"><p><strong>Always On</strong>　/　0.3.0-rc.5　·　Python 3.11+　·　Windows 新版未复测　·　<a href="https://github.com/Woshidawenxi/always-on/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> 限非商业使用</p></div><p style="text-align:center"><a href="../THIRD-PARTY-NOTICES.txt">图标许可</a></p></main><script>const other='index.html',loc='zh'</script><script>
+ const frame=document.querySelector('iframe')
+ let state=''
+ window.addEventListener('message',ev=>{
+ if(ev.source!==frame.contentWindow||!ev.data)return
+ const {guide,mode,step}=ev.data
+ if(Number.isFinite(guide)&&guide>160&&guide<5000)frame.style.height=Math.ceil(guide+4)+'px'
+ if(['project','live'].includes(mode)&&Number.isInteger(step))state='?mode='+mode+'&step='+step
+ })
+ frame.addEventListener('load',()=>frame.contentWindow.postMessage('measure','*'))
+ let params=new URLSearchParams(location.search)
+ if(params.has('mode'))frame.src+='&mode='+(params.get('mode')==='live'?'live':'project')+'&step='+Number(params.get('step'))
+ try{localStorage.setItem('always-on.locale',loc)}catch{}
+ document.querySelector('#lang').onclick=()=>{let visible=[...document.querySelectorAll('article[id]')].filter(a=>a.getBoundingClientRect().top<innerHeight*.45).pop()
+ location.href=other+state+(visible?'#'+visible.id:'#home')}
+ const shareButton=document.getElementById('share-link')
+ if(shareButton)shareButton.onclick=async()=>{
+  const url='https://woshidawenxi.github.io/always-on/mac/zh.html'+(state||'?mode=project&step=-1')+(['#start','#home','#activity','#architecture','#example'].includes(location.hash)?location.hash:'')
+  const title=loc==='en'?'Copy link':'复制链接'
+  try{
+   await navigator.clipboard.writeText(url)
+   shareButton.textContent=loc==='en'?'Copied':'已复制'
+   setTimeout(()=>{shareButton.textContent=title},1700)
+  }catch{window.prompt(title,url)}
+ }
+</script>
+</body>
+</html>
