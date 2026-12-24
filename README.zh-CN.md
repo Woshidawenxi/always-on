@@ -1,5 +1,7 @@
 # Always On · 一键开启，Agent 接着干。
 
+> [Mac 插件 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/mac/zh.html)　·　[Windows 继续使用 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)
+
 **[产品主页 ↗](https://woshidawenxi.github.io/always-on/zh.html)**　·　**[交互架构图 ↗](https://woshidawenxi.github.io/always-on/tour.html?lang=zh&mode=live)**
 
 [![你去忙，Agent 接着干。给 Codex 装个开关。提交密度为示意。](docs/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)

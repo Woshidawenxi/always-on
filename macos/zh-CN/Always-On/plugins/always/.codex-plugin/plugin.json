@@ -1,0 +1,6 @@
+{
+  "name": "always",
+  "version": "0.3.0-rc.5",
+  "description": "用对话选择 Agent、提交任务、核对结果，控制本地队列和浮窗。",
+  "skills": "./skills/"
+}

@@ -1,0 +1,18 @@
+{
+  "version": "2",
+  "plugins": [
+    {
+      "id": "always-on",
+      "displayName": "Always On",
+      "source": "./plugins/always",
+      "clients": [
+        "desktop",
+        "cli"
+      ],
+      "platforms": [
+        "macos",
+        "windows"
+      ]
+    }
+  ]
+}

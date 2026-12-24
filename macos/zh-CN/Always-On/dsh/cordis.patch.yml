@@ -1,0 +1,3 @@
+- insert:
+    - id: always-on-queue
+      name: dsh-plugin-always-on

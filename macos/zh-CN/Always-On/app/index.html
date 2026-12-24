@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN" data-context="auto"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Always On</title><link rel="icon" href="/logo.svg">
+<style>html{--ao-height:64px;scroll-padding-top:calc(var(--ao-height) + 10px);background:#f4f7f8}
+html body{margin:0;padding:var(--ao-height) 0 0;max-width:none;min-width:0;background:#f4f7f8}
+#ao-top,#ao-top *{box-sizing:border-box}
+#ao-top{position:fixed;inset:0 0 auto;z-index:9000;height:var(--ao-height);padding:0;display:block;border:0;border-bottom:1px solid #dfe7e9;background:#fff;box-shadow:0 1px 4px #162f3804;color:#153247;font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#ao-top>.tag,#ao-top [hidden],#ao-error[hidden]{display:none!important}
+#ao-inner,#ao-end,#ao-tabs,#ao-top a,#ao-top button{display:flex;align-items:center}
+#ao-inner{height:100%;width:100%;max-width:1680px;margin:auto;gap:clamp(14px,2.1vw,38px);padding:0 clamp(16px,3vw,46px)}
+#ao-top a,#ao-top button{white-space:nowrap;font:inherit;color:#506476;cursor:pointer;text-decoration:none;border:0;margin:0;background:none;box-shadow:none;transition:background .13s,color .13s;border-radius:8px;padding:8px 13px;min-height:36px;line-height:20px;letter-spacing:0}
+#ao-top #ao-home{font-size:20px;font-weight:720;color:#132f40;letter-spacing:-.7px;padding:0;gap:10px;flex-shrink:0}
+#ao-home img{display:block;width:29px;height:29px}
+#ao-tabs{min-width:0;gap:3px;overflow-x:auto;scrollbar-width:none;height:100%;overscroll-behavior-x:contain}
+#ao-tabs::-webkit-scrollbar{display:none}
+#ao-end{position:relative;margin-left:auto;gap:7px}
+#ao-top a:hover,#ao-top button:hover,#ao-top button[aria-expanded=true]{background:#f0f5f5;color:#183b46}
+#ao-top a[aria-current=page],#ao-top #ao-more.current{background:#e1f4ee;color:#006853;font-weight:650}
+#ao-top :focus-visible{outline:2px solid #008568;outline-offset:-2px}
+#ao-top #ao-more,#ao-top #ao-language{justify-content:center;padding:7px;min-width:35px;min-height:34px;border:1px solid #dce6e8}
+#ao-top #ao-language{font-size:13px;gap:6px;padding:6px 10px}
+#ao-menu{padding:6px;position:absolute;right:0;top:calc(100% + 9px);background:white;border:1px solid #dfe6e9;min-width:176px;border-radius:12px;box-shadow:0 10px 35px #1f3e4c20}
+#ao-top #ao-menu a{margin:1px 0;gap:10px}
+#ao-menu svg{width:17px;height:17px;flex-shrink:0}
+#ao-error{max-width:800px;margin:18px auto;padding:15px;background:#fff4e4;color:#75441b;font:15px system-ui}
+#ao-stage>.ao-page{display:flow-root;min-height:calc(100dvh - var(--ao-height));overflow-wrap:anywhere}
+#ao-stage>.ao-page>.ao-source{display:none}
+#ao-stage>.ao-page>header{top:var(--ao-height)}
+#ao-stage .ao-page[data-view=manage]>header{padding:22px clamp(18px,3vw,46px);background:#fff;border-bottom:1px solid #e1e8ea;gap:12px;flex-wrap:wrap}
+#ao-stage .ao-page[data-view=manage] h1,#ao-stage .ao-page[data-view=projects] h1{font-weight:690;font-size:clamp(23px,2vw,30px);letter-spacing:-.5px;color:#183747}
+#ao-stage .ao-page[data-view=manage] .headnote{font-size:14px;color:#637985}
+#ao-stage .ao-page[data-view=manage] .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#ao-stage .ao-page[data-view=manage] .stat{min-width:0;border-radius:12px;padding:14px 17px;border-color:#dfe7ea}
+#ao-stage .ao-page[data-view=manage] .stat b{font-size:26px}
+#ao-stage .ao-page[data-view=manage] .stat small{font-size:13px}
+#ao-stage .ao-page[data-view=manage] #sync{font-size:13px;color:#657c80}
+#ao-stage .ao-page[data-view=projects] #source{color:#647b87;font-size:12px;margin-right:12px}
+#ao-stage .ao-page[data-view=records] main{height:calc(100dvh - var(--ao-height) - 72px)}
+@media(max-width:1030px){#ao-inner{gap:15px;padding:0 16px}#ao-top #ao-tabs a{padding:7px 10px}#ao-top #ao-home{font-size:18px;gap:7px}#ao-tabs{gap:1px}#ao-top #ao-language{padding:6px 8px}#ao-end{gap:4px}#ao-stage .ao-page[data-view=manage] .stat{padding:12px}}
+@media(max-width:870px){html[lang=en]{--ao-height:99px}}
+@media(max-width:725px){html{--ao-height:99px}}
+@media(max-width:540px){#ao-stage .ao-page[data-view=manage] .stats{grid-template-columns:repeat(3,minmax(0,1fr))}#ao-stage .ao-page[data-view=manage] .stat{padding:10px}#ao-stage .ao-page[data-view=manage] main{padding:14px}#ao-stage .ao-page[data-view=manage] .stat b{font-size:22px}#ao-stage .ao-page[data-view=records] main{height:auto}#ao-stage .ao-page[data-view=projects] #source{display:none}}
+#ao-inner.compact{flex-wrap:wrap;padding:8px 14px 7px;gap:5px}
+#ao-inner.compact #ao-tabs{order:3;width:100%;height:40px;justify-content:flex-start}
+#ao-top #ao-inner.compact #ao-tabs a{font-size:13px;padding:6px 9px;min-height:33px}
+#ao-top #ao-inner.compact #ao-home{font-size:18px}
+@media print{html{--ao-height:0px!important}#ao-top{display:none!important}}
+#ao-stage h1:focus{outline:none}
+#ao-stage .ao-page[data-view=records] header{background:white;color:#183747;border-bottom:1px solid #dce6e8;flex-wrap:wrap;gap:12px}
+#ao-stage .ao-page[data-view=records] header h1{font-size:25px;line-height:1.4;margin:0}
+#ao-stage .ao-page[data-view=records] header small{color:#607888}
+#ao-stage .ao-page[data-view=records] header button{margin-left:auto}
+#ao-stage .ao-page[data-view=manage] :is(.panel,.sidebar,.detail,button,input,select){border-radius:9px}
+#ao-stage .ao-page[data-view=manage] :is(.panel,.sidebar,.detail){border:1px solid #d9e3e7}
+#ao-stage .ao-page[data-view=manage] button:not(.primary):not(.danger):not(.selected){border-color:#d6e2e6;background:#fff;color:#294856}
+#ao-stage .ao-page[data-view=manage] button:not(.primary):not(.danger):hover{background:#edf7f6}
+#ao-stage .ao-page[data-view=manage] button.selected{background:#ebf8f4;border-color:#82c7b7;box-shadow:none}
+#ao-stage .ao-page[data-view=manage] .primary{background:#00725f;border:1px solid #00725f}
+#ao-stage .ao-page[data-view=manage] .primary:hover{background:#005d51}
+#ao-stage .ao-page[data-view=manage] .stat small{color:#526a79}
+@media(max-width:460px){#ao-top #ao-inner.compact #ao-tabs a{padding:6px 7px;font-size:12px}#ao-inner.compact{padding-inline:10px}#ao-tabs{justify-content:space-between!important}}
+@media(max-width:365px){#ao-top #ao-inner.compact #ao-tabs a{padding:5px 4px}}
+</style></head><body>
+<div id="ao-top" class="raft-nav" data-literal>
+  <div id="ao-inner">
+    <a id="ao-home" href="/projects#activity"><img width="29" height="29" src="/logo.svg" alt=""><span>Always On</span></a>
+    <div id="ao-tabs" role="navigation"></div>
+    <div id="ao-end">
+      <button id="ao-language" type="button"></button>
+      <button id="ao-more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ao-menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.65"/><circle cx="10" cy="10" r="1.65"/><circle cx="16" cy="10" r="1.65"/></svg></button>
+      <div id="ao-menu" hidden></div>
+    </div>
+  </div>
+</div>
+<div id="ao-error" role="alert" hidden></div>
+<div id="ao-stage"></div>
+<template id="ao-content" data-view="manage" data-key="__TOKEN__">
+<style>
+*{box-sizing:border-box}.ao-page{margin:0;background:#f4f2ec;color:#273e36;font:15px system-ui}button,input,textarea,select{font:inherit}button{border:1px solid #c9d2c7;border-radius:9px;padding:9px 13px;background:#fffefa;color:#264f3e;cursor:pointer}button:hover{background:#e9eee4}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b9c9a5;outline-offset:2px}.primary{background:#285540;color:white}.primary:hover{background:#173e2c}header{background:#193e31;color:#fffdf0;padding:26px max(22px,5vw);display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:27px;margin:4px 0 9px}h2{margin:0 0 16px;font-size:23px}h3{font-size:17px}.eyebrow{letter-spacing:2px;color:#c8d3b5;font-size:11px}p{line-height:1.65}.muted{font-size:13px;color:#758071}.headnote{color:#cbd5c5;font-size:13px;margin:0}.top{max-width:1500px;margin:24px auto;padding:0 24px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.stat{padding:15px 20px;background:#fffdf6;border:1px solid #dce0d3;border-radius:12px}.stat b{font-size:27px;display:block}.stat span{font-size:12px;color:#7b8473}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;margin-top:20px}.panel{background:#fffdf7;border:1px solid #dcdfd2;border-radius:16px;min-width:0}.sidebar{padding:15px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,textarea,select{border:1px solid #cbd3c6;border-radius:8px;padding:10px;background:white;color:inherit}input,textarea{width:100%}textarea{min-height:230px;resize:vertical}.search{margin-bottom:10px}.list{max-height:65vh;overflow:auto;margin-top:12px}.task{width:100%;text-align:left;display:block;margin:7px 0;padding:14px;border-color:#e0e3d9}.task.selected{border:2px solid #38614b;background:#edf2e7}.task .title{display:block;font-weight:600;line-height:1.5;margin-bottom:8px}.badge{font-size:12px;border-radius:5px;padding:3px 7px;background:#ecebdf;color:#6c6b49;display:inline-block}.badge.running{background:#e7edf4;color:#3b6084}.badge.done{background:#dcebdc;color:#315d36}.badge.failed,.badge.needs_review,.badge.dependency_blocked{background:#f4e4dc;color:#9e5037}.badge.cancelled{background:#eeeae6;color:#81786f}.detail{padding:25px;max-height:80vh;overflow:auto;scrollbar-gutter:stable}.section{padding:17px 0;border-bottom:1px solid #e5e5d9}.links{display:flex;flex-wrap:wrap;gap:8px}.links button{font-size:13px}.progress{height:7px;border-radius:9px;background:#e9eadf;margin:12px 0}.progress div{height:100%;background:#548063;border-radius:9px}pre{white-space:pre-wrap;word-break:break-word;background:#f4f4ed;border-radius:8px;padding:15px;max-height:400px;overflow:auto;font-size:13px;line-height:1.65}details{margin:13px 0}summary{cursor:pointer;padding:4px 0}a{color:#37644d}dialog{border:1px solid #d6dccf;border-radius:18px;padding:25px;max-width:660px;width:calc(100% - 30px);max-height:90vh;overflow:auto}dialog::backdrop{background:#1d35266b}label{display:block;margin:13px 0}.notice{min-height:22px;color:#985532;font-size:13px}.footer{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.toast{border-left:4px solid #55826a;background:#edf2e8;padding:10px 15px;margin:8px 0}.empty{padding:30px;color:#7d8574}#sync{font-size:12px;color:#69745f;margin:12px 0}#notice:empty,#updates:empty{display:none}@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.list{max-height:300px}.detail{max-height:none}header{align-items:flex-start}.top{padding:0 12px}.stat{padding:12px}.stat b{font-size:23px}}
+</style>
+<style>
+.ao-page{--raft-ink:#193852;--raft-sea:#006f74;--raft-paper:#f2f6f8;--raft-line:#c6d6df;--raft-amber:#966017}
+.ao-page{background:var(--raft-paper);color:var(--raft-ink);font-family:"Source Sans 3","Microsoft YaHei UI",system-ui,sans-serif;line-height:1.62}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Microsoft YaHei UI",sans-serif;letter-spacing:-.025em}
+a{color:#006569;text-underline-offset:3px}:focus-visible{outline:3px solid #007f93;outline-offset:3px}
+.raft-nav{position:static;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px max(3vw,16px);background:#18394f;color:white;border:0;font-size:14px}
+.raft-nav strong{margin-right:auto;font-size:18px;font-family:Georgia,serif;letter-spacing:.03em}.raft-nav a{padding:5px 10px;color:#e8f5f8;border-radius:4px;text-decoration:none}.raft-nav a[aria-current=page]{background:#d0edeb;color:#143c4a}.raft-nav a:hover{background:#345a6e;color:white}
+header:not(.atlashead){background:white;color:var(--raft-ink);padding:22px max(3vw,18px);border-bottom:1px solid var(--raft-line)}
+header:not(.atlashead) h1{font-size:clamp(26px,3vw,42px);margin:0}header:not(.atlashead) p,.headnote{color:#4e6776}header nav a{color:#23576c}.primary,header .primary{background:#006b70;color:white;border-radius:5px}
+button,input,textarea,select{accent-color:#007479}button{touch-action:manipulation}
+.panel,.detail,dialog{border-radius:6px;background:white;border-color:#c1d2da}.sidebar{border-top:4px solid #18747b}.detail{border-top:4px solid #345d77}.toolbar button{border-radius:4px}.search:focus{border-color:#21767b}#stats .stat{background:white;color:#294a5e}.headnote{margin-bottom:0}</style><link rel="icon" href="/logo.svg"><style>
+.raft-nav{background:#f6f8fb;color:#11364d;border-bottom:1px solid #d8e2eb;padding-block:13px;gap:5px}
+.raft-nav strong{margin-right:18px}.raft-nav a{color:#38536b;border-radius:8px;padding:7px 11px}
+.raft-nav a.wordmark{display:flex;align-items:center;gap:11px;color:#123249;font:750 21px/1.3 "Segoe UI",sans-serif;letter-spacing:-.7px;padding-left:0}
+.raft-nav a[aria-current=page],.raft-nav a:not(.wordmark):hover{color:white;background:#113955}
+@media(max-width:680px){.raft-nav strong{width:100%}.raft-nav a{padding:6px 8px}}
+</style><header><div><h1>任务管理</h1><p class="headnote">需求 → 任务 → 检查点 → 交付 · 自动执行按宿主实际配置执行，需应用与额度可用</p></div><button id="new" class="primary">＋ 安排任务</button></header>
+<main class="top"><div id="stats" class="stats"></div><div id="sync" role="status">正在连接本地队列…</div><details class="panel" style="padding:14px 18px;margin:12px 0" id="automationHealth"><summary>调度与执行状态</summary><div id="automationHealthBody" class="muted">正在读取桌面调度日志…</div></details><div id="notice" class="notice" role="alert"></div><div id="updates" aria-live="polite"></div><div class="layout"><aside class="panel sidebar"><input id="search" class="search" placeholder="搜索任务名称或原始需求" aria-label="搜索任务"><div class="toolbar"><select id="filter" aria-label="筛选状态"><option value="active">待处理</option><option value="all">全部记录</option><option value="done">已完成</option><option value="running">执行中</option><option value="needs_review">待核对</option><option value="dependency_blocked">依赖阻塞</option></select><button id="pause">暂停队列</button></div><div class="toolbar" style="margin-top:10px"><button id="refresh">刷新</button><button id="export">导出清单</button><button id="importButton">导入</button><input id="import" type="file" accept=".json,application/json" hidden></div><div id="list" class="list"></div></aside><section id="detail" class="panel detail" aria-label="任务详情"></section></div></main>
+<dialog id="compose"><h2 id="composeTitle">安排一个目标</h2><label>处理方式<select id="kind"><option value="intake">自然语言需求 · 等待宿主拆分</option><option value="task">明确单项任务</option><!--codex-option--></select></label><label>任务名称（可选）<input id="title" maxlength="180"></label><label>你的需求<textarea id="prompt" placeholder="说清想解决的问题、已有资料和希望拿到的产出即可。"></textarea></label><div id="formNotice" class="notice"></div><div class="footer"><button id="closeCompose">取消</button><button id="save" class="primary">保存到队列</button></div></dialog>
+<dialog id="answerDialog"><h2>补充你的选择</h2><p id="answerQuestion"></p><textarea id="answerText" aria-label="你的答复"></textarea><div class="footer"><button id="closeAnswer">取消</button><button id="saveAnswer" class="primary">提交答复</button></div></dialog>
+</template>
+<script type="module" src="/workbench.js"></script></body></html>

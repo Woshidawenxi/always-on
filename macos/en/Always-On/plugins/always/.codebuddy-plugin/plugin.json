@@ -1,0 +1,7 @@
+{
+  "name": "always-on",
+  "version": "0.3.0-rc.5",
+  "description": "Choose an agent, submit requests, verify results and control the local queue and desktop widget. WorkBuddy requires an installed, signed-in CodeBuddy CLI.",
+  "description_en": "Start, pause and inspect a local task queue. WorkBuddy execution requires an installed, signed-in CodeBuddy CLI. The plugin only controls the queue.",
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="264" viewBox="0 0 1200 264" role="img" aria-label="always-on • One backlog, one ready task at a time">
+<defs>
+<linearGradient id="bg" x2="1" y2=".22"><stop stop-color="#0a2639"/><stop offset=".55" stop-color="#0c3742"/><stop offset="1" stop-color="#125a54"/></linearGradient>
+<pattern id="spots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8acdc1" opacity=".16"/></pattern>
+</defs>
+<rect width="1200" height="264" rx="20" fill="url(#bg)"/><rect x="498" width="702" height="264" fill="url(#spots)"/>
+<g fill="none" stroke-width="15"><circle cx="95" cy="107" r="34" stroke="#36d4ae"/><path d="M71 83a34 34 0 0 1 48 0" stroke="#beffe4"/></g>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#fff">
+<text x="158" y="128" font-size="74" letter-spacing="-3">always-on</text>
+<text x="57" y="193" fill="#a0ecdd" font-size="24" font-weight="400">One backlog, one ready task at a time.</text>
+<g fill="none" stroke="#80dac4" stroke-width="3"><path d="M742 132H795Q811 132 811 116V81Q811 65 827 65H905" stroke="#edc579" stroke-dasharray="7 7"/><path d="M742 132H795Q811 132 811 148V185Q811 201 827 201H905"/><circle cx="811" cy="132" r="6" fill="#c4ffeb"/></g>
+<g fill="#174b53" stroke="#62b7a9"><rect x="561" y="85" width="165" height="75" rx="13"/><rect x="571" y="90" width="165" height="75" rx="13"/><rect x="581" y="95" width="165" height="75" rx="13" fill="#16454e"/></g>
+<g font-size="21"><text x="598" y="140">16</text><text x="632" y="140" fill="#beede5">tasks</text>
+<path d="M700 125h25m-25 8h25m-25 8h18" fill="none" stroke="#88e8cc" stroke-width="3"/>
+<rect x="896" y="29" rx="12" width="244" height="72" fill="#fff1ce"/><text fill="#895300" x="955" y="73">Needs input</text>
+<circle cx="927" cy="65" r="13" fill="#a16905"/><text x="921" y="72" font-size="18">?</text>
+<rect x="896" y="165" rx="12" width="244" height="72" fill="#a2f4d8"/><text fill="#085544" x="955" y="209">Running</text><circle cx="927" cy="201" r="13" fill="#007960"/><path d="M923 194l11 7-11 7Z"/>
+<circle cx="859" cy="201" r="6" fill="#b7fdea"/><circle cx="839" cy="201" r="4" fill="#9ce4ca"/></g></g></svg>
