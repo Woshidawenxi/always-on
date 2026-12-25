@@ -1,6 +1,6 @@
-# Always On · A task queue plugin for coding agents
+# Always On is now on Mac · A task queue plugin for coding agents
 
-[![Beyond Codex. Choose from 6 CLIs. Queue tasks on Mac and Windows. WorkBuddy / CodeBuddy](docs/launch/hero-en.png)](https://woshidawenxi.github.io/always-on/)
+[![Now on Mac. Beyond Codex. Choose from 6 CLIs. Queue tasks on Mac and Windows. WorkBuddy / CodeBuddy](docs/launch/hero-en.png)](https://woshidawenxi.github.io/always-on/)
 
 **[macOS · 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/mac/index.html#start)　·　[Windows · 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)**
 
