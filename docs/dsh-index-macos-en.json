@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "Always On · macOS · English",
+    "en": "Always On · macOS · English"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-always-on",
+      "title": {
+        "zh": "Always On · macOS · English",
+        "en": "Always On · macOS · English"
+      },
+      "description": {
+        "zh": "在 Mac 上用 DSH 管理已绑定的本地队列和浮窗。需先安装对应语言的 Mac 配套服务。仅限非商用。",
+        "en": "Use DSH to control an existing local queue and widget on Mac. Install the matching Mac companion first. Noncommercial."
+      },
+      "author": "Woshidawenxi",
+      "homepage": "https://github.com/Woshidawenxi/always-on/blob/main/docs/dsh.md",
+      "repository": {
+        "url": "https://github.com/Woshidawenxi/always-on",
+        "directory": "macos/en/Always-On"
+      },
+      "versions": [
+        {
+          "version": "0.3.0-rc.5",
+          "publishTimestamp": 1798084745,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Woshidawenxi/always-on",
+            "commit": "6d5b0d77e08f9af4adfca554acc729f31df55381",
+            "path": "macos/en/Always-On"
+          }
+        }
+      ]
+    }
+  ]
+}

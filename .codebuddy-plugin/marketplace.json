@@ -7,8 +7,8 @@
     {
       "name": "always-on",
       "version": "0.3.0-rc.4",
-      "description": "Always On · 用自然语言或桌面开关控制本地任务队列，按依赖连续执行。需要单独运行本地服务和执行器。",
-      "description_en": "Start, pause and inspect a local task queue. Requires a connected runner and a running service.",
+      "description": "Always On · 仓库根目录供 Windows RC4 使用。Mac RC5 请解压 Mac 包并选择其中的 Always-On 本地市场。Mac 自动执行需登录 CodeBuddy CLI。",
+      "description_en": "Windows RC4 at the repository root. On Mac, open the Always-On folder from a Mac RC5 ZIP as a local marketplace. Mac execution requires CodeBuddy CLI.",
       "source": "./plugins/always"
     }
   ]

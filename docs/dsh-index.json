@@ -12,8 +12,8 @@
         "zh": "Always On · 本地任务队列"
       },
       "description": {
-        "en": "Control an existing Always On queue. Check status, pause intake or show the Windows widget. Requires a local checkout and runner. Noncommercial.",
-        "zh": "查询原需求池，暂停或恢复领取，显示 Windows 浮窗。需另行绑定本机项目和执行器，限非商用。"
+        "en": "Windows RC4 queue controller. For macOS RC5, open the plugin homepage and choose the English or Chinese Mac index. Requires the local service. Noncommercial.",
+        "zh": "Windows RC4 本地队列控制器。Mac RC5 用户请打开插件主页，选择简体中文或英文 Mac 索引。需要本机服务，限非商用。"
       },
       "author": "Woshidawenxi",
       "homepage": "https://github.com/Woshidawenxi/always-on/blob/main/docs/dsh.md",

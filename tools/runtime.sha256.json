@@ -1,7 +1,7 @@
 {
   ".agents/plugins/marketplace.json": "b562ab2c88603739c63387218928b1c9fc137688e10224f97f3ab49a342cd4f7",
   ".agents/skills/always-on-setup/SKILL.md": "42d3050eff72f03c0c41d44e2a01457c179f75b8f8b050a357931ab2007baa95",
-  ".codebuddy-plugin/marketplace.json": "5dc5d0f2466ed0c8cb0bfbf85154ee0ea994fd0256774986217d7904423f2e28",
+  ".codebuddy-plugin/marketplace.json": "121d44ab2efb45f7a3d4d31bda68e3ba898d9187d691e24e9f163109bbeaca31",
   "LICENSE": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5",
   "NOTICE": "7419869fc3deb19f9c57b7e1339be8023ab466876f50cdfecb041c18eb687656",
   "README.md": "4b0a6693037831152d3fd56af83051f522fac52ff88b2b8d10093b66ed5703e2",
@@ -77,7 +77,7 @@
   "plugin/skills/task-queue/SKILL.md": "0ebdbaa7fd66382169d116508dd6f28418ed21dc0bd8b4e34f95e09479659cb7",
   "plugins/always/.codebuddy-plugin/plugin.json": "c77fdbbab84e972f04ece05d197f155cabd250138dcb3aeff626b2fe3a4cdb6f",
   "plugins/always/.codex-plugin/plugin.json": "3f57aa3549ccaaf98052e8f03dffeae816be4683b342e83e4a49ffe9d2fbab8d",
-  "plugins/always/README.md": "d67bd6ac29aeb85c7c6124e3a8c8c595e2b395f9020566ff6ba1d59997d14593",
+  "plugins/always/README.md": "4bf909fb35041bdb9868715e885337fc40ebe56a80efbac12e79f57fb3c2bd22",
   "plugins/always/skills/always/SKILL.md": "0c9028ef583ccf2449131d942aa2e1c22273620c0bfa9fd1d3de6aaa43c29fae",
   "plugins/always/skills/always/switch.py": "e83eb4cb024efb575858b0070a87ca2034f59cf5f69ffa38a70dbe9d27526292",
   "requirements.txt": "db3d9e95162b720a54cdf50ed70de5a938ce4e04ac03012ca315da14f9431a12",
