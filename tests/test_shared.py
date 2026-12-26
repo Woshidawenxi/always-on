@@ -189,6 +189,7 @@ class SharedQueue(unittest.TestCase):
         from queue_config import load,WECHAT
         self.assertFalse(load()['email_enabled'])
         self.assertFalse(WECHAT)
-        self.assertEqual(load()['data_dir'],self.base)
+        # Windows TEMP may use an 8.3 alias for the same directory.
+        self.assertTrue(load()['data_dir'].samefile(self.base))
 
 if __name__=='__main__':unittest.main()
