@@ -249,6 +249,8 @@ def finish(tid,lease,status,result,not_before=None):
   if status=='done':
    import intake_review
    intake_review.require_review(c,tid,lease)
+   import chat_steps
+   chat_steps.require_complete(c,row)
   if status in ('done','waiting_quota') and recovery.unresolved(c,tid):raise ValueError('Resolve uncertain side effects before completion or automatic retry')
   c.execute('UPDATE tasks SET status=?,result=?,not_before=?,lease=NULL,updated=? WHERE id=?',(status,result,not_before,now(),tid));record(c,tid,status)
  recovery.refresh_related(recovery_api(),tid)
@@ -308,6 +310,8 @@ def answer(qid,reply):
    desktop_resume.answer(recovery_api(),c,row,q,reply)
   else:
    prompt=row['prompt']+'\n\n## 用户对 '+qid+' 的答复\n问题：'+q['question']+'\n答复：'+reply+'\n接续要求：先核对已有产物与执行记录，从未完成处继续，不重复执行已经完成的操作。'
+   import chat_steps
+   chat_steps.answered(c,row,prompt,record)
    c.execute("UPDATE tasks SET status='queued',prompt=?,updated=? WHERE id=?",(prompt,now(),q['task_id']));record(c,q['task_id'],'answered:'+qid)
  md(next(x for x in snapshot()['tasks'] if x['id']==q['task_id']))
 def recovery_api():return SimpleNamespace(db=db,snapshot=snapshot,md=md,now=now,record=record)

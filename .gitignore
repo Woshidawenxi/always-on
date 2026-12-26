@@ -148,3 +148,6 @@ __pycache__/
 !/tools/check_recovery.py
 !/app/task_worktree.py
 !/tests/test_task_worktree.py
+
+!/app/chat_steps.py
+!/tests/test_chat_steps.py
