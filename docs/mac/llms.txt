@@ -1,12 +1,12 @@
 # Always On · A task queue plugin for coding agents on macOS
 
-**This package is for Mac.** For Windows, download [0.3.1](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/always-on-0.3.1.zip). This package does not upgrade Windows or migrate existing queues.
+**This package is for Mac.** For Windows, download [0.3.2](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.2/always-on-0.3.2.zip). This package does not upgrade Windows or migrate existing queues.
 
 Assign tasks and check results inside your agent's chat. The local service runs the queue, desktop widget and heartbeat.
 
 ## Install
 
-1. Pick one Mac archive. Use `Always-On-macOS-0.3.1-en.zip` for English or `Always-On-macOS-0.3.1-zh-CN.zip` for Simplified Chinese. Extract into a separate folder. Preserve existing data and bindings.
+1. Pick one Mac archive. Use `Always-On-macOS-0.3.2-en.zip` for English or `Always-On-macOS-0.3.2-zh-CN.zip` for Simplified Chinese. Extract into a separate folder. Preserve existing data and bindings.
 2. Use Python 3.11+ with pip and venv. Run `./start.command` in Always-On. To register Codex on the first launch, use `./start.command --codex-plugin` instead. Check for an existing service first. Run only one service per queue.
 3. For other hosts, install the matching file from Host-plugins through your host. WorkBuddy uses CodeBuddy CLI. Sign in to the tools you use.
 4. Ask in chat which CLIs are available, choose your agent and explicitly assign a task. New queues start paused. Enable the queue to run eligible tasks in order. Keep the service running. Tasks may use model credits.

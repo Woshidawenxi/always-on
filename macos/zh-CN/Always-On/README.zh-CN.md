@@ -2,7 +2,9 @@
 
 [![新增 Mac 支持。不止 Codex。支持 6 款 Agent CLI。Mac 和 Windows 都能跑。 WorkBuddy / CodeBuddy](docs/launch/hero-zh.png)](https://woshidawenxi.github.io/always-on/zh.html)
 
-**[macOS · 0.3.1](https://woshidawenxi.github.io/always-on/mac/zh.html#start)　·　[Windows · 0.3.1](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/always-on-0.3.1.zip)**
+**[macOS · 0.3.2](https://woshidawenxi.github.io/always-on/mac/zh.html#start)　·　[Windows · 0.3.2](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.2/always-on-0.3.2.zip)**
+
+**0.3.2 新功能**　在对话里直接说出需求，助手会按目标拆分任务，核验并保存每一步的结果。中断后回到原对话，助手可从未完成的步骤继续。如果无法确定上次操作是否生效，会先核对或请你确认。关闭对话后，聊天助手不会在后台继续执行。
 
 Codex · Claude Code · WorkBuddy / CodeBuddy · Antigravity · Kimi Code · DeepSeek Harness
 
@@ -18,9 +20,9 @@ Mac 的六种接入共用本机队列。选好插件后，请保持本地服务�
 
 Mac 新版支持这 6 款 CLI，中英文包任选一个。Windows 和 Mac 都能从已保存的步骤续跑，结果不明的步骤等你核对。
 
-- [↓ macOS · 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/Always-On-macOS-0.3.1-zh-CN.zip)
-- [↓ macOS · English](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/Always-On-macOS-0.3.1-en.zip)
-- [↓ Windows · 0.3.1](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/always-on-0.3.1.zip)
+- [↓ macOS · 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.2/Always-On-macOS-0.3.2-zh-CN.zip)
+- [↓ macOS · English](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.2/Always-On-macOS-0.3.2-en.zip)
+- [↓ Windows · 0.3.2](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.2/always-on-0.3.2.zip)
 
 Mac 需要 Python 3.11+、pip 和 venv。解压到新目录，保留已有绑定。进入 Always-On，首次安装 Codex 插件运行 <code>./start.command --codex-plugin</code>。其他用户从 Host-plugins 安装所选插件，再运行 <code>./start.command</code>。WorkBuddy 需要 CodeBuddy CLI。每个队列只启动一个服务，新队列默认暂停。
 
@@ -53,7 +55,7 @@ Mac 需要 Python 3.11+、pip 和 venv。解压到新目录，保留已有绑定
 | :--- | :--- | :--- |
 | ![集中交代](docs/inbox.svg)<br>**一次交代多件事**<br>从网页、命令行或清单提交需求。每项都保留原话、前置条件和进度。 | ![连续执行](docs/sequence.svg)<br>**做完一项，再领下一项**<br>接好执行器，Agent 就会依次领取能做的任务。你不用守着对话框反复下指令。 | ![等你决定](docs/reply.svg)<br>**有事等你，其他照做**<br>需要你决定时，Agent 把问题留在原任务上，先做不受影响的事。答复后由你决定下一步。 |
 
-**Always On**　/　macOS 0.3.1 · Windows 0.3.1　·　Python 3.11+　·　双端支持分步恢复　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
+**Always On**　/　macOS 0.3.2 · Windows 0.3.2　·　Python 3.11+　·　双端支持分步恢复　·　[PolyForm Noncommercial 1.0.0](LICENSE) 限非商业使用
 
 ## 用 Codex 启动本地看板
 

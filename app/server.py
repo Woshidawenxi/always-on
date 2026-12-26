@@ -67,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
    if not SITE.get('automation'):return self.reply(200,{'configuration_status':'未绑定宿主定时任务','interval_minutes':None})
    try:return self.reply(200,automation_health.collect())
    except (OSError,ValueError) as e:return self.reply(200,{'configuration_status':'unknown','error':str(e)})
-  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.1'})
+  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.2'})
   self.reply(404,{'error':'不存在'})
  def do_POST(self):
   if self.path in ("/review","/images"):return board_bigbang.review(self,ORIGIN) if SITE.get("annotations") else self.reply(404,{})

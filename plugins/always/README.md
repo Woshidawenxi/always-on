@@ -1,8 +1,8 @@
 # Always On · WorkBuddy
 
-## macOS · 0.3.1
+## macOS · 0.3.2
 
-[Mac 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/Always-On-macOS-0.3.1-zh-CN.zip) · [Mac English](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/Always-On-macOS-0.3.1-en.zip) · [Release](https://github.com/Woshidawenxi/always-on/releases/tag/v0.3.1)
+[Mac 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.2/Always-On-macOS-0.3.2-zh-CN.zip) · [Mac English](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.2/Always-On-macOS-0.3.2-en.zip) · [Release](https://github.com/Woshidawenxi/always-on/releases/tag/v0.3.2)
 
 1. 选一个 Mac 包，解压到新目录。按 START-HERE.md 启动本机配套服务。已有绑定时先核对并复用，避免重复启动。
 2. 在 WorkBuddy 添加本地插件市场，选择解压后的 Always-On 目录，安装 always-on。也可以使用同一包里 Host-plugins 下的 WorkBuddy 插件压缩包。两种安装方式任选其一。
@@ -10,7 +10,7 @@
 
 Choose one Mac ZIP and follow START-HERE.md. Reuse an existing queue and service. Add the extracted Always-On directory as a local marketplace in WorkBuddy and install always-on, or import the WorkBuddy archive in Host-plugins. Pick only one method. Ask “Show Always On status” first. To execute tasks, install and sign in to CodeBuddy CLI. New queues start paused.
 
-## Windows · 0.3.1
+## Windows · 0.3.2
 
 在 Windows 上用自然语言控制已绑定的本地需求池。插件只提供开关，WorkBuddy 不会自动成为后台执行器。非商用。安装前请检查仓库和执行权限。
 
