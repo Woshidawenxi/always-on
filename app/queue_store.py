@@ -11,6 +11,7 @@ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 @contextmanager
 def db():
  c=sqlite3.connect(DATA/'queue.sqlite3',timeout=15);c.row_factory=sqlite3.Row
+ c.execute('PRAGMA synchronous=FULL')
  c.executescript('CREATE TABLE IF NOT EXISTS tasks(id TEXT PRIMARY KEY,title TEXT,prompt TEXT,status TEXT,position INTEGER,created TEXT,updated TEXT,lease TEXT,result TEXT,not_before TEXT); CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT); CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY,task TEXT,at TEXT,event TEXT);')
  cols={x[1] for x in c.execute('PRAGMA table_info(tasks)')}
  for col,definition in [('source_rank','INTEGER DEFAULT 2'),('kind',"TEXT DEFAULT 'task'"),('parent_id','TEXT'),('depends_on',"TEXT DEFAULT '[]'")]:
@@ -70,6 +71,8 @@ def snapshot():
    t['implementation_phases']=[p for p in phase_rows if p['task_id']==t['id']]
    if any(p['status']=='running' for p in t['implementation_phases']):t['execution_state']='development_running'
    elif any(p['status']=='implemented' for p in t['implementation_phases']) and t['status']=='queued' and t['execution_state'] in ('queued','waiting_dependency'):t['execution_state']='implemented_waiting_acceptance'
+  import desktop_resume
+  desktop_resume.annotate(c,items)
   return {'tasks':items,'phases':phase_rows,'reserved_task_ids':sorted(phases.active_task_ids(c)),'questions':[dict(x) for x in c.execute('SELECT * FROM questions ORDER BY created')],'paused':paused,'drain_only':drain_only}
 def record(c,tid,event):
  c.execute('INSERT INTO events(task,at,event) VALUES(?,?,?)',(tid,now(),event))
@@ -144,7 +147,7 @@ def mutate(action,payload):
    if not row or row['status'] in ('running','done','planned','waiting_user','cancelled'):raise ValueError('运行中、已拆分、等待答复或已完成任务不能修改，请复制为新任务')
    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='runner_requests'").fetchone():
     runner=c.execute('SELECT metadata FROM runner_requests WHERE task=?',(tid,)).fetchone()
-    if runner and json.loads(runner[0]).get('adapter') in ('codex','external'):
+    if runner and json.loads(runner[0]).get('adapter') in ('codex','external','fixture'):
      raise ValueError('Cancel and resubmit to change a runner task. / 请取消并重新提交执行器任务。')
    if not payload['title'].strip() or not payload['prompt'].strip():raise ValueError('内容不能为空')
    c.execute('UPDATE tasks SET title=?,prompt=?,updated=? WHERE id=?',(payload['title'],payload['prompt'],stamp,tid));record(c,tid,'edited')
@@ -176,7 +179,7 @@ def resume_dispatch():
    record(c,None,'dispatch_resumed')
  return bool(changed)
 
-def claim(task_id=None,*,guard=None):
+def claim(task_id=None,*,guard=None,on_claim=None):
  with db() as c:
   c.execute('BEGIN IMMEDIATE')
   settings=dict(c.execute('SELECT key,value FROM settings'))
@@ -196,6 +199,13 @@ def claim(task_id=None,*,guard=None):
   if not row:return {'state':'empty'}
   if guard is not None and not guard(c,row):return {'state':'changed'}
   token=uuid.uuid4().hex;c.execute("UPDATE tasks SET status='running',lease=?,updated=? WHERE id=?",(token,now(),row['id']));record(c,row['id'],'claimed');out=dict(row);out.update(status='running',lease=token)
+  if on_claim:
+   try:on_claim(c,row["id"])
+   except (KeyError,TypeError,ValueError):
+    reason='Check the task and saved receipts before retrying. / 执行信息或回执不一致，请核对。'
+    c.execute("UPDATE tasks SET status='needs_review',lease=NULL,updated=?,result=result||? WHERE id=?",(now(),'\n'+reason,row['id']))
+    record(c,row['id'],'desktop_checkpoint_conflict')
+    return {'state':'needs_review'}
   import intake_review
   context=intake_review.prepare(c,c.execute('SELECT * FROM tasks WHERE id=?',(row['id'],)).fetchone(),token)
   if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='dispatch_outbox'").fetchone():
@@ -284,8 +294,12 @@ def answer(qid,reply):
   row=c.execute('SELECT * FROM tasks WHERE id=?',(q['task_id'],)).fetchone()
   if row['status']!='waiting_user':raise ValueError('任务不是等待答复状态')
   c.execute("UPDATE questions SET status='answered',answer=?,updated=? WHERE id=?",(reply,now(),qid))
-  prompt=row['prompt']+'\n\n## 用户对 '+qid+' 的答复\n问题：'+q['question']+'\n答复：'+reply+'\n接续要求：先核对已有产物与执行记录，从未完成处继续，不重复执行已经完成的操作。'
-  c.execute("UPDATE tasks SET status='queued',prompt=?,updated=? WHERE id=?",(prompt,now(),q['task_id']));record(c,q['task_id'],'answered:'+qid)
+  if qid.startswith('Q-resume-'):
+   import desktop_resume
+   desktop_resume.answer(recovery_api(),c,row,q,reply)
+  else:
+   prompt=row['prompt']+'\n\n## 用户对 '+qid+' 的答复\n问题：'+q['question']+'\n答复：'+reply+'\n接续要求：先核对已有产物与执行记录，从未完成处继续，不重复执行已经完成的操作。'
+   c.execute("UPDATE tasks SET status='queued',prompt=?,updated=? WHERE id=?",(prompt,now(),q['task_id']));record(c,q['task_id'],'answered:'+qid)
  md(next(x for x in snapshot()['tasks'] if x['id']==q['task_id']))
 def recovery_api():return SimpleNamespace(db=db,snapshot=snapshot,md=md,now=now,record=record)
 def checkpoint(tid,lease,value):return recovery.checkpoint(recovery_api(),tid,lease,value)

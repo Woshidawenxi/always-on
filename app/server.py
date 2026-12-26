@@ -67,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
    if not SITE.get('automation'):return self.reply(200,{'configuration_status':'未绑定宿主定时任务','interval_minutes':None})
    try:return self.reply(200,automation_health.collect())
    except (OSError,ValueError) as e:return self.reply(200,{'configuration_status':'unknown','error':str(e)})
-  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.0rc1'})
+  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.0'})
   self.reply(404,{'error':'不存在'})
  def do_POST(self):
   if self.path in ("/review","/images"):return board_bigbang.review(self,ORIGIN) if SITE.get("annotations") else self.reply(404,{})
@@ -84,7 +84,18 @@ class Handler(BaseHTTPRequestHandler):
       raise ValueError('Codex requires an enabled runner and explicit confirmation.')
      kind='task'
      request=dict(adapter='codex',runner='',project='',group='',delay=0)
+    if 'steps' in data:
+     import desktop_resume
+     if not request or data.get('prompt'):raise ValueError('Choose Codex and supply separate steps only')
+     data['prompt']=desktop_resume.outline(data['steps'])
+     request['steps']=data['steps']
     out={'id':q.add(data.get('title') or data['prompt'][:40],data['prompt'],kind,depends_on=data.get('depends_on'),not_before=data.get('not_before'),runner_request=request)}
+   elif action=='review-legacy':
+    import desktop_resume
+    if data.get('confirmed_stopped') is not True or (q.DATA/'desktop-dispatch.json').exists():
+     raise ValueError('Confirm original worker stopped before review')
+    desktop_resume.review_legacy(q,data['id'],data['run'])
+    out={'ok':True}
    elif action=='cancel':out=q.cancel(data['id'],data['reason'])
    elif action=='answer':q.answer(data['id'],data['answer']);out={'ok':True}
    else:q.mutate(action,data);out={'ok':True}

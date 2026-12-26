@@ -8,7 +8,7 @@ import sqlite3
 import subprocess
 import sys
 if sys.platform != 'darwin':
-    raise SystemExit('Always On for macOS only. Windows stays on 0.3.0-rc.4.')
+    raise SystemExit('Always On for macOS only. Use the separate Windows ZIP.')
 import time
 import webbrowser
 

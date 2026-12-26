@@ -70,3 +70,33 @@ class WebRunner(unittest.TestCase):
             self.assertEqual("Summarize this", call.call_args.kwargs["input"])
             self.assertIn("read-only", call.call_args.args[0])
         self.assertIn("verified", self.q.snapshot()["tasks"][0]["result"])
+
+    def test_legacy_desktop_review(self):
+        import portable, connect, desktop_resume
+        with patch.dict(os.environ, {'ALWAYS_ON_DESKTOP_LOCAL':'1'}), patch.object(connect,'find',return_value='mock'):
+            task=portable.submit(self.q,'codex',dict(title='legacy',prompt='one step'))
+            self.q.mutate('pause',dict(paused=False))
+            self.q.claim(task)
+            self.assertEqual(desktop_resume.reconcile(self.q),'idle')
+            run=self.q.snapshot()['tasks'][0]['untracked_run']
+            def post(action,data):
+                conn=HTTPConnection("127.0.0.1",self.port,timeout=5)
+                try:
+                    conn.request('POST','/api/'+action,json.dumps(data),
+                        {'Origin':self.server.ORIGIN,'X-Queue-Token':self.server.TOKEN})
+                    resp=conn.getresponse()
+                    resp.read()
+                    return resp.status
+                finally:
+                    conn.close()
+            body=dict(id=task,run=run)
+            self.assertEqual(post('review-legacy',body),400)
+            self.assertEqual(post('review-legacy',dict(body,run='stale',confirmed_stopped=True)),400)
+            self.assertEqual(post('review-legacy',dict(body,confirmed_stopped=True)),200)
+            snap=self.q.snapshot()
+            self.assertEqual(snap['tasks'][0]['status'],'waiting_user')
+            item,=snap['questions']
+            self.assertEqual(post('answer',dict(id=item['id'],answer='ok')),400)
+            self.assertEqual(post('answer',dict(id=item['id'],answer=desktop_resume.OPTIONS[0])),200)
+            self.assertEqual(post('answer',dict(id=item['id'],answer=desktop_resume.OPTIONS[1])),400)
+            self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'done')

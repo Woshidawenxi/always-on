@@ -141,3 +141,8 @@ __pycache__/
 !/dsh/cordis.patch.yml
 !/docs/dsh-index.json
 !/docs/dsh.md
+
+!/app/desktop_resume.py
+!/tests/test_runner_resume.py
+!/tools/check_recovery.cmd
+!/tools/check_recovery.py

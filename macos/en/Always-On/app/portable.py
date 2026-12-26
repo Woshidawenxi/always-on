@@ -18,18 +18,31 @@ def configure():
 def digest(title,prompt,agent):
     return hashlib.sha256(json.dumps([title.strip(),prompt,agent]).encode()).hexdigest()
 
+def outline(steps):
+    return '\n'.join(f'{i}. {s}' for i,s in enumerate(steps,1))
+
+
 def submit(q,agent,job):
     from first_run import TOOLS
     import connect
     if agent not in TOOLS or not connect.find(TOOLS[agent]):
         raise ValueError('CLI unavailable. Offer installation in chat.')
-    if not isinstance(job,dict) or set(job)-{'title','prompt','after','id'}:
+    if not isinstance(job,dict) or set(job)-{'title','prompt','after','id','steps'}:
         raise ValueError('Invalid task')
-    title,prompt=job['title'],job['prompt']
+    if 'steps' in job:
+        steps=job['steps']
+        if ('prompt' in job or not isinstance(steps,list) or not 1<=len(steps)<=32
+                or not all(isinstance(s,str) and s.strip() for s in steps)):
+            raise ValueError('Use one prompt or a list of 1–32 independent step prompts')
+        prompt=outline(steps)
+    else:
+        prompt=job['prompt']
+    title=job['title']
     if not isinstance(prompt,str) or len(prompt)>12000 or '\0' in prompt:
         raise ValueError('Invalid prompt')
     meta=dict(adapter='desktop',runner=agent,project='',group='',delay=0,
               digest=digest(title,prompt,agent))
+    if "steps" in job:meta["steps"]=steps
     return q.add(title,prompt,depends_on=job.get('after'),external_id=job.get('id'),runner_request=meta)
 
 def approved(db):
@@ -50,6 +63,8 @@ def start(q):
     import cli
     if (q.DATA/'desktop-dispatch.json').exists():
         raise RuntimeError('Existing dispatch configuration')
+    import desktop_resume
+    desktop_resume.reconcile(q)
     stop=threading.Event()
     stamp=q.DATA/'desktop-heartbeat'
     def poll():
@@ -63,10 +78,16 @@ def start(q):
                 with q.db() as db:
                     db.execute('BEGIN')
                     jobs=local_candidates(db,q.now())
+                    running=db.execute("SELECT 1 FROM tasks WHERE status='running'").fetchone()
+                if running:
+                    desktop_resume.reconcile(q)
+                    continue
                 if jobs and not stop.is_set():
                     cli.run_one('desktop',admitted=jobs)
-            except sqlite3.OperationalError as exc:
-                if getattr(exc,'sqlite_errorcode',None) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED):raise
+            except (OSError,sqlite3.Error,ValueError) as exc:
+                # Recheck durable state before any new invocation.
+                print('Desktop dispatch check failed',type(exc).__name__,flush=True)
+                stop.wait(3)
     def guarded():
         try:loop()
         finally:stop.set()

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 if [ "$(uname -s)" != Darwin ]; then
-  echo 'Always On for macOS only. Windows stays on 0.3.0-rc.4.' >&2
+  echo 'Always On for macOS only. Use the separate Windows ZIP.' >&2
   exit 1
 fi
 cd "$(dirname "$0")"

@@ -6,7 +6,18 @@ from pathlib import Path
 def run_one(mode):
     import queue_store as q
     import dispatch_control as dc
-    import execution_log as journal
+    import desktop_resume
+    if mode not in desktop_resume.ADAPTERS:
+        raise ValueError('Unknown adapter')
+    if (q.DATA/'desktop-dispatch.json').exists():
+        return 'changed'
+    desktop_resume.reconcile(q)
+    with desktop_resume.ownership(q.DATA) as owned:
+        if not owned:return 'busy'
+        return _run_one(q,mode,desktop_resume,dc)
+
+
+def _run_one(q,mode,desktop_resume,dc):
     import runner_adapters as adapters
     state=q.snapshot()
     ready=dc.analyze(state,q.now())['ready']
@@ -22,31 +33,14 @@ def run_one(mode):
         if props['adapter']!=mode:return False
         if mode=='external':adapters.check_alias(props['runner'])
         return True
-    claim=q.claim(target,guard=authorized)
+    claim=q.claim(target,guard=authorized,on_claim=desktop_resume.register)
     if claim['state']!='claimed':return claim['state']
     task=claim['task']
     lease=task['lease']
     if claim.get('intake_review'):
         q.finish(target,lease,'needs_review','请先核对相似任务。未调用执行器。')
         return 'needs_review'
-    root=q.DATA/'journal'
-    ctx=row=None
-    try:
-        prompt=task['prompt']
-        row=journal.start(root,target,prompt,props['runner'] or mode,project=props['project'],requirement=task['title'],group=props['group'])
-        ctx=journal.active.set((root,row))
-        result,tokens=adapters.external(prompt,props['runner']) if mode=='external' else adapters.adapter(mode)(prompt)
-        journal.finish(root,row,'awaiting_commit',result,tokens)
-        q.finish(target,lease,'done',result)
-    except Exception as exc:
-        try:q.finish(target,lease,'needs_review','执行或回执需核对 · '+type(exc).__name__)
-        except ValueError:pass
-        if row:journal.finish(root,row,'review',error=type(exc).__name__)
-        return 'needs_review'
-    finally:
-        if ctx is not None:journal.active.reset(ctx)
-    journal.finish(root,row,'done',result,tokens,acceptance='已结算，业务验收另核')
-    return 'done'
+    return desktop_resume.execute(q,task,props)
 
 
 def main():
@@ -71,6 +65,7 @@ def main():
     add.add_argument('--after',action='append')
     add.add_argument('--delay',type=int,default=0)
     add.add_argument('--request-id')
+    add.add_argument('--step',action='append',help='An independent prompt. Repeat for ordered checkpointed steps.')
     for f in ['runner','project','group','description']:add.add_argument('--'+f,default='')
     feishu.parser(commands)
     a=p.parse_args()
@@ -88,8 +83,14 @@ def main():
             a.runner=a.runner or 'default'
             runner_adapters.check_alias(a.runner)
         meta=dict(adapter=a.adapter,runner=a.runner,project=a.project,group=a.group,delay=a.delay)
+        prompt=a.title+('\n\n'+a.description if a.description else '')
+        if a.step:
+            if not a.adapter or a.description:p.error('--step requires --adapter and replaces --description')
+            import desktop_resume
+            prompt=desktop_resume.outline(a.step)
+            meta['steps']=a.step
         at=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=a.delay)).isoformat() if a.delay else None
-        print(q.add(a.title,a.title+('\n\n'+a.description if a.description else ''),external_id=a.request_id,
+        print(q.add(a.title,prompt,external_id=a.request_id,
               depends_on=a.after or [],not_before=at,runner_request=meta))
     elif a.cmd=='feishu':return feishu.command(q.DATA,a)
     elif a.cmd=='pause':q.mutate('pause',{'paused':True})

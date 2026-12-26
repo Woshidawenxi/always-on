@@ -78,6 +78,9 @@ def supervise_leases(q,broker,snapshot,at):
         for row in rows:
             if row['status']!='running':
                 continue
+            # Timers cannot fence a living agent, including across sleep.
+            if not phase and (row.get('runner_tracked') or row.get('untracked_run')):
+                continue
             key, lease = row['id'],row['lease']
             with broker.connect() as db:
                 action = advance(db,key,lease,artifacts(row),at,WINDOW)
@@ -225,6 +228,10 @@ def reconcile_delivery(q, broker, snapshot, at):
 
 def tick(q,broker,config,snapshot):
     init(broker)
+    if any(row.get('runner_tracked') for row in snapshot['tasks']):
+        import desktop_resume
+        if desktop_resume.reconcile(q) not in ('idle','active'):
+            snapshot=q.snapshot()
     if snapshot['paused']:
         with broker.connect() as db:
             db.execute("UPDATE progress_watch SET since=? WHERE state NOT IN ('complete','needs_review','closed')",(time.time(),))

@@ -110,7 +110,20 @@ def import_turns(path,task=None,project=None,tail=False):
 
 def journal():
     tasks,rows=history()
+    settled={r['id'][6:]:r['state'] for r in rows if r['id'].startswith('local-')}
+    receipts={}
+    with closing(sqlite3.connect((DATA/'queue.sqlite3').as_uri()+'?mode=ro',uri=True)) as db:
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='desktop_receipts'").fetchone():
+            receipts={(run,step):output for run,step,output in db.execute(
+                "SELECT run,step,output FROM desktop_receipts")}
     for row in log.read(ROOT):
+        if row.get('desktop_run') and row['state']=='running':
+            run=row['desktop_run'].replace('-','')
+            key=(run,row['desktop_step'])
+            if key in receipts:
+                row.update(state='done',output=receipts[key])
+            elif settled.get(run,'running')!='running':
+                row['state']='review'
         if row['task'] in tasks:row['title']=tasks[row['task']]['title']
         rows.append(row)
     rows.sort(key=lambda x:x['at'],reverse=True)

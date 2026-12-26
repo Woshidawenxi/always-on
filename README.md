@@ -2,7 +2,9 @@
 
 [![Now on Mac. Beyond Codex. Choose from 6 CLIs. Queue tasks on Mac and Windows. WorkBuddy / CodeBuddy](docs/launch/hero-en.png)](https://woshidawenxi.github.io/always-on/)
 
-**[macOS · 0.3.0-rc.5](https://woshidawenxi.github.io/always-on/index.html#start)　·　[Windows · 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)**
+**[macOS · 0.3.0](https://woshidawenxi.github.io/always-on/index.html#start)　·　[Windows · 0.3.0](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0/always-on-0.3.0.zip)**
+
+**Recovery in 0.3.0**　After an interruption, the queue skips steps with saved results. If the outcome is unclear, inspect the actual changes before choosing to skip, retry or cancel. Only explicitly separated steps can resume individually. The Mac desktop runner temporarily prevents idle sleep during an agent call.
 
 Codex · Claude Code · WorkBuddy / CodeBuddy · Antigravity · Kimi Code · DeepSeek Harness
 
@@ -16,11 +18,11 @@ The local heartbeat checks the queue on launch and every hour while the desktop 
 
 ## Choose your platform and Mac plugin language
 
-The Mac update supports all 6 CLIs in both language editions. Windows stays on its existing version.
+The Mac update supports all 6 CLIs in both language editions. Windows and Mac now resume from saved steps. An unconfirmed step requires your review.
 
-- [↓ macOS · 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-zh-CN.zip)
-- [↓ macOS · English](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-en.zip)
-- [↓ Windows · 0.3.0-rc.4](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0-rc.4/always-on-0.3.0-rc.4.zip)
+- [↓ macOS · 简体中文](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0/Always-On-macOS-0.3.0-zh-CN.zip)
+- [↓ macOS · English](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0/Always-On-macOS-0.3.0-en.zip)
+- [↓ Windows · 0.3.0](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0/always-on-0.3.0.zip)
 
 On Mac, install Python 3.11+ with pip and venv. Extract into a separate directory and keep existing bindings. From Always-On, run <code>./start.command --codex-plugin</code> for a first Codex install. For other agents install the matching plugin from Host-plugins and run <code>./start.command</code>. WorkBuddy uses CodeBuddy CLI. Keep one service per queue. New queues start paused.
 
@@ -53,7 +55,7 @@ After installing the plugin and connecting a runner, flip the desktop switch or 
 | :--- | :--- | :--- |
 | ![Collect](docs/inbox.en.svg)<br>**Fill one backlog**<br>Add requests from the web, CLI or a work list. Each keeps its original brief, prerequisites and progress. | ![Run](docs/sequence.en.svg)<br>**Keep work moving**<br>Connect a runner. Your agent picks up the next ready task without waiting for another prompt. | ![Decide](docs/reply.en.svg)<br>**Let one task wait**<br>Your agent saves a question on the task and moves on to independent work. You decide when to proceed. |
 
-**Always On**　/　macOS 0.3.0-rc.5 · Windows 0.3.0-rc.4 · Python 3.11+ · Mac tested · Windows retest pending · [PolyForm Noncommercial 1.0.0](LICENSE)
+**Always On**　/　macOS 0.3.0 · Windows 0.3.0 · Python 3.11+ · Step recovery on Mac and Windows · [PolyForm Noncommercial 1.0.0](LICENSE)
 
 ## Start the local dashboard with Codex
 

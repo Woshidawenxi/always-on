@@ -5,6 +5,15 @@ from pathlib import Path
 
 def run_one(mode, *, admitted=None):
     import queue_store as q
+    if mode=='desktop':
+        import desktop_resume
+        with desktop_resume.ownership(q.DATA) as owned:
+            if not owned:return 'busy'
+            return _run_one(q,mode,admitted,desktop_resume)
+    return _run_one(q,mode,admitted,None)
+
+
+def _run_one(q, mode, admitted, desktop):
     import dispatch_control as dc
     import execution_log as journal
     import runner_adapters as adapters
@@ -31,21 +40,22 @@ def run_one(mode, *, admitted=None):
             if admitted is None or target not in portable.approved(db):return False
         if mode=='external':adapters.check_alias(props['runner'])
         return True
-    claim=q.claim(target,guard=authorized)
+    claim=q.claim(target,guard=authorized,on_claim=desktop.register if desktop else None)
     if claim['state']!='claimed':return claim['state']
     task=claim['task']
     lease=task['lease']
     if claim.get('intake_review'):
         q.finish(target,lease,'needs_review','请先核对相似任务。未调用执行器。')
         return 'needs_review'
+    if desktop:
+        return desktop.execute(q,task,props)
     root=q.DATA/'journal'
     ctx=row=None
     try:
         prompt=task['prompt']
         row=journal.start(root,target,prompt,props['runner'] or mode,project=props['project'],requirement=task['title'],group=props['group'])
         ctx=journal.active.set((root,row))
-        if mode=='desktop':result,tokens=adapters.desktop(prompt,props['runner'])
-        else:result,tokens=adapters.external(prompt,props['runner']) if mode=='external' else adapters.adapter(mode)(prompt)
+        result,tokens=adapters.external(prompt,props['runner']) if mode=='external' else adapters.adapter(mode)(prompt)
         journal.finish(root,row,'awaiting_commit',result,tokens)
         q.finish(target,lease,'done',result)
     except Exception as exc:

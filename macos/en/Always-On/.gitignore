@@ -169,3 +169,6 @@ __pycache__/
 !/start.command
 !/desktop.cmd
 !/tests/test_desktop.py
+
+!/app/desktop_resume.py
+!/tests/test_desktop_resume.py

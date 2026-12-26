@@ -1,13 +1,13 @@
 # Always On for DeepSeek Harness
 
-[Always On](https://github.com/Woshidawenxi/always-on) · [Windows RC4 index / Windows 旧版索引](https://woshidawenxi.github.io/always-on/dsh-index.json) · [Noncommercial / 非商用](../LICENSE)
+[Always On](https://github.com/Woshidawenxi/always-on) · [Windows controller index / Windows 控制器索引](https://woshidawenxi.github.io/always-on/dsh-index.json) · [Noncommercial / 非商用](../LICENSE)
 
-## macOS · 0.3.0-rc.5
+## macOS · 0.3.0
 
 | Language / 语言 | Companion / 安装包 | DSH custom index / 自定义索引 |
 | --- | --- | --- |
-| 简体中文 | [下载 Mac 中文包](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-zh-CN.zip) | https://woshidawenxi.github.io/always-on/dsh-index-macos-zh-CN.json |
-| English | [Download for Mac](https://github.com/Woshidawenxi/always-on/releases/download/macos-v0.3.0-rc.5/Always-On-macOS-0.3.0-rc.5-en.zip) | https://woshidawenxi.github.io/always-on/dsh-index-macos-en.json |
+| 简体中文 | [下载 Mac 中文包](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0/Always-On-macOS-0.3.0-zh-CN.zip) | https://woshidawenxi.github.io/always-on/dsh-index-macos-zh-CN.json |
+| English | [Download for Mac](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0/Always-On-macOS-0.3.0-en.zip) | https://woshidawenxi.github.io/always-on/dsh-index-macos-en.json |
 
 1. 只选一行。解压 Mac 包，按 START-HERE.md 从可信的 Always-On 目录启动配套服务。已绑定时复用原服务。
 2. 在 DSH Web 的实验性插件中打开自定义插件索引，在「发现」添加同一行的索引。检查来源后安装 Always On，重新加载配置。两个语言版本共用同一插件名，只装一个。包内已有 DSH 插件时无须重复安装。

@@ -34,7 +34,7 @@ class WebRunner(unittest.TestCase):
     def submit(self, **kw):
         conn = HTTPConnection("127.0.0.1", self.port, timeout=5)
         try:
-            conn.request("POST", "/api/add", json.dumps(dict(prompt="Summarize this", **kw)),
+            conn.request("POST", "/api/add", json.dumps({"prompt":"Summarize this", **kw}),
                          {"Origin": self.server.ORIGIN, "X-Queue-Token": self.server.TOKEN})
             res = conn.getresponse()
             res.read()
@@ -70,3 +70,45 @@ class WebRunner(unittest.TestCase):
             self.assertEqual("Summarize this", call.call_args.kwargs["input"])
             self.assertIn("read-only", call.call_args.args[0])
         self.assertIn("verified", self.q.snapshot()["tasks"][0]["result"])
+
+    def test_checkpointed_submission(self):
+        self.server.CODEX_ENABLED = True
+        job = dict(kind="codex", confirm_codex=True, prompt="", steps=["first", "last"])
+        for changes in ({"kind":"task"}, {"confirm_codex":False}, {"prompt":"other"}, {"steps":[""]}):
+            self.assertEqual(400, self.submit(**{**job, **changes}))
+        self.assertEqual(200, self.submit(**job))
+        with patch("runner_adapters.codex", side_effect=[("one",1),("two",1)]) as run:
+            self.assertEqual("done", self.cli.run_one("codex"))
+            self.assertEqual(["first","last"], [c.args[0] for c in run.call_args_list])
+        self.assertEqual("one\n\ntwo", self.q.snapshot()["tasks"][0]["result"])
+
+    def test_legacy_desktop_review(self):
+        import desktop_resume
+        self.server.CODEX_ENABLED = True
+        task = self.q.add('legacy', 'one step', runner_request=dict(
+            adapter='codex', runner='', project='', group='', delay=0))
+        self.q.mutate('pause',dict(paused=False))
+        self.q.claim(task)
+        self.assertEqual(desktop_resume.reconcile(self.q),'idle')
+        run=self.q.snapshot()['tasks'][0]['untracked_run']
+        def post(action,data):
+            conn=HTTPConnection("127.0.0.1",self.port,timeout=5)
+            try:
+                conn.request('POST','/api/'+action,json.dumps(data),
+                    {'Origin':self.server.ORIGIN,'X-Queue-Token':self.server.TOKEN})
+                resp=conn.getresponse()
+                resp.read()
+                return resp.status
+            finally:
+                conn.close()
+        body=dict(id=task,run=run)
+        self.assertEqual(post('review-legacy',body),400)
+        self.assertEqual(post('review-legacy',dict(body,run='stale',confirmed_stopped=True)),400)
+        self.assertEqual(post('review-legacy',dict(body,confirmed_stopped=True)),200)
+        snap=self.q.snapshot()
+        self.assertEqual(snap['tasks'][0]['status'],'waiting_user')
+        item,=snap['questions']
+        self.assertEqual(post('answer',dict(id=item['id'],answer='ok')),400)
+        self.assertEqual(post('answer',dict(id=item['id'],answer=desktop_resume.OPTIONS[0])),200)
+        self.assertEqual(post('answer',dict(id=item['id'],answer=desktop_resume.OPTIONS[1])),400)
+        self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'done')

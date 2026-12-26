@@ -17,6 +17,25 @@ def label(folder,english=False):
     names={'unknown':'待检查','error':'检查异常','stale':'已超时'}
     return ('Local pulse '+value if english else '本地心跳 '+names.get(value,value))
 
+def worker_interrupted(db, data):
+    """Read-only hint. Dispatch takes an exclusive lock and rechecks before acting."""
+    if not db.execute("""SELECT 1 FROM desktop_attempts a
+            JOIN execution_history h ON h.run=a.run AND h.task=a.task
+            JOIN tasks t ON a.task=t.id WHERE t.status='running' AND h.ended IS NULL
+            AND h.kind='task' AND h.state='running'""").fetchone():
+        return False
+    try:
+        import fcntl
+        fd=os.open(data/'desktop-run.lock',os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            fcntl.flock(fd,fcntl.LOCK_SH | fcntl.LOCK_NB)
+            return True
+        finally:
+            os.close(fd)
+    except (ImportError,OSError):
+        return False
+
+
 def inspect(data,folder,now=None):
     now=time.time() if now is None else now
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
@@ -33,6 +52,10 @@ def inspect(data,folder,now=None):
                 running+=phases.get('running',0)
             else:
                 phases={}
+            if c.execute("select 1 from sqlite_master where name='desktop_attempts'").fetchone():
+                result['interrupted']=bool(running and worker_interrupted(c,data))
+                result['recovery_pending']=c.execute('''select count(*) from desktop_attempts a
+                    join tasks t on t.id=a.task where a.stage='review' and t.status='waiting_user' ''').fetchone()[0]
             pending=counts.get('queued',0)
             review=sum(counts.get(k,0) for k in ('needs_review','blocked','held','waiting_quota','waiting_user'))
             queued_phases=phases.get('queued',0)
@@ -44,6 +67,8 @@ def inspect(data,folder,now=None):
             c.row_factory=sqlite3.Row
             action,eligible=portable.inspect_next(c,at,state,counts,queued_phases,review_phases)
             if action=='eligible':state='queued'
+            if state=='busy' and result.get('interrupted'):
+                state,action='review_required','interrupted'
             result.update(state=state,running=running,queued=pending,review=review,
                           decision=action,eligible=eligible,
                           queued_phases=queued_phases,review_phases=review_phases)
@@ -120,8 +145,11 @@ def desktop_report(data, now=None):
             return result
         age=stamp-at.timestamp()
         if age<0:return result
+        if doc.get('interrupted') is True:result['interrupted']=True
+        if type(doc.get('recovery_pending')) is int and doc['recovery_pending']>=0:
+            result['recovery_pending']=doc['recovery_pending']
         decision=doc.get('decision')
-        if decision in ('paused','draining','busy','eligible','no_admission','gated','phase_review','await_answer','blocked','idle'):
+        if decision in ('paused','draining','busy','interrupted','eligible','no_admission','gated','phase_review','await_answer','blocked','idle'):
             result['decision']=decision
             if type(doc.get('eligible')) is int and doc['eligible']>=0:result['eligible']=doc['eligible']
         result.update(at=at.isoformat(timespec='seconds'),state=state,

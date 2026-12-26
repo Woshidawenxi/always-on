@@ -155,6 +155,14 @@ def inflight(s, watches):
             uncertain = recovery.unresolved(db,r.get('task_id',key))
             cp = 'phase_verify_manually' if 'task_id' in r else check_files(r)
             changed = watchdog.artifacts(r) != watch.get('signature')
+            if r.get('runner_tracked'):
+                import desktop_resume
+                owner=desktop_resume.owner_state(q.DATA)
+                result.append(dict(id=key,executor='runner',lease_match=owner=='active',
+                    checkpoint=cp,uncertain=uncertain,artifact_or_record_changed=changed,
+                    action='verify_owner' if owner=='active' and not uncertain else 'review',
+                    worker_signal=owner))
+                continue
             action = 'verify_owner'
             if not match or uncertain or cp in ('changed','unavailable','prompt_changed'):
                 action = 'review'

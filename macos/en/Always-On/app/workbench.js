@@ -82,7 +82,21 @@ function renderDetail(){
  for(const x of t.blocking_ancestors||[])if(!t.blocked_by.some(d=>d.id===x.id))d.append(el('p','上游 '+(state.tasks.find(v=>v.id===x.id)?.title||x.id)+' · '+(names[x.status]||x.status),'notice'))
  if(t.blocked_by?.length)d.append(el('p','尚未满足：'+t.blocked_by.map(x=>(state.tasks.find(v=>v.id===x.id)?.title||x.id)+'（'+(names[x.status]||x.status)+'）').join('；'),'notice'));
  if(t.status==='waiting_quota')d.append(el('p',t.not_before?'最早再次检查：'+new Date(t.not_before).toLocaleString():'尚无可靠额度重置时间；等待执行端核实。','notice'));
- for(const q of questions){const box=el('div','','section');box.append(el('h3','需要你的选择'),Object.assign(el('p',q.question),{className:'literal'}));for(const o of parse(q.options)){const answer=typeof o==='string'?o:JSON.stringify(o);box.append(Object.assign(btn(answer,()=>api('answer',{id:q.id,answer})),{className:'literal'}))}box.append(btn('其他答复',()=>{questionId=q.id;$('answerQuestion').textContent=q.question;$('answerText').value='';$('answerDialog').showModal()}));box.append(el('p',q.status==='sent'?'邮件已发送，也可在这里作答。':['sending','send_uncertain'].includes(q.status)?'邮件发送状态待核对，不会重复催问。':'问题已保存，可直接在此选择。','muted'));d.append(box)}
+ const say=(zh,en)=>document.documentElement.lang==='en'?en:zh
+ if(t.desktop_steps){
+  const {saved,total}=t.desktop_steps
+  d.append(el('p',say('已保存步骤回执 ','Saved step receipts ')+saved+' / '+total,'notice'))
+ }
+ if(t.untracked_run){
+  const box=el('div','','section')
+  box.append(el('p',say('旧版没有记录执行进程。先核对原进程是否已经停止。','This run has no worker signal. Verify that the original process has stopped.')))
+  box.append(btn(say('核对旧版任务','Review legacy run'),()=>{
+   if(window.confirm(say('已确认原进程和助手都已停止？这会结束原执行并请求你核对结果。','Have the original worker and agent stopped? This closes the old run for review.')))
+    return api('review-legacy',{id:t.id,run:t.untracked_run,confirmed_stopped:true})
+  }))
+  d.append(box)
+ }
+ for(const q of questions){const box=el('div','','section');box.append(el('h3','需要你的选择'),Object.assign(el('p',q.question),{className:'literal'}));for(const o of parse(q.options)){const answer=typeof o==='string'?o:JSON.stringify(o);box.append(Object.assign(btn(answer,()=>api('answer',{id:q.id,answer})),{className:'literal'}))}if(!q.id.startsWith('Q-resume-'))box.append(btn('其他答复',()=>{questionId=q.id;$('answerQuestion').textContent=q.question;$('answerText').value='';$('answerDialog').showModal()}));box.append(el('p',q.status==='sent'?'邮件已发送，也可在这里作答。':['sending','send_uncertain'].includes(q.status)?'邮件发送状态待核对，不会重复催问。':'问题已保存，可直接在此选择。','muted'));d.append(box)}
  if(t.checkpoint){const cp=t.checkpoint.payload;const section=el('div','','section');section.append(el('h3','最近检查点 · '+cp.stage),el('p',cp.note||'阶段已记录'),el('p','副作用状态：'+cp.side_effects+' · 原输入与产物哈希已保存','muted'));for(const [i,a] of cp.artifacts.entries()){const link=el('a',a.path.split(/[\\/]/).pop());link.href='/api/output?task='+encodeURIComponent(t.id)+'&artifact='+i;link.target='_blank';link.rel='noopener';section.append(link,el('span',' · '))}d.append(section)}
  const rec=el('div','','section');rec.append(el('h3','执行记录与交付'),Object.assign(el('pre',t.result||'尚无执行结果；排队和拆分不算完成。'),{className:t.result?'literal':'message'}));const links=el('div','','links');const md=el('a','打开任务 Markdown');md.href='/api/output?task='+encodeURIComponent(t.id);md.target='_blank';md.rel='noopener';links.append(md);if(/交付[：:]\s*[A-Za-z]:/.test(t.result||'')){const output=el('a','打开交付文档');output.href='/api/output?task='+encodeURIComponent(t.id)+'&delivery=1';output.target='_blank';output.rel='noopener';links.append(output)}const trace=el('a','执行记录 ↗');trace.href='/records#'+encodeURIComponent(t.id);trace.target='_blank';links.append(trace);rec.append(links);d.append(rec);if(t.status==='running'||t.implementation_phases?.some(x=>x.status==='running')||state.reserved_task_ids?.includes(t.id))d.append(el('p','执行中 · 已锁定，禁止重复派发','notice'));
  const raw=document.createElement('details');raw.dataset.key='prompt';raw.open=opens.has('prompt');raw.append(el('summary','原始需求与验收标准'),el('pre',t.prompt));d.append(raw);
@@ -107,6 +121,8 @@ function describeLocal(h){
   t('由 Always On 调度，无需 Codex 定时任务。','Always On manages scheduling. No Codex timer is needed.')
  ]
  const actions={paused:t('已暂停','Paused'),draining:t('仅收尾','Draining'),busy:t('已有任务在执行','Work in progress'),eligible:t('有项目可由执行器核验领取','Eligible for worker verification'),gated:t('等待满足执行条件','Waiting for prerequisites'),no_admission:t('没有获准自动执行的候选','No approved candidate'),phase_review:t('阶段待核对','Phase needs review'),await_answer:t('等待答复','Awaiting a reply'),blocked:t('受阻或待核对','Blocked or needs review'),idle:t('空闲','Idle')}
+ if(x.freshness==='fresh' && x.interrupted)lines.push(t('上次巡检发现中断，请查看最新任务记录。','The last check detected an interruption. See the latest run history.'))
+ if(x.freshness==='fresh' && x.recovery_pending)lines.push(t('上次巡检有待核对的中断任务 · ','Interrupted tasks awaiting review at last check · ')+x.recovery_pending)
  if(x.freshness==='fresh' && actions[x.decision])lines.push(t('上次巡检判断 · ','Last queue check · ')+actions[x.decision])
  const reasons={
   client_missing:t('缺少发行方的 Google 应用配置，无法启动后台授权。','The distributor’s Google app configuration is missing. Background sign-in is unavailable.'),
@@ -322,6 +338,8 @@ function describeLocal(h){
   t('由 Always On 调度，无需 Codex 定时任务。','Always On manages scheduling. No Codex timer is needed.')
  ]
  const actions={paused:t('已暂停','Paused'),draining:t('仅收尾','Draining'),busy:t('已有任务在执行','Work in progress'),eligible:t('有项目可由执行器核验领取','Eligible for worker verification'),gated:t('等待满足执行条件','Waiting for prerequisites'),no_admission:t('没有获准自动执行的候选','No approved candidate'),phase_review:t('阶段待核对','Phase needs review'),await_answer:t('等待答复','Awaiting a reply'),blocked:t('受阻或待核对','Blocked or needs review'),idle:t('空闲','Idle')}
+ if(x.freshness==='fresh' && x.interrupted)lines.push(t('上次巡检发现中断，请查看最新任务记录。','The last check detected an interruption. See the latest run history.'))
+ if(x.freshness==='fresh' && x.recovery_pending)lines.push(t('上次巡检有待核对的中断任务 · ','Interrupted tasks awaiting review at last check · ')+x.recovery_pending)
  if(x.freshness==='fresh' && actions[x.decision])lines.push(t('上次巡检判断 · ','Last queue check · ')+actions[x.decision])
  const reasons={
   client_missing:t('缺少发行方的 Google 应用配置，无法启动后台授权。','The distributor’s Google app configuration is missing. Background sign-in is unavailable.'),
