@@ -1,7 +1,14 @@
 """Adapters expose run(prompt) -> (answer, token_count_or_None)."""
 import json, subprocess, shutil, tempfile, re, os, sys
 from pathlib import Path
+from contextlib import nullcontext
 import execution_log as journal
+
+
+def runner_env(workspace):
+    if workspace is None:
+        return os.environ.copy()
+    return {k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_')}
 
 
 def daily_options():
@@ -20,12 +27,12 @@ def daily_options():
     return ["--model", model, "-c", f'model_reasoning_effort="{effort}"']
 
 
-def codex(prompt):
+def codex(prompt, *, workspace=None):
     import connect
     exe = connect.find("codex")
     if not exe:
         raise RuntimeError("Codex CLI unavailable")
-    with tempfile.TemporaryDirectory() as folder:
+    with (nullcontext(workspace) if workspace else tempfile.TemporaryDirectory()) as folder:
         # No shell interpolation. Input through stdin, isolated working directory.
         r = subprocess.run(
             [
@@ -42,7 +49,7 @@ def codex(prompt):
             ],
             input=prompt,
             cwd=folder,
-            env=dict(os.environ,PATH=connect.paths()),
+            env=dict(runner_env(workspace),PATH=connect.paths()),
             capture_output=True,
             timeout=600,
             encoding="utf-8",
@@ -84,7 +91,7 @@ def check_alias(name):
         raise ValueError("Invalid runner name")
 
 
-def external(prompt, alias):
+def external(prompt, alias, *, workspace=None):
     """One locally trusted Python bridge per alias. Queue data is never executable."""
     check_alias(alias)
     location = os.environ.get("ALWAYS_ON_RUNNERS")
@@ -99,7 +106,7 @@ def external(prompt, alias):
     }}
     import connect
     env['PATH']=connect.paths()
-    with tempfile.TemporaryDirectory() as folder:
+    with (nullcontext(workspace) if workspace else tempfile.TemporaryDirectory()) as folder:
         result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(path)],
             cwd=folder, env=env, encoding="utf8", capture_output=True, timeout=600,
             input=json.dumps({"prompt":prompt},ensure_ascii=False))
@@ -116,12 +123,12 @@ def adapter(mode):
 
 
 
-def desktop(prompt, alias):
-    """One non-interactive call in a fresh scratch directory. No command from task text."""
+def desktop(prompt, alias, *, workspace=None):
+    """One non-interactive call in the assigned worktree or a fresh temporary directory. No command from task text."""
     import connect
     from first_run import TOOLS
     if alias == 'codex':
-        return codex(prompt)
+        return codex(prompt, workspace=workspace) if workspace else codex(prompt)
     common=['--tools','','--strict-mcp-config','--no-session-persistence','--max-turns','1','-p']
     flags={'claude':common,'workbuddy':common,
            'antigravity':['--mode','plan','--sandbox','--no-server','--disable-slash-commands','--print-timeout','90s','-p'],
@@ -150,8 +157,8 @@ def desktop(prompt, alias):
                 '  name: "@deepseek-ai/dsh-agent-default-model"\n  config:\n    provider: deepseek-account\n    model: deepseek-flash\n')
             flags[alias][2:2]=['--patch',str(patch)]
         # Prefix keeps even a leading dash in the prompt out of option parsing.
-        proc=subprocess.run([*command,*flags[alias],'Task:\n'+prompt],cwd=tmp,stdin=subprocess.DEVNULL,
-            env=dict(os.environ,PATH=connect.paths(),NO_COLOR='1'),capture_output=True,
+        proc=subprocess.run([*command,*flags[alias],'Task:\n'+prompt],cwd=workspace or tmp,stdin=subprocess.DEVNULL,
+            env=dict(runner_env(workspace),PATH=connect.paths(),NO_COLOR='1'),capture_output=True,
             timeout=600,encoding='utf8',errors='replace')
     result=re.sub(r'\x1b\[[0-9;?]*[a-zA-Z]','',proc.stdout).strip()
     if proc.returncode or not result or re.match(r'(?i)^(error:|please (?:log|sign) in|unauthorized|authentication failed)',result):

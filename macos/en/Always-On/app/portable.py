@@ -27,7 +27,7 @@ def submit(q,agent,job):
     import connect
     if agent not in TOOLS or not connect.find(TOOLS[agent]):
         raise ValueError('CLI unavailable. Offer installation in chat.')
-    if not isinstance(job,dict) or set(job)-{'title','prompt','after','id','steps'}:
+    if not isinstance(job,dict) or set(job)-{'title','prompt','after','id','steps','repo'}:
         raise ValueError('Invalid task')
     if 'steps' in job:
         steps=job['steps']
@@ -43,6 +43,7 @@ def submit(q,agent,job):
     meta=dict(adapter='desktop',runner=agent,project='',group='',delay=0,
               digest=digest(title,prompt,agent))
     if "steps" in job:meta["steps"]=steps
+    if "repo" in job:meta["repo"]=job["repo"]
     return q.add(title,prompt,depends_on=job.get('after'),external_id=job.get('id'),runner_request=meta)
 
 def approved(db):
@@ -59,8 +60,23 @@ def approved(db):
             result[key]=(title,prompt)
     return result
 
+def run_ready_batch(q, stop, jobs):
+    import cli, desktop_resume
+    if not jobs or stop.is_set():
+        return
+    with desktop_resume.awake_batch():
+        while jobs and not stop.is_set():
+            outcome=cli.run_one('desktop',admitted=jobs)
+            if outcome not in ('done','needs_review'):
+                return
+            with q.db() as db:
+                db.execute('BEGIN')
+                jobs=local_candidates(db,q.now())
+            if jobs and stop.wait(1):
+                return
+
+
 def start(q):
-    import cli
     if (q.DATA/'desktop-dispatch.json').exists():
         raise RuntimeError('Existing dispatch configuration')
     import desktop_resume
@@ -83,7 +99,7 @@ def start(q):
                     desktop_resume.reconcile(q)
                     continue
                 if jobs and not stop.is_set():
-                    cli.run_one('desktop',admitted=jobs)
+                    run_ready_batch(q,stop,jobs)
             except (OSError,sqlite3.Error,ValueError) as exc:
                 # Recheck durable state before any new invocation.
                 print('Desktop dispatch check failed',type(exc).__name__,flush=True)

@@ -1,12 +1,12 @@
 # Always On · macOS 编程 Agent 的任务队列插件
 
-**这是 Mac 安装包。** Windows 请下载 [0.3.0](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.0/always-on-0.3.0.zip)。本包不升级 Windows，也不迁移旧队列。
+**这是 Mac 安装包。** Windows 请下载 [0.3.1](https://github.com/Woshidawenxi/always-on/releases/download/v0.3.1/always-on-0.3.1.zip)。本包不升级 Windows，也不迁移旧队列。
 
 在 Agent 对话中派单、查看进度和结果。Always On 的本地服务负责队列、浮窗和心跳。
 
 ## 安装
 
-1. 选一个 Mac 包。简体中文用 `Always-On-macOS-0.3.0-zh-CN.zip`，英文用 `Always-On-macOS-0.3.0-en.zip`。解压到独立目录，保留现有数据和绑定。
+1. 选一个 Mac 包。简体中文用 `Always-On-macOS-0.3.1-zh-CN.zip`，英文用 `Always-On-macOS-0.3.1-en.zip`。解压到独立目录，保留现有数据和绑定。
 2. 准备 Python 3.11+、pip 和 venv。在解压后的 Always-On 目录运行 `./start.command`。首次安装 Codex 插件可直接运行 `./start.command --codex-plugin`。已有服务时先确认使用原服务，避免重复启动。
 3. 其他宿主从 Host-plugins 选择对应文件，按宿主方式安装。WorkBuddy 需要 CodeBuddy CLI。只需登录你使用的工具。
 4. 在对话中说「检查 Always On 可用的 CLI」，选定 Agent，再明确派单。新队列默认暂停，开启后依次处理就绪任务。保留服务运行，模型调用可能消耗额度。

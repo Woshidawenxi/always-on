@@ -110,6 +110,31 @@ class Resume(unittest.TestCase):
             self.assertEqual(launch.return_value.wait.call_count,3)
             self.assertEqual(launch.call_args.args[0][1:4],['-i','-w',str(os.getpid())])
 
+    def test_batch_sleep_guard_spans_ready_jobs_only(self):
+        import threading
+        portable.submit(q,'codex',dict(title='another',prompt='D',id='second'))
+        with q.db() as db:
+            jobs=portable.local_candidates(db,q.now())
+        with patch.object(resume.subprocess,'Popen') as launch:
+            launch.return_value.poll.return_value=None
+            portable.run_ready_batch(q,threading.Event(),{})
+            launch.assert_not_called()
+            portable.run_ready_batch(q,threading.Event(),jobs)
+            self.assertEqual(self.calls(),['A','B','C','D'])
+            self.assertEqual(launch.call_count,1)
+            launch.return_value.terminate.assert_called_once()
+
+    def test_batch_renewal_preserves_timeout_and_releases(self):
+        with patch.object(resume.subprocess,'Popen') as launch, patch.object(resume.time,'monotonic') as clock:
+            launch.return_value.poll.return_value=None
+            clock.return_value=0
+            with resume.awake_batch():
+                clock.return_value=50
+                with resume.prevent_idle_sleep():
+                    self.assertEqual(launch.call_count,2)
+                    self.assertEqual(launch.return_value.terminate.call_count,1)
+            self.assertEqual(launch.return_value.terminate.call_count,2)
+
     def test_sleep_guard_release_on_error_and_opt_out(self):
         with patch.object(resume.subprocess,'Popen') as launch:
             with patch.dict(os.environ,{'ALWAYS_ON_ALLOW_IDLE_SLEEP':'1'}):

@@ -1,14 +1,21 @@
 """Adapters expose run(prompt) -> (answer, token_count_or_None)."""
 import json, subprocess, shutil, tempfile, re, os, sys
 from pathlib import Path
+from contextlib import nullcontext
 import execution_log as journal
 
 
-def codex(prompt):
+def runner_env(workspace):
+    if workspace is None:
+        return os.environ.copy()
+    return {k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_')}
+
+
+def codex(prompt, *, workspace=None):
     exe = shutil.which("codex")
     if not exe:
         raise RuntimeError("Codex CLI unavailable")
-    with tempfile.TemporaryDirectory() as folder:
+    with (nullcontext(workspace) if workspace else tempfile.TemporaryDirectory()) as folder:
         # No shell interpolation. Input through stdin, isolated working directory.
         r = subprocess.run(
             [
@@ -24,6 +31,7 @@ def codex(prompt):
             ],
             input=prompt,
             cwd=folder,
+            env=runner_env(workspace),
             capture_output=True,
             timeout=600,
             encoding="utf-8",
@@ -65,7 +73,7 @@ def check_alias(name):
         raise ValueError("Invalid runner name")
 
 
-def external(prompt, alias):
+def external(prompt, alias, *, workspace=None):
     """One locally trusted Python bridge per alias. Queue data is never executable."""
     check_alias(alias)
     location = os.environ.get("ALWAYS_ON_RUNNERS")
@@ -78,7 +86,7 @@ def external(prompt, alias):
     env = {k:v for k,v in os.environ.items() if k.upper() in {
         "SYSTEMROOT","WINDIR","TEMP","TMP","TMPDIR","LANG","LC_ALL","PATH"
     }}
-    with tempfile.TemporaryDirectory() as folder:
+    with (nullcontext(workspace) if workspace else tempfile.TemporaryDirectory()) as folder:
         result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(path)],
             cwd=folder, env=env, encoding="utf8", capture_output=True, timeout=600,
             input=json.dumps({"prompt":prompt},ensure_ascii=False))

@@ -65,6 +65,10 @@ def main():
     add.add_argument('--after',action='append')
     add.add_argument('--delay',type=int,default=0)
     add.add_argument('--request-id')
+    add.add_argument('--repo',help='Absolute path of a trusted local Git checkout')
+    wt=commands.add_parser('worktree')
+    wt.add_argument('id')
+    wt.add_argument('--remove-clean',action='store_true')
     add.add_argument('--step',action='append',help='An independent prompt. Repeat for ordered checkpointed steps.')
     for f in ['runner','project','group','description']:add.add_argument('--'+f,default='')
     feishu.parser(commands)
@@ -76,6 +80,14 @@ def main():
         p.error('Legacy workspace detected. Preserve it and choose a fresh --home.')
     q.snapshot()
     watchdog.init(es.Broker(q.DATA/'queue.sqlite3'))
+    if a.cmd=='worktree':
+        import task_worktree
+        try:
+            op=task_worktree.remove_clean if a.remove_clean else task_worktree.inspect
+            print(json.dumps(op(q,a.id),ensure_ascii=False))
+        except (OSError,ValueError,RuntimeError) as exc:
+            p.error(str(exc))
+        return
     if a.cmd=='add':
         if a.delay<0:p.error('delay must be non-negative')
         if a.runner and a.adapter!='external':p.error('runner requires external mode')
@@ -83,6 +95,9 @@ def main():
             a.runner=a.runner or 'default'
             runner_adapters.check_alias(a.runner)
         meta=dict(adapter=a.adapter,runner=a.runner,project=a.project,group=a.group,delay=a.delay)
+        if a.repo is not None:
+            if a.adapter not in ('codex','external'):p.error('--repo requires codex or external')
+            meta['repo']=a.repo
         prompt=a.title+('\n\n'+a.description if a.description else '')
         if a.step:
             if not a.adapter or a.description:p.error('--step requires --adapter and replaces --description')

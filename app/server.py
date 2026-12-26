@@ -67,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
    if not SITE.get('automation'):return self.reply(200,{'configuration_status':'未绑定宿主定时任务','interval_minutes':None})
    try:return self.reply(200,automation_health.collect())
    except (OSError,ValueError) as e:return self.reply(200,{'configuration_status':'unknown','error':str(e)})
-  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.0'})
+  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.1'})
   self.reply(404,{'error':'不存在'})
  def do_POST(self):
   if self.path in ("/review","/images"):return board_bigbang.review(self,ORIGIN) if SITE.get("annotations") else self.reply(404,{})
@@ -84,12 +84,22 @@ class Handler(BaseHTTPRequestHandler):
       raise ValueError('Codex requires an enabled runner and explicit confirmation.')
      kind='task'
      request=dict(adapter='codex',runner='',project='',group='',delay=0)
+    if 'repo' in data:
+     if not request or data.get('confirm_repo') is not True:raise ValueError('Confirm a trusted repository first')
+     request['repo']=data['repo']
     if 'steps' in data:
      import desktop_resume
      if not request or data.get('prompt'):raise ValueError('Choose Codex and supply separate steps only')
      data['prompt']=desktop_resume.outline(data['steps'])
      request['steps']=data['steps']
     out={'id':q.add(data.get('title') or data['prompt'][:40],data['prompt'],kind,depends_on=data.get('depends_on'),not_before=data.get('not_before'),runner_request=request)}
+   elif action in ('worktree','remove-clean'):
+    import task_worktree
+    if action=='remove-clean' and data.get('confirm_remove') is not True:raise ValueError('Confirm worktree removal')
+    try:
+     out=(task_worktree.inspect if action=='worktree' else task_worktree.remove_clean)(q,data['id'])
+    except (OSError,RuntimeError) as exc:
+     raise ValueError('Check the local Git worktree and permissions.') from exc
    elif action=='review-legacy':
     import desktop_resume
     if data.get('confirmed_stopped') is not True or (q.DATA/'desktop-dispatch.json').exists():

@@ -172,3 +172,5 @@ __pycache__/
 
 !/app/desktop_resume.py
 !/tests/test_desktop_resume.py
+!/app/task_worktree.py
+!/tests/test_task_worktree.py

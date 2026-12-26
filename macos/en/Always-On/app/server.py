@@ -80,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
    if not SITE.get('automation'):return self.reply(200,{'configuration_status':'未绑定宿主定时任务','interval_minutes':None})
    try:return self.reply(200,automation_health.collect())
    except (OSError,ValueError) as e:return self.reply(200,{'configuration_status':'unknown','error':str(e)})
-  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.0'})
+  if self.path=='/api/health':return self.reply(200,{'app':'codex-message-queue','version':'0.5.0','distribution':'always-on 0.3.1'})
   self.reply(404,{'error':'不存在'})
  def do_POST(self):
   if self.path in ("/review","/images"):return board_bigbang.review(self,ORIGIN) if SITE.get("annotations") else self.reply(404,{})
@@ -90,6 +90,7 @@ class Handler(BaseHTTPRequestHandler):
    if not 0<size<=1000000:raise ValueError('内容过大或为空')
    data=json.loads(self.rfile.read(size));action=self.path.removeprefix('/api/')
    if action=='add':
+    if 'repo' in data:raise ValueError('Use the desktop plugin to assign repository work')
     kind=data.get('kind','intake')
     request=None
     if kind=='codex':
@@ -100,6 +101,13 @@ class Handler(BaseHTTPRequestHandler):
     out={'id':q.add(data.get('title') or data['prompt'][:40],data['prompt'],kind,depends_on=data.get('depends_on'),not_before=data.get('not_before'),runner_request=request)}
     if request and FOREGROUND_APPROVALS is not None:
      FOREGROUND_APPROVALS[out['id']]=((data.get('title') or data['prompt'][:40]).strip(),data['prompt'])
+   elif action in ('worktree','remove-clean'):
+    import task_worktree
+    if action=='remove-clean' and data.get('confirm_remove') is not True:raise ValueError('Confirm worktree removal')
+    try:
+     out=(task_worktree.inspect if action=='worktree' else task_worktree.remove_clean)(q,data['id'])
+    except (OSError,RuntimeError) as exc:
+     raise ValueError('Check the local Git worktree and permissions.') from exc
    elif action=='review-legacy':
     import os,desktop_resume
     if os.environ.get('ALWAYS_ON_DESKTOP_LOCAL')!='1' or data.get('confirmed_stopped') is not True:

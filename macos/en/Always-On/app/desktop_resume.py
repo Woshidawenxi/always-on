@@ -3,7 +3,9 @@
 The queue DB is authoritative. A desktop worker owns an OS lock throughout a
 claim. Time passing, network errors and sleep never prove that an owner died.
 """
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
+from contextvars import ContextVar
+import time
 import hashlib
 import json
 import os
@@ -12,6 +14,7 @@ import sys
 import uuid
 
 import execution_log as journal
+import task_worktree
 import intake_review
 import queue_recovery
 
@@ -46,9 +49,48 @@ def ownership(data):
         os.close(fd)
 
 
+_batch = ContextVar('desktop_power_lease', default=None)
+
+
+@contextmanager
+def awake_batch():
+    """Cover checkout and handoffs as long as there is runnable work."""
+    with ExitStack() as stack:
+        helper, started = None, None
+
+        def renew():
+            nonlocal helper, started
+            # Allow a full 600s call within each 660s assertion. Acquire before release.
+            if started is None or time.monotonic()-started >= 45 or (
+                    helper is not None and helper.poll() is not None):
+                previous = stack.pop_all()
+                try:
+                    started = time.monotonic()
+                    helper = stack.enter_context(_power_assertion())
+                finally:
+                    previous.close()
+            return helper
+
+        token = _batch.set(renew)
+        try:
+            renew()
+            yield
+        finally:
+            _batch.reset(token)
+
+
 @contextmanager
 def prevent_idle_sleep():
-    """Bound to one active call. Never keep a paused or waiting queue awake."""
+    renew = _batch.get()
+    if renew:
+        yield renew()
+    else:
+        with _power_assertion() as helper:
+            yield helper
+
+
+@contextmanager
+def _power_assertion():
     helper = None
     if sys.platform == 'darwin' and os.environ.get('ALWAYS_ON_ALLOW_IDLE_SLEEP') != '1':
         try:
@@ -102,6 +144,9 @@ def plan(db, task):
             portable.digest(task['title'], task['prompt'], meta['runner']) != meta['digest']):
         raise ValueError('Desktop plan changed')
     signature = digest(json.dumps([task['id'], task['depends_on'], meta], sort_keys=True))
+    binding = task_worktree.binding(db, task['id'], meta)
+    if binding:
+        signature = digest(json.dumps([signature, binding]))
     return steps, signature
 
 
@@ -266,6 +311,7 @@ def execute(q, task, props):
     import runner_adapters
     tid, lease = task['id'], task['lease']
     root = q.DATA/'journal'
+    options = {}
     while True:
         with q.db() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -278,8 +324,24 @@ def execute(q, task, props):
                 state = settle(q,db,tid,saved,len(saved)==len(steps))
                 break
             slot = len(saved)
-            db.execute("UPDATE desktop_attempts SET stage='calling' WHERE run=?", (attempt['run'],))
-            q.record(db,tid,'desktop_calling:'+str(slot+1))
+            prepare = 'repo' in props and not options
+            if not prepare:
+                db.execute("UPDATE desktop_attempts SET stage='calling' WHERE run=?", (attempt['run'],))
+                q.record(db,tid,'desktop_calling:'+str(slot+1))
+        if prepare:
+            # Run Git outside the queue transaction. Check pause and receipts again before dispatch.
+            try:
+                with prevent_idle_sleep():
+                    options['workspace'] = task_worktree.prepare(q, tid, lease, props)
+            except (OSError, RuntimeError, ValueError) as exc:
+                message = local('请检查任务工作区。本步尚未调用执行器。', 'Check the task worktree. This step was not dispatched.')
+                if isinstance(exc, task_worktree.WorkspaceError):
+                    message += ' ' + str(exc)
+                q.finish(tid, lease, 'needs_review', message)
+                state = 'needs_review'
+                break
+            continue
+        kwargs, options = options, {}
         row = journal.start(root,tid,steps[slot],props['runner'],project=props['project'],
                             group=props['group'],requirement=task['title'],
                             # Keep a public run UUID distinct from redacted lease strings.
@@ -287,7 +349,7 @@ def execute(q, task, props):
         ctx = journal.active.set((root,row))
         try:
             with prevent_idle_sleep():
-                result,tokens = runner_adapters.desktop(steps[slot],props['runner'])
+                result,tokens = runner_adapters.desktop(steps[slot],props['runner'], **kwargs)
             with q.db() as db:
                 db.execute('BEGIN IMMEDIATE')
                 live, active = current(db,tid)
@@ -316,6 +378,8 @@ def execute(q, task, props):
 def annotate(db, tasks):
     """Augment the local task detail without exposing leases or prompt metadata."""
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if 'task_worktrees' in tables:
+        task_worktree.annotate(db, tasks)
     if 'runner_requests' not in tables:
         return
     tracked = set()

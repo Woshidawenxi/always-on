@@ -10,6 +10,7 @@ import sqlite3
 import uuid
 
 import execution_log as journal
+import task_worktree
 import intake_review
 import queue_recovery
 
@@ -99,6 +100,9 @@ def plan(db, task):
             ('steps' in meta and outline(steps) != task['prompt'])):
         raise ValueError('Desktop plan changed')
     signature = digest(json.dumps([task['id'],task['title'],task['prompt'],task['depends_on'],meta], sort_keys=True))
+    binding = task_worktree.binding(db, task['id'], meta)
+    if binding:
+        signature = digest(json.dumps([signature, binding]))
     return steps, signature
 
 
@@ -264,6 +268,7 @@ def execute(q, task, props):
     import runner_adapters
     tid, lease = task['id'], task['lease']
     root = q.DATA/'journal'
+    options = {}
     while True:
         with q.db() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -276,8 +281,23 @@ def execute(q, task, props):
                 state = settle(q,db,tid,saved,len(saved)==len(steps))
                 break
             slot = len(saved)
-            db.execute("UPDATE desktop_attempts SET stage='calling' WHERE run=?", (attempt['run'],))
-            q.record(db,tid,'desktop_calling:'+str(slot+1))
+            prepare = 'repo' in props and not options
+            if not prepare:
+                db.execute("UPDATE desktop_attempts SET stage='calling' WHERE run=?", (attempt['run'],))
+                q.record(db,tid,'desktop_calling:'+str(slot+1))
+        if prepare:
+            # Run Git outside the queue transaction. Check pause and receipts again before dispatch.
+            try:
+                options['workspace'] = task_worktree.prepare(q, tid, lease, props)
+            except (OSError, RuntimeError, ValueError) as exc:
+                message = local('请检查任务工作区。本步尚未调用执行器。', 'Check the task worktree. This step was not dispatched.')
+                if isinstance(exc, task_worktree.WorkspaceError):
+                    message += ' ' + str(exc)
+                q.finish(tid, lease, 'needs_review', message)
+                state = 'needs_review'
+                break
+            continue
+        kwargs, options = options, {}
         row = journal.start(root,tid,steps[slot],props['runner'] or props['adapter'],project=props['project'],
                             group=props['group'],requirement=task['title'],
                             # Keep a public run UUID distinct from redacted lease strings.
@@ -285,9 +305,9 @@ def execute(q, task, props):
         ctx = journal.active.set((root,row))
         try:
             if props['adapter']=='external':
-                result,tokens = runner_adapters.external(steps[slot],props['runner'])
+                result,tokens = runner_adapters.external(steps[slot],props['runner'], **kwargs)
             else:
-                result,tokens = runner_adapters.adapter(props['adapter'])(steps[slot])
+                result,tokens = runner_adapters.adapter(props['adapter'])(steps[slot], **kwargs)
             with q.db() as db:
                 db.execute('BEGIN IMMEDIATE')
                 live, active = current(db,tid)
@@ -316,6 +336,8 @@ def execute(q, task, props):
 def annotate(db, tasks):
     """Augment the local task detail without exposing leases or prompt metadata."""
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if 'task_worktrees' in tables:
+        task_worktree.annotate(db, tasks)
     if 'runner_requests' not in tables:
         return
     tracked = set()

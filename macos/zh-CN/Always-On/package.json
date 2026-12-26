@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-always-on",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "description": "用对话选择 Agent、提交任务、核对结果，控制本地队列和浮窗。",

@@ -13,7 +13,7 @@ def main():
         os.environ.update(ALWAYS_ON_DATA_DIR=str(Path(root)/'data'),
                           ALWAYS_ON_CONFIG=str(Path(root)/'config.json'))
         suite = unittest.defaultTestLoader.loadTestsFromNames(
-            ['tests.test_runner_resume', 'tests.test_setup'])
+            ['tests.test_task_worktree', 'tests.test_runner_resume', 'tests.test_setup'])
         return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
 
 

@@ -54,6 +54,13 @@ class WebRunner(unittest.TestCase):
             run.assert_not_called()
         self.assertEqual("queued", self.q.snapshot()["tasks"][0]["status"])
 
+    def test_repository_requires_separate_confirmation(self):
+        self.server.CODEX_ENABLED = True
+        for value in (False, "true", None):
+            self.assertEqual(400, self.submit(kind="codex", confirm_codex=True, repo=".", confirm_repo=value))
+        self.assertEqual(400, self.submit(kind="task", repo=".", confirm_repo=True))
+        self.assertEqual(self.q.snapshot()["tasks"],[])
+
     def test_explicit_runner(self):
         self.server.CODEX_ENABLED = True
         self.assertEqual(200, self.submit(kind="codex", confirm_codex=True))

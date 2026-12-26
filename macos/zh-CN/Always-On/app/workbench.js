@@ -83,6 +83,24 @@ function renderDetail(){
  if(t.blocked_by?.length)d.append(el('p','尚未满足：'+t.blocked_by.map(x=>(state.tasks.find(v=>v.id===x.id)?.title||x.id)+'（'+(names[x.status]||x.status)+'）').join('；'),'notice'));
  if(t.status==='waiting_quota')d.append(el('p',t.not_before?'最早再次检查：'+new Date(t.not_before).toLocaleString():'尚无可靠额度重置时间；等待执行端核实。','notice'));
  const say=(zh,en)=>document.documentElement.lang==='en'?en:zh
+ if(t.worktree_state){
+  const box=el('div','','section')
+  box.append(btn(say('查看独立工作区','View task worktree'),async()=>{
+   const w=await api('worktree',{id:t.id})
+   const detail=[w.branch,w.base,w.path,w.state]
+   if(w.dirty!==undefined)detail.push(w.dirty?say('有本地文件，保留目录','Local changes, keeping checkout'):say('目录干净','Clean checkout'))
+   window.alert(detail.join('\n'))
+  }))
+  if(t.worktree_state==='ready'&&['done','cancelled'].includes(t.status)){
+   box.append(btn(say('清理干净的工作区','Remove clean checkout'),async()=>{
+    const w=await api('worktree',{id:t.id})
+    if(w.dirty!==false)throw Error(say('有本地文件，保留目录','Local changes, keeping checkout'))
+    if(window.confirm(say('移除此目录？保留分支。','Remove this checkout and keep its branch?')+'\n'+w.path))
+     await api('remove-clean',{id:t.id,confirm_remove:true})
+   }))
+  }
+  d.append(box)
+ }
  if(t.desktop_steps){
   const {saved,total}=t.desktop_steps
   d.append(el('p',say('已保存步骤回执 ','Saved step receipts ')+saved+' / '+total,'notice'))

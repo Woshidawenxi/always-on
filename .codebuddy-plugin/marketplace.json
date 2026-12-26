@@ -6,9 +6,9 @@
   "plugins": [
     {
       "name": "always-on",
-      "version": "0.3.0",
-      "description": "Always On · 仓库根目录供 Windows 0.3.0 使用。Mac 0.3.0 请解压 Mac 包并选择其中的 Always-On 本地市场。Mac 自动执行需登录 CodeBuddy CLI。",
-      "description_en": "Windows 0.3.0 at the repository root. On Mac, open the Always-On folder from a Mac 0.3.0 ZIP as a local marketplace. Mac execution requires CodeBuddy CLI.",
+      "version": "0.3.1",
+      "description": "Always On · 仓库根目录供 Windows 0.3.1 使用。Mac 0.3.1 请解压 Mac 包并选择其中的 Always-On 本地市场。Mac 自动执行需登录 CodeBuddy CLI。",
+      "description_en": "Windows 0.3.1 at the repository root. On Mac, open the Always-On folder from a Mac 0.3.1 ZIP as a local marketplace. Mac execution requires CodeBuddy CLI.",
       "source": "./plugins/always"
     }
   ]

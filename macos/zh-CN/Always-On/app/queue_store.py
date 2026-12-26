@@ -117,6 +117,10 @@ def add(title,prompt,kind='task',*,source_rank=0,external_id=None,depends_on=Non
  if not title.strip() or not prompt.strip():raise ValueError('请填写任务名称和Prompt')
  if kind not in ('task','intake'):raise ValueError('未知任务类型')
  tid=external_id or uuid.uuid4().hex[:16]
+ if isinstance(runner_request,dict) and 'repo' in runner_request:
+  import task_worktree
+  if kind!='task' or runner_request.get('adapter') not in ('desktop',):raise ValueError('Unsupported repository task')
+  runner_request=dict(runner_request,repo=task_worktree.repository(runner_request['repo']))
  with db() as c:
   c.execute('BEGIN IMMEDIATE')
   if runner_request is not None:
@@ -138,6 +142,8 @@ def add(title,prompt,kind='task',*,source_rank=0,external_id=None,depends_on=Non
    c.execute('UPDATE tasks SET position=position+1 WHERE position>=?',(pos,))
   c.execute('INSERT INTO tasks(id,title,prompt,status,position,created,updated,lease,result,not_before,kind) VALUES(?,?,?,?,?,?,?,?,?,?,?)',(tid,title.strip(),prompt,'queued',pos,now(),now(),None,'',not_before,kind));c.execute('UPDATE tasks SET source_rank=?,depends_on=? WHERE id=?',(source_rank,json.dumps(deps),tid));record(c,tid,'created')
   if runner_request is not None:c.execute('INSERT INTO runner_requests VALUES(?,?)',(tid,metadata))
+  if isinstance(runner_request,dict) and 'repo' in runner_request:
+   task_worktree.pin(c,DATA,tid,runner_request['repo'])
  md(next(x for x in snapshot()['tasks'] if x['id']==tid));return tid
 def mutate(action,payload):
  tid=payload.get('id');stamp=now()

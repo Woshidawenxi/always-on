@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-always-on",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "description": "Choose an agent, submit requests, verify results and control the local queue and desktop widget.",

@@ -155,13 +155,21 @@ def completed_hours(database, now=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['on','off','status','show','hide','list','submit','receipt','setup','install','connect','enable','disable','skip','gmail-receipt','review','widget'])
+    p.add_argument('action',choices=['on','off','status','show','hide','list','submit','receipt','worktree','remove-clean','setup','install','connect','enable','disable','skip','gmail-receipt','review','widget'])
     p.add_argument('keys',nargs='*')
     args=p.parse_args()
     a=args.action
-    if a in ('submit','receipt'):
+    if a in ('submit','receipt','worktree','remove-clean'):
         if not desktop or len(args.keys)!=1:raise SystemExit('Requires a desktop binding and one key')
         import queue_store as q
+        if a in ('worktree','remove-clean'):
+            import task_worktree as wt
+            try:
+                info=(wt.inspect if a=='worktree' else wt.remove_clean)(q,args.keys[0])
+            except (OSError,ValueError,RuntimeError) as exc:
+                raise SystemExit(str(exc))
+            print(json.dumps(info))
+            raise SystemExit(0)
         if a=='submit':
             data=json.loads(sys.stdin.buffer.read(100000))
             tid=portable.submit(q,args.keys[0],data)

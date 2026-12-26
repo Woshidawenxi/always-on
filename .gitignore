@@ -146,3 +146,5 @@ __pycache__/
 !/tests/test_runner_resume.py
 !/tools/check_recovery.cmd
 !/tools/check_recovery.py
+!/app/task_worktree.py
+!/tests/test_task_worktree.py
