@@ -23,6 +23,16 @@
       },
       "versions": [
         {
+          "version": "0.3.2",
+          "publishTimestamp": 1798298581,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Woshidawenxi/always-on",
+            "commit": "cc0bd17871069ed69cd68e69a2eae0d92a9a9159",
+            "path": "macos/en/Always-On"
+          }
+        },
+        {
           "version": "0.3.0-rc.5",
           "publishTimestamp": 1798084745,
           "source": {
