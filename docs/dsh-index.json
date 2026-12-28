@@ -22,6 +22,15 @@
       },
       "versions": [
         {
+          "version": "0.3.2",
+          "publishTimestamp": 1798470474,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Woshidawenxi/always-on",
+            "commit": "da23636429c2e41f8f95b2cd80b4e383cf54059e"
+          }
+        },
+        {
           "version": "0.1.0",
           "publishTimestamp": 1797461965,
           "source": {
