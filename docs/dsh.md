@@ -17,7 +17,7 @@ Choose one row. Extract the Mac ZIP and follow START-HERE.md to start the compan
 
 These are author-hosted feeds. The original index below keeps the Windows version pinned. Use a Mac index only on macOS.
 
-## Windows · English
+## Windows · English · 0.3.2
 
 Use an existing trusted Always On checkout. With Python 3.11+ run these commands from its root. Skip binding if already bound to this checkout. Keep the server running. Installing this DSH bundle requires no Codex plugin.
 
@@ -28,7 +28,7 @@ python install.py
 
 In DSH Web enable Custom Plugin Index under experimental plugins. Add the index URL above in Discover, review the pinned source and install **Always On**. Reload the profile. Select the always-on skill and ask “Show Always On status”. The host needs local command access. Tool use is subject to host approval. The plugin registers instructions and never starts workers on install.
 
-## Windows · 中文
+## Windows · 中文 · 0.3.2
 
 先在可信的公开版项目根目录执行上面两条命令。已绑定同一目录可跳过第一行。保持服务运行，无需安装 Codex 插件。不要在 DSH 的包缓存目录执行绑定。
 
@@ -38,7 +38,7 @@ In DSH Web enable Custom Plugin Index under experimental plugins. Add the index 
 https://woshidawenxi.github.io/always-on/dsh-index.json
 ~~~
 
-选中 always-on 技能，先说「查询 Always On 的状态」。可用指令还有「显示 Always On 浮窗」「开启 Always On」「暂停 Always On」。宿主需要本地命令权限，按宿主规则确认调用。本节的旧版控制器仅供 Windows 使用。暂停阻止新领取，在途任务可收尾。
+选中 always-on 技能，先说「查询 Always On 的状态」。可用指令还有「显示 Always On 浮窗」「开启 Always On」「暂停 Always On」。宿主需要本地命令权限，按宿主规则确认调用。本节的 0.3.2 控制器仅供 Windows 使用。暂停阻止新领取，在途任务可收尾。
 
 This is a self-published index. No model credentials are included. DSH host inference may consume quota. Execution needs an authorized runner. Remove via the plugin page or the command below. Removing the bundle does not stop the queue.
 
